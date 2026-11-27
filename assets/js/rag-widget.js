@@ -4,7 +4,7 @@
 `),n=-1;for(let e=t.length-1;e>=0;e--)if(u.test(t[e])){n=e;break}if(n===-1)return e;let r=n+1;for(;r<t.length;){let e=t[r];if(e.trim()===``){let e=t.slice(r+1).find(e=>e.trim()!==``);if(e===void 0||!d.test(e))break}else if(!d.test(e)&&!/^\s{2,}\S/.test(e))break;r++}return[...t.slice(0,n),...t.slice(r)].join(`
 `).replace(/\n{3,}/g,`
 
-`).trim()}function p(e){let t=e.indexOf(`【相關提問】`);if(t!==-1)return e.slice(0,t).trimEnd();for(let t=5;t>0;t--)if(e.endsWith(`【相關提問】`.slice(0,t)))return e.slice(0,-t);return e}var m=[`電動輪椅最多補助多少？`,`買輔具前要先申請嗎？`,`長照租輪椅要自付多少？`],h=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.4c-.5.4-1.3 0-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>`,g=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,_=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l15-7-5 15-2.5-6.5z" fill="currentColor"/></svg>`,v=`
+`).trim()}function p(e){let t=e.indexOf(`【相關提問】`);if(t!==-1)return e.slice(0,t).trimEnd();for(let t=5;t>0;t--)if(e.endsWith(`【相關提問】`.slice(0,t)))return e.slice(0,-t);return e}var m=[`電動輪椅最多補助多少？`,`買輔具前要先申請嗎？`,`長照租輪椅要自付多少？`],h=[`例如：助聽器補助怎麼申請？`,`例如：輔具多久可以再申請一次？`,`例如：申請補助要準備哪些文件？`],g=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.4c-.5.4-1.3 0-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>`,_=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,v=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l15-7-5 15-2.5-6.5z" fill="currentColor"/></svg>`,y=`
 :host {
   /* 配色取自東光網站 assets/css/design-system.css（暖橘品牌色、米白底）。
      網站沒有深色模式，懸浮球也固定用淺色，才不會跟網站不搭 */
@@ -81,7 +81,8 @@ header h2 { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 700;
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .sources + .chips, .msg.bot > .chips { margin-top: 10px; }
-.chip { border: 1px solid var(--tac-accent); color: var(--tac-accent-text); background: var(--tac-bg); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; }
+/* 圓角用固定值而不是 999px：單行時看起來一樣是膠囊，問題太長換成兩行時才不會變成橢圓 */
+.chip { border: 1px solid var(--tac-accent); color: var(--tac-accent-text); background: var(--tac-bg); border-radius: 16px; padding: 5px 12px; font-size: 13.5px; line-height: 1.45; text-align: left; }
 .chip:hover { background: var(--tac-user); }
 
 form { display: flex; gap: 8px; align-items: flex-end; padding: 10px 12px 6px; border-top: 1px solid var(--tac-line); background: var(--tac-bg); }
@@ -92,6 +93,8 @@ textarea {
 }
 /* 點進輸入框時只把框線換成品牌橘，不加外圈 */
 textarea:focus { outline: none; border-color: var(--tac-accent); }
+/* 範例提問用淡色，只是提示可以問什麼，不搶回答的視線 */
+textarea::placeholder { color: var(--tac-muted); opacity: .6; }
 .send { flex: none; width: 42px; height: 42px; border: 0; border-radius: 10px; background: var(--tac-accent); color: var(--tac-accent-ink); display: grid; place-items: center; }
 .send svg { width: 20px; height: 20px; }
 .send:disabled { opacity: .4; cursor: default; }
@@ -102,20 +105,20 @@ textarea:focus { outline: none; border-color: var(--tac-accent); }
   .ball { right: 16px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } }
-`,y=class extends HTMLElement{constructor(){super(),this.messages=[],this.busy=!1,this.root=this.attachShadow({mode:`open`})}get api(){return this.getAttribute(`api`)??``}connectedCallback(){if(this.els)return;this.root.innerHTML=`
-      <style>${v}</style>
-      <button class="ball" type="button" aria-label="開啟輔具補助問答" aria-expanded="false">${h}</button>
+`,b=class extends HTMLElement{constructor(){super(),this.messages=[],this.asked=0,this.busy=!1,this.root=this.attachShadow({mode:`open`})}get api(){return this.getAttribute(`api`)??``}connectedCallback(){if(this.els)return;this.root.innerHTML=`
+      <style>${y}</style>
+      <button class="ball" type="button" aria-label="開啟輔具補助問答" aria-expanded="false">${g}</button>
       <section class="panel" role="dialog" aria-label="輔具補助問答" hidden>
         <header>
           <h2>臺南輔具補助小幫手</h2>
-          <button class="close" type="button" aria-label="關閉">${g}</button>
+          <button class="close" type="button" aria-label="關閉">${_}</button>
         </header>
         <div class="log" aria-live="polite"></div>
         <form>
-          <textarea id="tac-input" rows="1" maxlength="500" aria-label="輸入問題"></textarea>
-          <button class="send" type="submit" aria-label="送出" disabled>${_}</button>
+          <textarea id="tac-input" rows="1" maxlength="500" aria-label="輸入問題" placeholder="${h[0]}"></textarea>
+          <button class="send" type="submit" aria-label="送出" disabled>${v}</button>
         </form>
         <div class="foot">回答僅供參考，以臺南市政府社會局核定為準。</div>
       </section>`;let e=e=>this.root.querySelector(e);this.els={ball:e(`.ball`),panel:e(`.panel`),log:e(`.log`),form:e(`form`),input:e(`textarea`),send:e(`.send`)},this.els.ball.addEventListener(`click`,()=>this.toggle()),e(`.close`).addEventListener(`click`,()=>this.toggle(!1)),this.els.panel.addEventListener(`keydown`,e=>{e.key===`Escape`&&this.toggle(!1)}),this.els.input.addEventListener(`input`,()=>this.onInput()),this.els.input.addEventListener(`keydown`,e=>{e.key===`Enter`&&!e.shiftKey&&!e.isComposing&&(e.preventDefault(),this.els.form.requestSubmit())}),this.els.form.addEventListener(`submit`,e=>{e.preventDefault(),this.ask(this.els.input.value)}),document.addEventListener(`pointerdown`,e=>{!this.els.panel.hidden&&!e.composedPath().includes(this)&&this.toggle(!1,!1)}),this.els.log.addEventListener(`click`,e=>{e.target.closest?.(`.sources a`)&&i(`aid_chat_source_click`)}),this.showWelcome()}toggle(e=this.els.panel.hidden,t=!0){e&&this.els.panel.hidden&&i(`aid_chat_open`),this.els.panel.hidden=!e,this.els.ball.setAttribute(`aria-expanded`,String(e)),this.els.ball.setAttribute(`aria-label`,e?`關閉輔具補助問答`:`開啟輔具補助問答`),e?this.els.input.focus():t&&this.els.ball.focus()}onInput(){let{input:e,send:t}=this.els;e.style.height=`auto`;let n=e.offsetHeight-e.clientHeight,r=parseFloat(getComputedStyle(e).maxHeight)||1/0,i=e.scrollHeight+n;e.style.height=`${Math.min(i,r)}px`,e.style.overflowY=i>r?`auto`:`hidden`;let a=e.value.trim().length;t.disabled=this.busy||a===0}showWelcome(){let e=this.addBubble(`bot`);e.innerHTML=`<p>您好！我可以回答<strong>臺南市輔具補助</strong>的問題，包含身障輔具、醫療輔具和長照輔具的補助金額、申請資格、流程和文件。回答會附上法規出處。</p>
       <p>請不要輸入身分證字號、電話等個人資料。</p>
-      ${this.chipsHtml(m)}`,e.querySelectorAll(`.chip`).forEach(e=>e.addEventListener(`click`,()=>void this.ask(e.textContent??``,`starter`)))}addBubble(e){let t=document.createElement(`div`);return t.className=`msg ${e}`,this.els.log.append(t),this.scrollToEnd(),t}scrollToEnd(){this.els.log.scrollTop=this.els.log.scrollHeight}setBusy(e){this.busy=e,this.els.input.disabled=e,this.onInput()}async ask(e,t=`typed`){let n=e.trim().slice(0,500);if(!n||this.busy)return;if(!this.api){this.addBubble(`error`).textContent=`尚未設定問答服務網址（data-api）。`;return}t===`starter`&&i(`aid_chat_starter_click`),t===`suggestion`&&i(`aid_chat_suggestion_click`),i(`aid_chat_question`),this.els.input.value=``,this.addBubble(`user`).textContent=n;let a=this.addBubble(`bot`);a.innerHTML=`<span class="typing" aria-label="正在回答"><i></i><i></i><i></i></span>`,this.setBusy(!0);let o=this.messages.slice(-19),s=``,c=await r(this.api,[...o,{role:`user`,content:n}],{onToken:e=>{s+=e,a.innerHTML=l(p(s)),this.scrollToEnd()}});if(c.error)i(`aid_chat_error`),s||a.remove(),this.addBubble(`error`).textContent=c.error;else{let e=p(s),t=this.sourcesHtml(c.citations);a.innerHTML=l(t?f(e):e)+t+this.chipsHtml(c.suggestions??[]),a.querySelectorAll(`.chip`).forEach(e=>e.addEventListener(`click`,()=>void this.ask(e.textContent??``,`suggestion`))),c.limited||this.messages.push({role:`user`,content:n},{role:`assistant`,content:e})}this.setBusy(!1),this.scrollToEnd(),this.els.input.focus()}chipsHtml(e){return e.length?`<div class="chips">${e.map(e=>`<button type="button" class="chip">${a(e)}</button>`).join(``)}</div>`:``}sourcesHtml(e){let t=e.filter(e=>/^https?:\/\//.test(e.url));return t.length?`<div class="sources"><b>出處</b><ul>${t.map(e=>`<li><a href="${a(e.url)}" target="_blank" rel="noopener noreferrer">${a(e.title)}</a></li>`).join(``)}</ul></div>`:``}},b=`tainan-aid-chat`;customElements.get(b)||customElements.define(b,y);var x=document.currentScript?.dataset.api;function S(){if(!x||document.querySelector(b))return;let e=document.createElement(b);e.setAttribute(`api`,x),document.body.append(e)}document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,S):S()})();
+      ${this.chipsHtml(m)}`,e.querySelectorAll(`.chip`).forEach(e=>e.addEventListener(`click`,()=>void this.ask(e.textContent??``,`starter`)))}addBubble(e){let t=document.createElement(`div`);return t.className=`msg ${e}`,this.els.log.append(t),this.scrollToEnd(),t}scrollToEnd(){this.els.log.scrollTop=this.els.log.scrollHeight}setBusy(e){this.busy=e,this.els.input.disabled=e,this.onInput()}async ask(e,t=`typed`){let n=e.trim().slice(0,500);if(!n||this.busy)return;if(!this.api){this.addBubble(`error`).textContent=`尚未設定問答服務網址（data-api）。`;return}t===`starter`&&i(`aid_chat_starter_click`),t===`suggestion`&&i(`aid_chat_suggestion_click`),i(`aid_chat_question`),this.els.input.value=``,this.els.input.placeholder=h[++this.asked%h.length],this.addBubble(`user`).textContent=n;let a=this.addBubble(`bot`);a.innerHTML=`<span class="typing" aria-label="正在回答"><i></i><i></i><i></i></span>`,this.setBusy(!0);let o=this.messages.slice(-19),s=``,c=await r(this.api,[...o,{role:`user`,content:n}],{onToken:e=>{s+=e,a.innerHTML=l(p(s)),this.scrollToEnd()}});if(c.error)i(`aid_chat_error`),s||a.remove(),this.addBubble(`error`).textContent=c.error;else{let e=p(s),t=this.sourcesHtml(c.citations);a.innerHTML=l(t?f(e):e)+t+this.chipsHtml(c.suggestions??[]),a.querySelectorAll(`.chip`).forEach(e=>e.addEventListener(`click`,()=>void this.ask(e.textContent??``,`suggestion`))),c.limited||this.messages.push({role:`user`,content:n},{role:`assistant`,content:e})}this.setBusy(!1),this.scrollToEnd(),this.els.input.focus()}chipsHtml(e){return e.length?`<div class="chips">${e.map(e=>`<button type="button" class="chip">${a(e)}</button>`).join(``)}</div>`:``}sourcesHtml(e){let t=e.filter(e=>/^https?:\/\//.test(e.url));return t.length?`<div class="sources"><b>出處</b><ul>${t.map(e=>`<li><a href="${a(e.url)}" target="_blank" rel="noopener noreferrer">${a(e.title)}</a></li>`).join(``)}</ul></div>`:``}},x=`tainan-aid-chat`;customElements.get(x)||customElements.define(x,b);var S=document.currentScript?.dataset.api;function C(){if(!S||document.querySelector(x))return;let e=document.createElement(x);e.setAttribute(`api`,S),document.body.append(e)}document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,C):C()})();
