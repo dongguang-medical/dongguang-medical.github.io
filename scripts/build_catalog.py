@@ -1377,7 +1377,7 @@ def build_home_page(products):
     # 要看到東西還得再點一層。純分類目錄移到 /category/。
     cat_products = category_product_blocks(products, HOME_CAT_PREVIEW)
 
-    main = f"""    <section class="dg-hero search-hide" aria-labelledby="home-title">
+    main = f"""    <section class="dg-hero" aria-labelledby="home-title">
       <picture class="dg-hero-photo">
         <source media="(max-width: 600px)" srcset="/assets/images/home-care-mobile.webp">
         <img src="/assets/images/home-care.webp" alt="居家照護情境：輪椅、拐杖與血壓計" width="2172" height="724" fetchpriority="high">
@@ -1387,17 +1387,17 @@ def build_home_page(products):
           <p class="dg-hero-eyebrow">台南在地・用心服務</p>
           <h1 id="home-title">照顧家人的需要，<br>東光陪您一起找。</h1>
           <p class="dg-hero-sub">醫療器材・行動輔具・日常照護用品</p>
-          <div class="dg-hero-actions"><a class="dg-hero-button dg-hero-button-primary" href="#featured">瀏覽商品</a><a class="dg-hero-button dg-hero-button-outline" href="/rental/">詢問租賃</a></div>
+          <form class="cat-search dg-hero-search" role="search" onsubmit="event.preventDefault(); document.getElementById('cat-search-input').dispatchEvent(new Event('input'))">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品" aria-controls="cat-search-results">
+            <button type="submit">搜尋</button>
+          </form>
         </div>
       </div>
     </section>
     <div class="cat-section home-screen1">
       <div class="cat-container">
-        <div class="cat-search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品">
-        </div>
-        <div id="cat-search-results" hidden>
+        <div id="cat-search-results" hidden aria-live="polite">
           <div class="cat-grid" id="cat-results-grid"></div>
           <div class="cat-empty" id="cat-no-results" hidden>找不到符合的商品，歡迎來電 <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> 詢問，門市品項更齊全。</div>
         </div>
