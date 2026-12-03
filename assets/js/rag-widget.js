@@ -18,6 +18,24 @@
   --tac-line: #F0DCC6;         /* --color-border */
   --tac-user: #FEF0E4;         /* --color-primary-pale */
   --tac-font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+
+  /* 外觀尺寸。以下全部是預設值：嵌入的網站可以在自己的 CSS 對 tainan-aid-chat 標籤
+     設定同名變數覆蓋（外層網站的設定優先於這裡），不用改這支程式。
+     標 (px) 的會被程式拿去計算位置，只能用 px */
+  --tac-font-size: 15px;            /* 對話框內文字大小 */
+  --tac-ball-size: 60px;            /* 懸浮球直徑 */
+  --tac-ball-right: 20px;           /* 懸浮球預設離視窗右邊 */
+  --tac-ball-bottom: 20px;          /* 懸浮球預設離視窗下邊 */
+  --tac-ball-shadow: 0 6px 20px rgba(0,0,0,.22);
+  --tac-panel-width: 380px;         /* (px) 對話框寬度 */
+  --tac-panel-height: 600px;        /* (px) 對話框最高高度，視窗不夠高時自動縮 */
+  --tac-panel-gap: 20px;            /* (px) 對話框和懸浮球之間的距離 */
+  --tac-edge: 12px;                 /* (px) 懸浮球、對話框離視窗邊緣至少留多少 */
+  --tac-panel-radius: 14px;         /* 對話框圓角 */
+  --tac-panel-shadow: 0 12px 40px rgba(0,0,0,.25);
+  --tac-expanded-width: 880px;      /* 放大後最寬多少 */
+  --tac-expanded-margin: 24px;      /* 放大後離視窗邊緣多少 */
+  --tac-z: 2147483000;              /* 疊放順序，網站有東西蓋住球時調大 */
   all: initial;
 }
 /* 字型與文字顏色設在內層：網站的樣式選不到 Shadow DOM 裡的元素，只會透過繼承影響外層標籤 */
@@ -29,18 +47,21 @@ button:focus-visible, a:focus-visible {
 }
 
 /* dock 是懸浮球加上旁邊的隱藏鈕，拖曳時整組一起移動 */
-.dock { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; width: 60px; height: 60px; }
+.dock {
+  position: fixed; right: var(--tac-ball-right); bottom: var(--tac-ball-bottom); z-index: var(--tac-z);
+  width: var(--tac-ball-size); height: var(--tac-ball-size);
+}
 .dock[hidden] { display: none; }
 .ball {
-  width: 60px; height: 60px; border-radius: 50%; border: 0;
+  width: 100%; height: 100%; border-radius: 50%; border: 0;
   background: var(--tac-accent); color: var(--tac-accent-ink);
-  box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  box-shadow: var(--tac-ball-shadow);
   display: grid; place-items: center;
   touch-action: none; /* 手機上按住拖曳時不要捲動頁面 */
   cursor: grab;
 }
 .dock.dragging .ball { cursor: grabbing; filter: brightness(1.08); }
-.ball svg { width: 28px; height: 28px; pointer-events: none; }
+.ball svg { width: 47%; height: 47%; pointer-events: none; }
 .ball:hover { filter: brightness(1.08); }
 /* 左上角的小叉叉：不需要小幫手的人可以把它隱藏 */
 .dismiss {
@@ -59,18 +80,21 @@ button:focus-visible, a:focus-visible {
 
 /* 預設位置對應懸浮球在右下角；實際位置由 place() 依懸浮球位置計算 */
 .panel {
-  position: fixed; right: 20px; bottom: 100px; z-index: 2147483000;
-  width: 380px; height: min(600px, calc(100vh - 120px));
-  background: var(--tac-bg); border: 1px solid var(--tac-line); border-radius: 14px;
-  box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  --tac-panel-bottom: calc(var(--tac-ball-bottom) + var(--tac-ball-size) + var(--tac-panel-gap));
+  position: fixed; right: var(--tac-ball-right); bottom: var(--tac-panel-bottom); z-index: var(--tac-z);
+  width: min(var(--tac-panel-width), calc(100vw - 2 * var(--tac-edge)));
+  height: min(var(--tac-panel-height), calc(100vh - var(--tac-panel-bottom) - var(--tac-edge)));
+  background: var(--tac-bg); border: 1px solid var(--tac-line); border-radius: var(--tac-panel-radius);
+  box-shadow: var(--tac-panel-shadow);
   display: flex; flex-direction: column; overflow: hidden;
-  font-size: 15px; line-height: 1.65;
+  font-size: var(--tac-font-size); line-height: 1.65;
 }
 .panel[hidden] { display: none; }
 /* 放大：置中的大視窗 */
 .panel.expanded {
-  top: 24px; left: 50%; right: auto; bottom: auto; transform: translateX(-50%);
-  width: min(880px, calc(100vw - 48px)); height: calc(100vh - 48px);
+  top: var(--tac-expanded-margin); left: 50%; right: auto; bottom: auto; transform: translateX(-50%);
+  width: min(var(--tac-expanded-width), calc(100vw - 2 * var(--tac-expanded-margin)));
+  height: calc(100vh - 2 * var(--tac-expanded-margin));
 }
 
 header {
@@ -128,7 +152,6 @@ textarea::placeholder { color: var(--tac-muted); opacity: .6; }
 
 @media (max-width: 480px) {
   .panel, .panel.expanded { inset: 0; width: auto; height: 100%; border-radius: 0; border: 0; transform: none; }
-  .dock { right: 16px; bottom: 16px; }
   .expand { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } }
@@ -150,6 +173,6 @@ textarea::placeholder { color: var(--tac-muted); opacity: .6; }
           <button class="send" type="submit" aria-label="送出" disabled>${w}</button>
         </form>
         <div class="foot">回答僅供參考，以臺南市政府社會局核定為準。</div>
-      </section>`;let e=e=>this.root.querySelector(e);this.els={dock:e(`.dock`),ball:e(`.ball`),panel:e(`.panel`),log:e(`.log`),form:e(`form`),input:e(`textarea`),send:e(`.send`),expand:e(`.expand`)},g(h)===`1`&&(this.style.display=`none`),this.restorePosition(),this.els.ball.addEventListener(`click`,()=>{this.justDragged||this.toggle()}),this.els.ball.addEventListener(`pointerdown`,e=>this.onDragStart(e)),window.addEventListener(`pointermove`,e=>this.onDragMove(e)),window.addEventListener(`pointerup`,e=>this.onDragEnd(e)),window.addEventListener(`pointercancel`,e=>this.onDragEnd(e)),e(`.dismiss`).addEventListener(`click`,()=>this.dismiss()),this.els.expand.addEventListener(`click`,()=>this.setExpanded(!this.expanded)),e(`.close`).addEventListener(`click`,()=>this.toggle(!1)),window.addEventListener(`resize`,()=>{this.pos&&this.moveDock(this.pos.right,this.pos.bottom),this.place()}),this.els.panel.addEventListener(`keydown`,e=>{e.key===`Escape`&&this.toggle(!1)}),this.els.input.addEventListener(`input`,()=>this.onInput()),this.els.input.addEventListener(`keydown`,e=>{e.key===`Enter`&&!e.shiftKey&&!e.isComposing&&(e.preventDefault(),this.els.form.requestSubmit())}),this.els.form.addEventListener(`submit`,e=>{e.preventDefault(),this.ask(this.els.input.value)}),document.addEventListener(`pointerdown`,e=>{!this.els.panel.hidden&&!e.composedPath().includes(this)&&this.toggle(!1,!1)}),this.els.log.addEventListener(`click`,e=>{e.target.closest?.(`.sources a`)&&i(`aid_chat_source_click`)}),this.showWelcome()}toggle(e=this.els.panel.hidden,t=!0){e&&this.els.panel.hidden&&i(`aid_chat_open`),e&&this.place(),this.els.panel.hidden=!e,this.els.ball.setAttribute(`aria-expanded`,String(e)),this.els.ball.setAttribute(`aria-label`,e?`關閉輔具補助問答`:`開啟輔具補助問答`),e?this.els.input.focus():t&&this.els.ball.focus()}dismiss(){i(`aid_chat_dismiss`),this.toggle(!1,!1),this.style.display=`none`,_(h,`1`)}setExpanded(e){this.expanded=e,this.els.panel.classList.toggle(`expanded`,e),this.els.expand.innerHTML=e?C:S,this.els.expand.setAttribute(`aria-label`,e?`縮小對話框`:`放大對話框`),this.els.expand.title=e?`縮小`:`放大`,this.place(),this.scrollToEnd()}place(){let{panel:e,dock:t}=this.els,n=e.style,r=window.innerWidth,i=window.innerHeight;if(this.expanded||r<=480||!this.pos){n.left=n.top=n.right=n.bottom=n.width=n.height=``;return}let a=t.getBoundingClientRect(),o=Math.min(380,r-24),s=a.left+a.width/2>=r/2?a.right-o:a.left;s=Math.max(12,Math.min(s,r-12-o));let c=a.top-20-12,l=i-a.bottom-20-12,u=c>=360||c>=l,d=Math.max(200,Math.min(600,u?c:l)),f=u?a.top-20-d:a.bottom+20;f=Math.max(12,Math.min(f,i-12-d)),n.right=n.bottom=`auto`,n.left=`${s}px`,n.top=`${f}px`,n.width=`${o}px`,n.height=`${d}px`}restorePosition(){let e=g(m);if(e)try{let{right:t,bottom:n}=JSON.parse(e);typeof t==`number`&&typeof n==`number`&&this.moveDock(t,n)}catch{}}moveDock(e,t){let n=this.els.dock.offsetWidth||60,r=(e,t)=>Math.max(12,Math.min(e,t-n-12));this.pos={right:r(e,window.innerWidth),bottom:r(t,window.innerHeight)},this.els.dock.style.right=`${this.pos.right}px`,this.els.dock.style.bottom=`${this.pos.bottom}px`}onDragStart(e){if(e.button!==0)return;let t=this.els.dock.getBoundingClientRect();this.drag={id:e.pointerId,x:e.clientX,y:e.clientY,right:window.innerWidth-t.right,bottom:window.innerHeight-t.bottom,moved:!1}}onDragMove(e){let t=this.drag;if(!t||t.id!==e.pointerId)return;let n=e.clientX-t.x,r=e.clientY-t.y;if(!t.moved){if(Math.hypot(n,r)<6)return;t.moved=!0,this.els.dock.classList.add(`dragging`)}this.moveDock(t.right-n,t.bottom-r),this.els.panel.hidden||this.place()}onDragEnd(e){let t=this.drag;t&&t.id===e.pointerId&&(this.drag=null,t.moved&&(this.els.dock.classList.remove(`dragging`),this.pos&&_(m,JSON.stringify(this.pos)),this.justDragged=!0,setTimeout(()=>{this.justDragged=!1},0)))}onInput(){let{input:e,send:t}=this.els;e.style.height=`auto`;let n=e.offsetHeight-e.clientHeight,r=parseFloat(getComputedStyle(e).maxHeight)||1/0,i=e.scrollHeight+n;e.style.height=`${Math.min(i,r)}px`,e.style.overflowY=i>r?`auto`:`hidden`;let a=e.value.trim().length;t.disabled=this.busy||a===0}showWelcome(){let e=this.addBubble(`bot`);e.innerHTML=`<p>您好！我可以回答<strong>臺南市輔具補助</strong>的問題，包含身障輔具、醫療輔具和長照輔具的補助金額、申請資格、流程和文件。回答會附上法規出處。</p>
+      </section>`;let e=e=>this.root.querySelector(e);this.els={dock:e(`.dock`),ball:e(`.ball`),panel:e(`.panel`),log:e(`.log`),form:e(`form`),input:e(`textarea`),send:e(`.send`),expand:e(`.expand`)},g(h)===`1`&&(this.style.display=`none`),this.restorePosition(),this.els.ball.addEventListener(`click`,()=>{this.justDragged||this.toggle()}),this.els.ball.addEventListener(`pointerdown`,e=>this.onDragStart(e)),window.addEventListener(`pointermove`,e=>this.onDragMove(e)),window.addEventListener(`pointerup`,e=>this.onDragEnd(e)),window.addEventListener(`pointercancel`,e=>this.onDragEnd(e)),e(`.dismiss`).addEventListener(`click`,()=>this.dismiss()),this.els.expand.addEventListener(`click`,()=>this.setExpanded(!this.expanded)),e(`.close`).addEventListener(`click`,()=>this.toggle(!1)),window.addEventListener(`resize`,()=>{this.pos&&this.moveDock(this.pos.right,this.pos.bottom),this.place()}),this.els.panel.addEventListener(`keydown`,e=>{e.key===`Escape`&&this.toggle(!1)}),this.els.input.addEventListener(`input`,()=>this.onInput()),this.els.input.addEventListener(`keydown`,e=>{e.key===`Enter`&&!e.shiftKey&&!e.isComposing&&(e.preventDefault(),this.els.form.requestSubmit())}),this.els.form.addEventListener(`submit`,e=>{e.preventDefault(),this.ask(this.els.input.value)}),document.addEventListener(`pointerdown`,e=>{!this.els.panel.hidden&&!e.composedPath().includes(this)&&this.toggle(!1,!1)}),this.els.log.addEventListener(`click`,e=>{e.target.closest?.(`.sources a`)&&i(`aid_chat_source_click`)}),this.showWelcome()}toggle(e=this.els.panel.hidden,t=!0){e&&this.els.panel.hidden&&i(`aid_chat_open`),e&&this.place(),this.els.panel.hidden=!e,this.els.ball.setAttribute(`aria-expanded`,String(e)),this.els.ball.setAttribute(`aria-label`,e?`關閉輔具補助問答`:`開啟輔具補助問答`),e?this.els.input.focus():t&&this.els.ball.focus()}dismiss(){i(`aid_chat_dismiss`),this.toggle(!1,!1),this.style.display=`none`,_(h,`1`)}setExpanded(e){this.expanded=e,this.els.panel.classList.toggle(`expanded`,e),this.els.expand.innerHTML=e?C:S,this.els.expand.setAttribute(`aria-label`,e?`縮小對話框`:`放大對話框`),this.els.expand.title=e?`縮小`:`放大`,this.place(),this.scrollToEnd()}place(){let{panel:e,dock:t}=this.els,n=e.style,r=window.innerWidth,i=window.innerHeight;if(this.expanded||r<=480||!this.pos){n.left=n.top=n.right=n.bottom=n.width=n.height=``;return}let a=this.cssPx(`--tac-panel-width`,380),o=this.cssPx(`--tac-panel-height`,600),s=this.cssPx(`--tac-panel-gap`,20),c=this.cssPx(`--tac-edge`,12),l=t.getBoundingClientRect(),u=Math.min(a,r-c*2),d=l.left+l.width/2>=r/2?l.right-u:l.left;d=Math.max(c,Math.min(d,r-c-u));let f=l.top-s-c,p=i-l.bottom-s-c,m=f>=Math.min(o,360)||f>=p,h=Math.max(200,Math.min(o,m?f:p)),g=m?l.top-s-h:l.bottom+s;g=Math.max(c,Math.min(g,i-c-h)),n.right=n.bottom=`auto`,n.left=`${d}px`,n.top=`${g}px`,n.width=`${u}px`,n.height=`${h}px`}cssPx(e,t){let n=parseFloat(getComputedStyle(this).getPropertyValue(e));return Number.isFinite(n)?n:t}restorePosition(){let e=g(m);if(e)try{let{right:t,bottom:n}=JSON.parse(e);typeof t==`number`&&typeof n==`number`&&this.moveDock(t,n)}catch{}}moveDock(e,t){let n=this.els.dock.offsetWidth||60,r=this.cssPx(`--tac-edge`,12),i=(e,t)=>Math.max(r,Math.min(e,t-n-r));this.pos={right:i(e,window.innerWidth),bottom:i(t,window.innerHeight)},this.els.dock.style.right=`${this.pos.right}px`,this.els.dock.style.bottom=`${this.pos.bottom}px`}onDragStart(e){if(e.button!==0)return;let t=this.els.dock.getBoundingClientRect();this.drag={id:e.pointerId,x:e.clientX,y:e.clientY,right:window.innerWidth-t.right,bottom:window.innerHeight-t.bottom,moved:!1}}onDragMove(e){let t=this.drag;if(!t||t.id!==e.pointerId)return;let n=e.clientX-t.x,r=e.clientY-t.y;if(!t.moved){if(Math.hypot(n,r)<6)return;t.moved=!0,this.els.dock.classList.add(`dragging`)}this.moveDock(t.right-n,t.bottom-r),this.els.panel.hidden||this.place()}onDragEnd(e){let t=this.drag;t&&t.id===e.pointerId&&(this.drag=null,t.moved&&(this.els.dock.classList.remove(`dragging`),this.pos&&_(m,JSON.stringify(this.pos)),this.justDragged=!0,setTimeout(()=>{this.justDragged=!1},0)))}onInput(){let{input:e,send:t}=this.els;e.style.height=`auto`;let n=e.offsetHeight-e.clientHeight,r=parseFloat(getComputedStyle(e).maxHeight)||1/0,i=e.scrollHeight+n;e.style.height=`${Math.min(i,r)}px`,e.style.overflowY=i>r?`auto`:`hidden`;let a=e.value.trim().length;t.disabled=this.busy||a===0}showWelcome(){let e=this.addBubble(`bot`);e.innerHTML=`<p>您好！我可以回答<strong>臺南市輔具補助</strong>的問題，包含身障輔具、醫療輔具和長照輔具的補助金額、申請資格、流程和文件。回答會附上法規出處。</p>
       <p>請不要輸入身分證字號、電話等個人資料。</p>
       ${this.chipsHtml(v)}`,e.querySelectorAll(`.chip`).forEach(e=>e.addEventListener(`click`,()=>void this.ask(e.textContent??``,`starter`)))}addBubble(e){let t=document.createElement(`div`);return t.className=`msg ${e}`,this.els.log.append(t),this.scrollToEnd(),t}scrollToEnd(){this.els.log.scrollTop=this.els.log.scrollHeight}setBusy(e){this.busy=e,this.els.input.disabled=e,this.onInput()}async ask(e,t=`typed`){let n=e.trim().slice(0,500);if(!n||this.busy)return;if(!this.api){this.addBubble(`error`).textContent=`尚未設定問答服務網址（data-api）。`;return}t===`starter`&&i(`aid_chat_starter_click`),t===`suggestion`&&i(`aid_chat_suggestion_click`),i(`aid_chat_question`),this.els.input.value=``,this.els.input.placeholder=y[++this.asked%y.length],this.addBubble(`user`).textContent=n;let a=this.addBubble(`bot`);a.innerHTML=`<span class="typing" aria-label="正在回答"><i></i><i></i><i></i></span>`,this.setBusy(!0);let o=this.messages.slice(-19),s=``,c=await r(this.api,[...o,{role:`user`,content:n}],{onToken:e=>{s+=e,a.innerHTML=l(p(s)),this.scrollToEnd()}});if(c.error)i(`aid_chat_error`),s||a.remove(),this.addBubble(`error`).textContent=c.error;else{let e=p(s),t=this.sourcesHtml(c.citations);a.innerHTML=l(t?f(e):e)+t+this.chipsHtml(c.suggestions??[]),a.querySelectorAll(`.chip`).forEach(e=>e.addEventListener(`click`,()=>void this.ask(e.textContent??``,`suggestion`))),c.limited||this.messages.push({role:`user`,content:n},{role:`assistant`,content:e})}this.setBusy(!1),this.scrollToEnd(),this.els.input.focus()}chipsHtml(e){return e.length?`<div class="chips">${e.map(e=>`<button type="button" class="chip">${a(e)}</button>`).join(``)}</div>`:``}sourcesHtml(e){let t=e.filter(e=>/^https?:\/\//.test(e.url));return t.length?`<div class="sources"><b>出處</b><ul>${t.map(e=>`<li><a href="${a(e.url)}" target="_blank" rel="noopener noreferrer">${a(e.title)}</a></li>`).join(``)}</ul></div>`:``}},D=`tainan-aid-chat`;customElements.get(D)||customElements.define(D,E);var O=document.currentScript?.dataset.api;function k(){if(!O||document.querySelector(D))return;let e=document.createElement(D);e.setAttribute(`api`,O),document.body.append(e)}document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,k):k()})();
