@@ -904,8 +904,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
+  justify-content: center;
   margin-bottom: 24px;
 }
 
@@ -965,18 +964,6 @@
   font-size: 14px;
   color: var(--color-text-secondary);
 }
-
-.intro-rating-write {
-  font-size: 14px;
-  font-weight: 600;
-  color: white;
-  background: #1A73E8;
-  padding: 9px 18px;
-  border-radius: 999px;
-  text-decoration: none;
-}
-
-.intro-rating-write:hover { background: #1765CC; }
 
 .intro-reviews-cta {
   text-align: center;
