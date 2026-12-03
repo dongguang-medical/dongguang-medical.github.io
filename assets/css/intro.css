@@ -917,8 +917,8 @@
 }
 
 .intro-rating-score {
-  font-size: 56px;
-  font-weight: 400;
+  font-size: 52px;
+  font-weight: 700;
   line-height: 1;
   color: var(--color-text-primary);
 }
@@ -951,10 +951,19 @@
 
 .intro-rating-count:hover { text-decoration: underline; }
 
-.intro-rating-summary > .intro-g-logo {
-  width: 32px;
-  height: 32px;
-  margin-bottom: 10px;
+.intro-rating-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.intro-rating-title .intro-g-logo {
+  width: 24px;
+  height: 24px;
 }
 
 .intro-rating-dist {
