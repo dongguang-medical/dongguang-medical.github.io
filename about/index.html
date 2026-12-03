@@ -56,8 +56,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/design-system.css?v=ddb3eca5b4">
-  <link rel="stylesheet" href="/assets/css/intro.css?v=ddb3eca5b4">
+  <link rel="stylesheet" href="/assets/css/design-system.css?v=69e18b62b6">
+  <link rel="stylesheet" href="/assets/css/intro.css?v=69e18b62b6">
 </head>
 <body>
 
@@ -235,8 +235,10 @@
     </section>
 
     <!-- ===== REVIEWS ===== -->
-    <!-- 評論內容手動自 Google 地圖複製；日期寫實際年月（不要寫「N 個月前」，會過時）。
-         總星等與評論數也要一併手動更新。 -->
+    <!-- 評論手動自 Google 地圖複製，文字照原文（含表情符號）。
+         datetime 填評論日期（Google 只顯示「N 週前」時，以複製當天往回推算），
+         頁面會自動換算成「N 週前」；標籤內的年月是沒有 JavaScript 時顯示的備援。
+         總星等（4.6）與評論數（40）也要一併手動更新。 -->
     <section class="intro-section" id="reviews">
       <div class="intro-container">
         <div class="intro-heading">
@@ -244,65 +246,72 @@
           <h2>他們這樣說</h2>
           <p>來自 Google 地圖的真實評論，感謝每一位給予支持的顧客</p>
         </div>
-        <a class="intro-rating-summary" href="https://maps.app.goo.gl/oTmmQYBDbMYAwQVXA" target="_blank" rel="noopener">
-          <svg class="intro-g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
-          <span class="intro-rating-score">4.6</span>
-          <span class="intro-rating-stars" aria-label="4.6 顆星（滿分 5 顆）"><span class="intro-rating-stars-fill" style="width:92%">★★★★★</span>★★★★★</span>
-          <span class="intro-rating-count">40 則 Google 評論</span>
-        </a>
+        <div class="intro-rating-bar">
+          <div class="intro-rating-summary">
+            <svg class="intro-g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
+            <div>
+              <div class="intro-rating-title">Google 評論</div>
+              <div class="intro-rating-line">
+                <span class="intro-rating-score">4.6</span>
+                <span class="intro-rating-stars" aria-label="4.6 顆星（滿分 5 顆）"><span class="intro-rating-stars-fill" style="width:92%">★★★★★</span>★★★★★</span>
+                <a class="intro-rating-count" href="https://maps.app.goo.gl/oTmmQYBDbMYAwQVXA" target="_blank" rel="noopener">40 則評論</a>
+              </div>
+            </div>
+          </div>
+          <a class="intro-rating-write" href="https://maps.app.goo.gl/oTmmQYBDbMYAwQVXA" target="_blank" rel="noopener">在 Google 上評論我們</a>
+        </div>
         <div class="intro-reviews-grid">
 
-          <div class="intro-review-card">
+          <article class="intro-review-card">
             <div class="intro-review-header">
-              <div class="intro-review-avatar">顏</div>
+              <div class="intro-review-avatar intro-avatar-blue">顏</div>
               <div>
                 <div class="intro-review-name">顏世鈞</div>
-                <div class="intro-review-meta">在地嚮導・24 則評論</div>
+                <div class="intro-review-meta">在地嚮導・24 則評論・110 張相片</div>
               </div>
               <svg class="intro-g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
             </div>
             <div class="intro-review-rating">
               <span class="intro-review-stars" aria-label="5 顆星">★★★★★</span>
-              <span class="intro-review-time">2026 年 11 月</span>
+              <time class="intro-review-time" datetime="2026-11-12">2026 年 11 月</time>
             </div>
-            <p class="intro-review-text">自從市政府長照無障礙設施申請評估通過後，便開始尋找施作廠商，很幸運可以找到「東光醫療器材公司」。<br><br>從接案、現勘、丈量、評估，完全依家屬與使用人的需求為考量，再到報價、備料、施工，全程都由許先生負責，家裡長輩非常滿意，也改善原來生活的不便，增加安全性，值得推薦！</p>
-            <div class="intro-review-reply">
-              <div class="intro-review-reply-name">東光儀器有限公司（業主回覆）</div>
-              <p>謝謝顏先生選擇我們為您服務！我們會持續努力為更多需要的人服務</p>
-            </div>
-          </div>
+            <p class="intro-review-text">自從市政府長照無障礙設施申請評估通過後，便開始尋找施作廠商，很幸運可以找到「東光醫療器材公司」<br><br>從接案、現勘、丈量、評估，完全依家屬與使用人的需求為考量，再到報價、備料、施工，全程都由許先生負責，家裡長輩非常滿意，也改善原來生活的不便，增加安全性，值得推薦！</p>
+            <button type="button" class="intro-review-more" hidden>顯示更多</button>
+          </article>
 
-          <div class="intro-review-card">
+          <article class="intro-review-card">
             <div class="intro-review-header">
-              <div class="intro-review-avatar">李</div>
+              <div class="intro-review-avatar intro-avatar-teal">李</div>
               <div>
                 <div class="intro-review-name">李佩珊</div>
-                <div class="intro-review-meta">在地嚮導・20 則評論</div>
+                <div class="intro-review-meta">在地嚮導・20 則評論・2 張相片</div>
               </div>
               <svg class="intro-g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
             </div>
             <div class="intro-review-rating">
               <span class="intro-review-stars" aria-label="5 顆星">★★★★★</span>
-              <span class="intro-review-time">2026 年 9 月</span>
+              <time class="intro-review-time" datetime="2026-09-03">2026 年 9 月</time>
             </div>
-            <p class="intro-review-text">配合政府有長照補助而加裝浴室和樓梯的不鏽鋼扶手，施作人員非常專業，發現洗臉盆的扶手過大尺吋不合不會因為場地裝得下而硬裝，設身處地為使用者著想，覺得媽媽這裡的浴室空間狹小，再裝過大的扶手之後，浴室的可使用空間會更窄，於是就直接重做，負責任的態度讓我們很放心。</p>
-          </div>
+            <p class="intro-review-text">配合政府有長照補助而加裝浴室和樓梯的不鏽鋼扶手，施作人員非常專業，發現洗臉盆的扶手過大尺吋不合不會因為場地裝得下而硬裝，設身處地為使用者著想，覺得媽媽這裡的浴室空間狹小，再裝過大的扶手之後，浴室的可使用空間會更窄，於是就直接重做，負責任的態度讓我們很放心💗</p>
+            <button type="button" class="intro-review-more" hidden>顯示更多</button>
+          </article>
 
-          <div class="intro-review-card">
+          <article class="intro-review-card">
             <div class="intro-review-header">
-              <div class="intro-review-avatar">Y</div>
+              <div class="intro-review-avatar intro-avatar-purple">Y</div>
               <div>
                 <div class="intro-review-name">Yuna Yang</div>
-                <div class="intro-review-meta">在地嚮導・360 則評論</div>
+                <div class="intro-review-meta">在地嚮導・360 則評論・1,572 張相片</div>
               </div>
               <svg class="intro-g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2.2 20.4 2.2 24s.8 7 2.3 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
             </div>
             <div class="intro-review-rating">
               <span class="intro-review-stars" aria-label="5 顆星">★★★★★</span>
-              <span class="intro-review-time">2026 年 4 月</span>
+              <time class="intro-review-time" datetime="2026-04-03">2026 年 4 月</time>
             </div>
-            <p class="intro-review-text">從測量估價、材質細心解說、確定時間到府安裝，兩位師傅都很有禮貌，也很細心，安裝後清潔的乾淨溜溜～ 老人家相當開心，一直稱讚。<br>感謝有你們，推薦給有需要環改的家庭。</p>
-          </div>
+            <p class="intro-review-text">從測量估價、材質細心解說、確定時間到府安裝，兩位師傅都很有禮貌，也很細心，安裝後清潔的乾淨溜溜～ 老人家相當開心，一直稱讚🥰🥰<br>感謝有你們💖🙏<br>推薦給有需要環改的家庭🏡</p>
+            <button type="button" class="intro-review-more" hidden>顯示更多</button>
+          </article>
 
         </div>
         <div class="intro-reviews-cta">
@@ -312,6 +321,34 @@
           </a>
         </div>
       </div>
+      <script>
+        (function () {
+          var root = document.getElementById('reviews');
+          if (!root) return;
+          // 評論日期換算成 Google 式的相對時間（3 週前、8 個月前）
+          var now = Date.now();
+          root.querySelectorAll('time[datetime]').forEach(function (t) {
+            var d = Math.floor((now - new Date(t.getAttribute('datetime')).getTime()) / 86400000);
+            if (isNaN(d) || d < 0) return;
+            var txt = d < 1 ? '今天' : d < 7 ? d + ' 天前' : d < 30 ? Math.floor(d / 7) + ' 週前'
+                    : d < 350 ? Math.max(1, Math.round(d / 30.4)) + ' 個月前' : Math.max(1, Math.round(d / 365)) + ' 年前';
+            t.title = t.textContent;
+            t.textContent = txt;
+          });
+          // 長評論先收合，超過行數才出現「顯示更多」
+          root.querySelectorAll('.intro-review-card').forEach(function (card) {
+            var text = card.querySelector('.intro-review-text');
+            var btn = card.querySelector('.intro-review-more');
+            text.classList.add('is-clamped');
+            if (text.scrollHeight - text.clientHeight < 4) { text.classList.remove('is-clamped'); return; }
+            btn.hidden = false;
+            btn.addEventListener('click', function () {
+              var open = text.classList.toggle('is-clamped') === false;
+              btn.textContent = open ? '顯示較少' : '顯示更多';
+            });
+          });
+        })();
+      </script>
     </section>
 
     <!-- ===== BACK CTA ===== -->

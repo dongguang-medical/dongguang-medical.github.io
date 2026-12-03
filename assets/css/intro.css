@@ -800,71 +800,49 @@
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .intro-review-header {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
 }
 
+/* 沒有大頭貼時，Google 用彩色圓底加姓名首字；這裡照那個樣式給每人不同顏色 */
 .intro-review-avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--color-primary);
   color: white;
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 2px solid var(--color-primary-pale);
 }
+.intro-avatar-blue   { background: #5C6BC0; }
+.intro-avatar-teal   { background: #00897B; }
+.intro-avatar-purple { background: #8E24AA; }
+.intro-avatar-orange { background: #EF6C00; }
+.intro-avatar-brown  { background: #6D4C41; }
+.intro-avatar-pink   { background: #D81B60; }
 
 .intro-review-name {
-  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 600;
   color: var(--color-text-primary);
 }
 
 .intro-review-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-muted);
   margin-top: 1px;
 }
 
-.intro-review-rating {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.intro-review-stars {
-  color: var(--color-primary-light);
-  font-size: 14px;
-  letter-spacing: 2px;
-}
-
-.intro-review-text {
-  font-size: 14px;
-  color: var(--color-text-secondary);
-  line-height: 1.8;
-  flex: 1;
-  border-top: 1px solid var(--color-border-light);
-  padding-top: 12px;
-}
-
-.intro-review-time {
-  font-size: 12px;
-  color: var(--color-text-muted);
-}
-
-/* 評論卡右上角的 Google 標誌，表示評論來源 */
 .intro-review-header .intro-g-logo {
   width: 18px;
   height: 18px;
@@ -873,68 +851,109 @@
   flex-shrink: 0;
 }
 
-.intro-review-reply {
-  background: var(--color-bg);
-  border-left: 3px solid var(--color-border);
-  border-radius: 0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0;
-  padding: 10px 12px;
-}
-
-.intro-review-reply-name {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin-bottom: 4px;
-}
-
-.intro-review-reply p {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  line-height: 1.7;
-}
-
-/* 總星等徽章 */
-.intro-rating-summary {
+.intro-review-rating {
   display: flex;
-  width: fit-content;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 10px 12px;
-  margin: 0 auto 24px;
-  padding: 12px 22px;
+  gap: 8px;
+}
+
+/* 評論星星用 Google 的黃色，讓人一眼認出是 Google 評分 */
+.intro-review-stars,
+.intro-rating-stars-fill {
+  color: #FBBC04;
+}
+
+.intro-review-stars {
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.intro-review-time {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.intro-review-text {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  line-height: 1.75;
+}
+
+.intro-review-text.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+.intro-review-more {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1A73E8;
+  cursor: pointer;
+}
+
+.intro-review-more:hover { text-decoration: underline; }
+
+/* 總星等列 */
+.intro-rating-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  text-decoration: none;
-  color: var(--color-text-primary);
-  transition: box-shadow var(--transition-fast);
 }
 
-.intro-rating-summary:hover {
-  box-shadow: var(--shadow-md, var(--shadow-sm));
+.intro-rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .intro-rating-summary .intro-g-logo {
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.intro-rating-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.intro-rating-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 2px;
 }
 
 .intro-rating-score {
-  font-family: var(--font-heading);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1;
+  color: var(--color-text-primary);
 }
 
 .intro-rating-stars {
   position: relative;
   display: inline-block;
-  font-size: 20px;
-  letter-spacing: 2px;
+  font-size: 18px;
+  letter-spacing: 1px;
   line-height: 1;
-  color: var(--color-border);
+  color: #DADCE0;
 }
 
 .intro-rating-stars-fill {
@@ -942,13 +961,24 @@
   inset: 0 auto 0 0;
   overflow: hidden;
   white-space: nowrap;
-  color: var(--color-primary-light);
 }
 
 .intro-rating-count {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--color-text-secondary);
 }
+
+.intro-rating-write {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  background: #1A73E8;
+  padding: 9px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.intro-rating-write:hover { background: #1765CC; }
 
 .intro-reviews-cta {
   text-align: center;
