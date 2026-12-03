@@ -71,6 +71,8 @@ function formatPrice(value, valueMax = null) {
   return `NT$${thousands(value)}`;
 }
 
+// 給店員的待補充備註開頭字樣（同 build_catalog.py 的 STAFF_NOTE_MARK）
+const STAFF_NOTE_MARK = '【待店員補充';
 const BOLD_RE = /\*\*(.+?)\*\*/g;
 // 斜體：前後不能緊貼英數字（JS 的 \w 本來就只算英數），網址裡的底線才不會被誤判
 const ITALIC_RE = /(?<![\w*])([*_])(?=\S)(.+?)(?<=\S)\1(?![\w*])/g;
@@ -96,6 +98,11 @@ function mdToHtml(md, minHeading = 3, imageUrl = undefined) {
   for (const block of md.trim().split(/\n\s*\n/)) {
     const lines = block.split('\n').filter((ln) => ln.trim()).map((ln) => ln.trimEnd());
     if (!lines.length) continue;
+    if (lines[0].trimStart().startsWith(STAFF_NOTE_MARK)) {
+      // 網站上不顯示（同 md_to_html），預覽裡標出來提醒店員
+      parts.push(`<p style="background:#fff3c4;border-left:4px solid #e0a800;padding:8px 12px">${lines.map(inl).join('<br>')}<br><small>（這段只在後台看得到，網站上不會顯示）</small></p>`);
+      continue;
+    }
     if (lines.every((ln) => UL_ITEM_RE.test(ln))) {
       parts.push(`<ul>${lines.map((ln) => `<li>${inl(ln.replace(UL_ITEM_RE, ''))}</li>`).join('')}</ul>`);
     } else if (lines.every((ln) => OL_ITEM_RE.test(ln))) {

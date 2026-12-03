@@ -251,6 +251,10 @@ def parse_frontmatter(text):
 
 # ── Markdown → HTML（段落／粗體／清單／子標題） ─────────────────
 
+# 文章裡以這個字樣開頭的段落是寫給店員的待補充備註（AI 草稿留的），網站上不顯示，
+# 後台預覽會用醒目的底色標出來（admin/preview.js 的 STAFF_NOTE_MARK）
+STAFF_NOTE_MARK = "【待店員補充"
+
 _BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 # 後台插入圖片時可能帶標題：![說明](網址 "標題")，標題不顯示，但要認得
 _IMG_RE = re.compile(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
@@ -283,6 +287,8 @@ def md_to_html(md, min_heading=3):
         lines = [ln.rstrip() for ln in block.split("\n") if ln.strip()]
         if not lines:
             continue
+        if lines[0].lstrip().startswith(STAFF_NOTE_MARK):
+            continue          # 給店員的待補充備註，只在後台預覽看得到
         if all(_UL_ITEM_RE.match(ln) for ln in lines):
             items = "".join(
                 f"<li>{_inline(_UL_ITEM_RE.sub('', ln))}</li>" for ln in lines)
