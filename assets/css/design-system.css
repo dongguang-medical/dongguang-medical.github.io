@@ -181,7 +181,8 @@ tainan-aid-chat {
   --tac-panel-gap:    20px;                        /* (px) 和懸浮球之間的距離 */
   --tac-edge:         12px;                        /* (px) 球與對話框離視窗邊緣至少留多少 */
   --tac-panel-radius: 14px;                        /* 圓角 */
-  --tac-panel-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+  /* 陰影加深、外圈多一道淡框，讓對話框明顯浮在網頁上，不會看起來跟旁邊的內容黏在一起 */
+  --tac-panel-shadow: 0 0 0 1px rgba(51, 32, 15, .08), 0 8px 18px rgba(51, 32, 15, .14), 0 24px 60px rgba(51, 32, 15, .32);
 
   /* 放大模式（標題列的放大鈕） */
   --tac-expanded-width:  880px;                    /* 最寬多少 */
