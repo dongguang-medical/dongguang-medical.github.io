@@ -951,9 +951,10 @@
 
 .intro-rating-count:hover { text-decoration: underline; }
 
-.intro-rating-count .intro-g-logo {
-  width: 14px;
-  height: 14px;
+.intro-rating-summary > .intro-g-logo {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
 }
 
 .intro-rating-dist {
