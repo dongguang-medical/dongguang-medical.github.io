@@ -149,42 +149,41 @@ a:focus-visible {
 }
 
 /* =====================================================
-   輔具補助問答懸浮球（右下角的「臺南輔具補助小幫手」）外觀參數
-   想調整球或對話框的外觀，改這裡就好，不用動 assets/js/rag-widget.js。
-   - 顏色預設跟著上面的全站色彩變數走，換品牌色時球也會一起換
-   - 標 (px) 的會拿去計算對話框位置，只能填 px
-   - 刪掉某一行就回到球程式內建的預設值
+   輔具補助問答按鈕（右下角的「臺南輔具補助小幫手」）外觀參數
+   想調整按鈕或對話面板的外觀，改這裡就好，不用動 assets/js/rag-widget.js。
+   - 電腦版平常是有字的按鈕；只要按鈕會擋到頁面上的文字、圖片、連結，就自動縮成圓球
+   - 手機版一律是小圓球；點了都從側邊滑出對話面板
+   - 顏色預設跟著上面的全站色彩變數走，換品牌色時按鈕也會一起換
+   - 標 (px) 的會拿去計算位置，只能填 px
+   - 刪掉某一行就回到程式內建的預設值
    ===================================================== */
 tainan-aid-chat {
   /* 顏色與字型 */
-  --tac-accent:      var(--color-primary);         /* 懸浮球、標題列、送出鈕 */
+  --tac-accent:      var(--color-primary);         /* 按鈕、標題列、送出鈕 */
   --tac-accent-ink:  #FFFFFF;                      /* 上面那些地方的字與圖示 */
   --tac-accent-text: var(--color-primary-dark);    /* 白底上的連結、建議問題按鈕文字 */
-  --tac-bg:          var(--color-surface);         /* 對話框、回答泡泡底色 */
+  --tac-bg:          var(--color-surface);         /* 對話面板、回答泡泡底色 */
   --tac-surface:     var(--color-bg);              /* 對話區底色、輸入框底色 */
   --tac-ink:         var(--color-text-primary);    /* 主要文字 */
   --tac-muted:       var(--color-text-secondary);  /* 次要文字、提示 */
   --tac-line:        var(--color-border);          /* 框線 */
   --tac-user:        var(--color-primary-pale);    /* 使用者提問泡泡底色 */
   --tac-font:        var(--font-primary);
-  --tac-font-size:   15px;                         /* 對話框內文字大小 */
+  --tac-font-size:   15px;                         /* 對話面板內文字大小 */
 
-  /* 懸浮球 */
-  --tac-ball-size:   60px;                         /* 直徑 */
-  --tac-ball-right:  20px;                         /* 預設離視窗右邊 */
-  --tac-ball-bottom: 20px;                         /* 預設離視窗下邊 */
-  --tac-ball-shadow: 0 6px 20px rgba(0, 0, 0, .22);
+  /* 開啟按鈕 */
+  --tac-label:            "補助問題問小幫手";       /* 電腦版按鈕上的字（要加引號） */
+  --tac-pill-height:      50px;                    /* 電腦版有字按鈕的高度 */
+  --tac-ball-size:        56px;                    /* 電腦版縮成圓球時的直徑 */
+  --tac-ball-size-mobile: 46px;                    /* 手機版圓球直徑 */
+  --tac-ball-right:       20px;                    /* 預設離視窗右邊 */
+  --tac-ball-bottom:      20px;                    /* 預設離視窗下邊 */
+  --tac-ball-shadow:      0 6px 20px rgba(0, 0, 0, .22);
+  --tac-edge:             12px;                    /* (px) 拖曳時離視窗邊緣至少留多少 */
 
-  /* 對話框 */
-  --tac-panel-width:  380px;                       /* (px) 寬度 */
-  --tac-panel-height: 600px;                       /* (px) 最高高度，視窗不夠高時自動縮 */
-  --tac-panel-gap:    20px;                        /* (px) 和懸浮球之間的距離 */
-  --tac-edge:         12px;                        /* (px) 球與對話框離視窗邊緣至少留多少 */
-  --tac-panel-radius: 14px;                        /* 圓角 */
-  /* 陰影加深、外圈多一道淡框，讓對話框明顯浮在網頁上，不會看起來跟旁邊的內容黏在一起 */
-  --tac-panel-shadow: 0 0 0 1px rgba(51, 32, 15, .08), 0 8px 18px rgba(51, 32, 15, .14), 0 24px 60px rgba(51, 32, 15, .32);
-
-  /* 放大模式（標題列的放大鈕） */
-  --tac-expanded-width:  880px;                    /* 最寬多少 */
-  --tac-expanded-margin: 24px;                     /* 離視窗邊緣多少 */
+  /* 側邊對話面板 */
+  --tac-drawer-width:          420px;              /* 寬度（手機上自動佔滿） */
+  --tac-drawer-expanded-width: 760px;              /* 按放大鈕後的寬度 */
+  --tac-panel-shadow:          0 0 40px rgba(51, 32, 15, .25);
+  --tac-scrim:                 rgba(51, 32, 15, .28); /* 面板打開時蓋在網頁上的半透明顏色 */
 }
