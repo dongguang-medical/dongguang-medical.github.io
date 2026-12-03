@@ -835,9 +835,9 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
   <link rel="stylesheet" href="/assets/css/intro.css?v={CSS_VERSION}">
   <link rel="stylesheet" href="/assets/css/catalog.css?v={CSS_VERSION}">{chr(10) + extra_css if extra_css else ''}
 </head>
-<body{ ' class="home-page"' if path == '' else ''}>
+<body>
 
-{home_header() if path == '' else page_header(active_url)}
+{page_header(active_url)}
   <main class="cat-main">
 {main_html}
   </main>
@@ -1354,108 +1354,51 @@ def category_product_blocks(products, limit):
     return "\n".join(blocks)
 
 
-def home_header():
-    """首頁採精簡導覽；九大分類仍可由選單與分類總覽抵達。"""
-    mobile = ''.join(f'<a href="{u}" onclick="closeMobileNav()">{esc(t)}</a>'
-                     for t, u in nav_links() + [("門市資訊", "/about/"),
-                                                (ARTICLES_TITLE, "/articles/"),
-                                                ("輔具補助試算", "/subsidy/")])
-    return f'''<header class="intro-header home-header">
-      <div class="intro-header-inner">
-        <a class="intro-logo" href="/" aria-label="台南東光醫療器材 首頁"><img src="/{LOGO}" alt="東光" width="44" height="44"><span class="intro-logo-name">台南東光醫療器材</span></a>
-        <a class="home-header-location" href="{MAPS_URL}" target="_blank" rel="noopener">崇德路677號<span>（市立醫院對面）</span></a>
-        <nav class="home-desktop-nav" aria-label="主要導覽"><a href="/category/">商品分類</a><a href="/rental/">輔具租賃</a><a href="/about/">門市資訊</a></nav>
-        <a class="home-header-line" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">LINE 諮詢</a>
-        <button class="intro-hamburger" id="hamburger" aria-label="開啟選單" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span><b>選單</b></button>
-      </div>
-      <div class="home-contact-bar"><div><a href="tel:{PHONE_TEL}"><span class="home-contact-desktop">電話 </span>{PHONE_DISPLAY}</a><a href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener" class="home-contact-mobile">LINE 諮詢</a><span class="home-hours">營業 9:30–21:30（週日 10:00–17:00）</span><a href="{MAPS_URL}" target="_blank" rel="noopener" class="home-contact-desktop">崇德路677號・台南市立醫院對面</a></div></div>
-    </header>
-    <nav class="intro-nav-mobile" id="mobile-nav" aria-label="行動版導覽"><button class="home-menu-close" type="button" onclick="closeMobileNav(); document.getElementById('hamburger').focus()">關閉選單 ×</button>{mobile}</nav>'''
-
-
-HOME_JS = '''<script>
-  (function () {
-    var form = document.getElementById('home-search-form');
-    var input = document.getElementById('cat-search-input');
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      input.dispatchEvent(new Event('input'));
-      input.focus();
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && mobileNav.classList.contains('open')) {
-        closeMobileNav(); hamburger.focus();
-      }
-      if (event.key === 'Tab' && mobileNav.classList.contains('open')) {
-        var stops = mobileNav.querySelectorAll('a, button');
-        var first = stops[0], last = stops[stops.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-      }
-    });
-    hamburger.addEventListener('click', function () {
-      if (mobileNav.classList.contains('open')) mobileNav.querySelector('button').focus();
-    });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 1000) closeMobileNav();
-    });
-  })();
-</script>'''
-
-
 def build_home_page(products):
-    """首頁：情境主視覺、可搜尋的商品目錄與門市服務。"""
+    """首頁：資訊列（醫院對面）→ 搜尋 → 熱銷輪播 → 各分類商品 → 聯絡資訊。"""
     featured = pick_featured(products)
-    carousel = "\n".join(product_card(p) for p in featured[:4])
+    carousel = "\n".join(product_card(p) for p in featured)
     feat_section = ""
     if featured:
         feat_section = f"""        <section class="home-feat" id="featured">
-          <div class="home-section-heading">
-            <div><h2>熱銷精選</h2><p>日常照護，從合適的用品開始</p></div>
-            <a href="/category/">查看全部</a>
+          <div class="cat-cat-head">
+            <h2>熱銷精選</h2>
           </div>
-            <div class="home-product-grid" id="feat-carousel">
+          <div class="carousel-wrap">
+            <button class="car-prev" aria-label="上一批">‹</button>
+            <div class="home-carousel" id="feat-carousel">
 {carousel}
             </div>
+            <button class="car-next" aria-label="下一批">›</button>
+          </div>
         </section>"""
 
-    # 六個常用分類為主要入口，其餘三類仍明列；完整目錄保留於 /category/。
-    quick_categories = "".join(
-        f'<a href="{url_path(f"category/{name}/")}">{cat_icon_sm(name)}'
-        f'<span>{esc("衛浴安全" if name == "衛浴與居家安全" else name)}</span></a>'
-        for name in CATEGORY_NAMES[:6])
-    other_categories = "".join(
-        f'<a href="{url_path(f"category/{name}/")}">{esc(name)}</a>'
-        for name in CATEGORY_NAMES[6:])
+    # 首頁直接列各分類的商品，不再放分類卡——分類卡只是名稱與子分類標籤，
+    # 要看到東西還得再點一層。純分類目錄移到 /category/。
+    cat_products = category_product_blocks(products, HOME_CAT_PREVIEW)
 
-    main = f"""    <section class="home-hero search-hide" aria-labelledby="home-title">
-      <picture class="home-hero-photo">
+    main = f"""    <section class="dg-hero search-hide" aria-labelledby="home-title">
+      <picture class="dg-hero-photo">
         <source media="(max-width: 600px)" srcset="/assets/images/home-care-mobile.webp">
         <img src="/assets/images/home-care.webp" alt="居家照護情境：輪椅、拐杖與血壓計" width="2172" height="724" fetchpriority="high">
       </picture>
-      <div class="home-hero-inner">
-        <div class="home-hero-copy">
-          <p class="home-eyebrow">台南在地・用心服務</p>
+      <div class="dg-hero-inner">
+        <div class="dg-hero-copy">
+          <p class="dg-hero-eyebrow">台南在地・用心服務</p>
           <h1 id="home-title">照顧家人的需要，<br>東光陪您一起找。</h1>
-          <p class="home-hero-sub">醫療器材・行動輔具・日常照護用品</p>
-          <div class="home-actions"><a class="home-button home-button-primary" href="#featured">瀏覽商品</a><a class="home-button home-button-outline" href="/rental/">詢問租賃</a></div>
+          <p class="dg-hero-sub">醫療器材・行動輔具・日常照護用品</p>
+          <div class="dg-hero-actions"><a class="dg-hero-button dg-hero-button-primary" href="#featured">瀏覽商品</a><a class="dg-hero-button dg-hero-button-outline" href="/rental/">詢問租賃</a></div>
         </div>
       </div>
     </section>
     <div class="cat-section home-screen1">
       <div class="cat-container">
-        <form class="home-search" role="search" id="home-search-form">
-          <div class="cat-search">
+        <div class="cat-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="cat-search-input" placeholder="想找什麼用品？輸入名稱或品牌" aria-label="搜尋商品名稱或品牌" aria-controls="cat-search-results">
-          </div>
-          <button class="home-button home-button-primary" type="submit">搜尋</button>
-        </form>
-        <nav class="home-category-nav search-hide" aria-label="常用商品分類">{quick_categories}</nav>
-        <div class="home-other-categories search-hide"><span>更多用品</span>{other_categories}<a href="/category/">全部分類</a></div>
-        <div id="cat-search-results" hidden aria-live="polite" aria-label="搜尋結果">
-          <h2 class="home-results-title">搜尋結果</h2>
-          <div class="cat-grid home-product-grid" id="cat-results-grid"></div>
+          <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品">
+        </div>
+        <div id="cat-search-results" hidden>
+          <div class="cat-grid" id="cat-results-grid"></div>
           <div class="cat-empty" id="cat-no-results" hidden>找不到符合的商品，歡迎來電 <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> 詢問，門市品項更齊全。</div>
         </div>
         <div id="cat-browse">
@@ -1464,17 +1407,12 @@ def build_home_page(products):
       </div>
     </div>
 
-    <div class="cat-section home-services search-hide">
+    <div class="cat-section home-screen2 search-hide" id="categories">
       <div class="cat-container">
-        <div class="home-service-grid">
-          <section class="home-service home-service-rental">
-            <div><h2>輔具租賃</h2><p>短期照護，也有合適的選擇</p><a class="home-button home-button-primary" href="/rental/">了解租賃</a></div>
-          </section>
-          <section class="home-service home-service-store">
-            <img src="/assets/images/store-front.jpg" alt="東光醫療器材門市實景" width="600" height="400" loading="lazy">
-            <div><h2>門市諮詢</h2><p>不確定怎麼選？歡迎到店聊聊</p><a class="home-button home-button-outline" href="/about/">查看門市資訊</a></div>
-          </section>
+        <div class="home-cat-products">
+{cat_products}
         </div>
+        <p class="home-cat-all"><a href="/category/">查看全部商品分類 →</a></p>
       </div>
     </div>
 """
@@ -1500,10 +1438,10 @@ def build_home_page(products):
         og_image=f"{BASE_URL}/{LOGO}",
         jsonld=jsonld,
         main_html=main,
-        extra_js=CATALOG_SEARCH_JS + HOME_JS,
+        extra_js=CATALOG_SEARCH_JS + CAROUSEL_JS,
+        extra_css=f'  <link rel="stylesheet" href="/assets/css/home.css?v={_content_hash(["assets/css/home.css"])}">',
         extra_head='\n  <meta name="google-site-verification" '
                    'content="c2vod6zryQNa5_kj1qKnbEpmSReGXSjPSgtubfUTuUw">',
-        extra_css=f'  <link rel="stylesheet" href="/assets/css/home.css?v={_content_hash(["assets/css/home.css"])}">',
     )
     (ROOT / "index.html").write_text(html_out, encoding="utf-8")
 
