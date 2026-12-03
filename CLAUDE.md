@@ -10,6 +10,7 @@
 - 樣式在 `assets/css/`；改了樣式，產生器會自動更新版本號。
 - 商品資料在 `content/products/*.md`，由後台（Sveltia CMS，`admin/`）維護，欄位契約見產生器開頭註解與 `docs/商品內容整理規則.md`。
 - 文章專區（`/articles/`）的文章在 `content/articles/*.md`，同樣由後台維護、由產生器產生列表頁與文章頁。
+  撰寫文章（含每日排程）照 `docs/文章撰寫規則.md`，題目從 `docs/文章題目清單.md` 依序取，一律存成草稿（`published: false`）。
 - 改完可跑 `python3 scripts/build_catalog.py` 重建；main 上的 CI 也會自動重建並提交產出。
 
 ## 分支
