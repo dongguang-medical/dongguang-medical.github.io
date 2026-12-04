@@ -1364,12 +1364,12 @@ def build_home_page(products):
           <div class="cat-cat-head">
             <h2>熱銷精選</h2>
           </div>
-          <div class="carousel-wrap">
-            <button class="car-prev" aria-label="上一批">‹</button>
-            <div class="home-carousel" id="feat-carousel">
+          <div class="dg-product-batch" role="region" aria-label="熱銷精選商品">
+            <div class="dg-batch-grid" id="feat-carousel">
 {carousel}
             </div>
-            <button class="car-next" aria-label="下一批">›</button>
+            <nav class="dg-batch-pages" aria-label="熱銷精選商品分頁" hidden></nav>
+            <span class="visually-hidden dg-batch-status" role="status" aria-live="polite"></span>
           </div>
         </section>"""
 
@@ -1437,7 +1437,8 @@ def build_home_page(products):
         og_image=f"{BASE_URL}/{LOGO}",
         jsonld=jsonld,
         main_html=main,
-        extra_js=CATALOG_SEARCH_JS + CAROUSEL_JS,
+        extra_js=CATALOG_SEARCH_JS + CAROUSEL_JS
+                 + f'<script src="/assets/js/home-products.js?v={_content_hash(["assets/js/home-products.js"])}" defer></script>\n',
         extra_css=f'  <link rel="stylesheet" href="/assets/css/home.css?v={_content_hash(["assets/css/home.css"])}">',
         extra_head='\n  <meta name="google-site-verification" '
                    'content="c2vod6zryQNa5_kj1qKnbEpmSReGXSjPSgtubfUTuUw">',

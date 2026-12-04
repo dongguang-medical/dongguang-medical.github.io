@@ -99,7 +99,7 @@
   <link rel="stylesheet" href="/assets/css/design-system.css?v=2278ab5bed">
   <link rel="stylesheet" href="/assets/css/intro.css?v=2278ab5bed">
   <link rel="stylesheet" href="/assets/css/catalog.css?v=2278ab5bed">
-  <link rel="stylesheet" href="/assets/css/home.css?v=771c2b20f2">
+  <link rel="stylesheet" href="/assets/css/home.css?v=5967e285d2">
 </head>
 <body>
 
@@ -190,9 +190,8 @@
           <div class="cat-cat-head">
             <h2>熱銷精選</h2>
           </div>
-          <div class="carousel-wrap">
-            <button class="car-prev" aria-label="上一批">‹</button>
-            <div class="home-carousel" id="feat-carousel">
+          <div class="dg-product-batch" role="region" aria-label="熱銷精選商品">
+            <div class="dg-batch-grid" id="feat-carousel">
 <a class="cat-card" href="/product/mobility-49/">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/mobility-49-1.webp" type="image/webp"><img src="/assets/uploads/mobility-49-1.jpg" alt="四爪拐杖防滑腳墊" loading="lazy" decoding="async" width="400" height="300"></picture>
@@ -282,7 +281,8 @@
   </div>
 </a>
             </div>
-            <button class="car-next" aria-label="下一批">›</button>
+            <nav class="dg-batch-pages" aria-label="熱銷精選商品分頁" hidden></nav>
+            <span class="visually-hidden dg-batch-status" role="status" aria-live="polite"></span>
           </div>
         </section>
         </div>
@@ -1464,6 +1464,7 @@
       });
     })();
   </script>
+<script src="/assets/js/home-products.js?v=048463beb7" defer></script>
   <script src="/assets/js/rag-widget.js?v=072157b677" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>
