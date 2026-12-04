@@ -7,7 +7,7 @@ body { --color-bg: #fff; }
   font-weight: 700;
   font-display: swap;
 }
-.dg-hero { --hero-focus-x: 56%; --hero-frame-ratio: 3.7; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: #f4f0e5; color: var(--color-text-primary); }
+.dg-hero { --hero-focus-x: 65%; --hero-frame-ratio: 3.7; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: #f4f0e5; color: var(--color-text-primary); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 /* Preserve the reference's vertical crop at every width. The image scales with
    hero height; narrower viewports reveal less of the same horizontal canvas. */
