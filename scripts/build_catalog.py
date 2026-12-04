@@ -1362,7 +1362,7 @@ def build_home_page(products):
     if featured:
         feat_section = f"""        <section class="home-feat" id="featured">
           <div class="cat-cat-head">
-            <h2>熱銷精選<span class="home-feat-flame" aria-hidden="true">🔥</span></h2>
+            <h2>熱銷精選<svg class="home-feat-flame" width="20" height="26" viewBox="0 0 32 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13 1c2 7-6 11-8 18C0 30 7 39 16 39s16-7 13-16c-1-4-3-8-5-11 0 6-3 8-5 9C22 11 20 5 13 1Z"/><path class="home-feat-flame-inner" d="M16 20c2 5-4 8-5 12-1 4 2 7 6 7 6 0 9-5 6-10-1-2-3-4-3-6 0 3-2 4-3 5 1-4 0-6-1-8Z"/></svg></h2>
           </div>
           <div class="dg-product-batch" role="region" aria-label="熱銷精選商品">
             <div class="dg-batch-grid" id="feat-carousel">
