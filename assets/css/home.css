@@ -1,8 +1,8 @@
 /* Only the homepage hero. Typography and controls reuse site design tokens. */
-.dg-hero { --hero-focus-x: 75%; position: relative; isolation: isolate; background: #f4f0e5; color: var(--color-text-primary); }
+.dg-hero { --hero-focus-x: 56%; position: relative; isolation: isolate; background: #f4f0e5; color: var(--color-text-primary); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.dg-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-focus-x) 60%; }
-.dg-hero-inner { max-width: 1280px; margin: auto; min-height: 410px; display: flex; align-items: flex-start; padding: 52px 20px; }
+.dg-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-focus-x) 67%; }
+.dg-hero-inner { width: calc(100% - 32px); max-width: var(--content-max-width); margin: auto; min-height: max(410px, 18vw); display: flex; align-items: flex-start; padding: 52px 0; }
 .dg-hero-copy { width: 100%; }
 .dg-hero-eyebrow, .dg-hero h1, .dg-hero-sub { max-width: 54%; }
 .dg-hero-sub span { display: inline-block; }
@@ -15,14 +15,14 @@
 .dg-hero-search button:hover { background: var(--color-text-primary); }
 .dg-hero-search button:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 3px; }
 @media (max-width: 1000px) {
-  .dg-hero-inner { min-height: 350px; padding: 36px 24px; }
+  .dg-hero-inner { min-height: 350px; padding: 36px 0; }
   .dg-hero h1 { font-size: 32px; }
   .dg-hero .dg-hero-search { max-width: 400px; margin-top: 22px; }
 }
 @media (max-width: 600px) {
   /* A single photograph supplies the wall, light, and floor. No overlay or
      separate solid-color column; use its natural empty space for the copy. */
-  .dg-hero-inner { min-height: 350px; padding: 28px 20px; }
+  .dg-hero-inner { min-height: 350px; padding: 28px 0; }
   .dg-hero-eyebrow, .dg-hero h1 { max-width: max(48%, 244px); }
   .dg-hero h1 { font-size: 28px; line-height: 1.45; letter-spacing: .02em; }
   .dg-hero-sub { max-width: max(42%, 216px); }

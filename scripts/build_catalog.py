@@ -1379,7 +1379,7 @@ def build_home_page(products):
 
     main = f"""    <section class="dg-hero" aria-labelledby="home-title">
       <picture class="dg-hero-photo">
-        <img src="/assets/images/home-care.webp" alt="居家照護情境：輪椅、拐杖與血壓計" width="2172" height="724" fetchpriority="high">
+        <img src="/assets/images/home-care-wide.webp" alt="居家照護情境：輪椅、拐杖與血壓計" width="2172" height="724" fetchpriority="high">
       </picture>
       <div class="dg-hero-inner">
         <div class="dg-hero-copy">
