@@ -71,11 +71,11 @@ body { --color-bg: #fff; }
 :is(.home-screen1, .home-screen2) .cat-badge { color: var(--color-primary-dark); background: var(--color-primary-pale); border: 0; border-radius: 4px; padding: 2px 7px; font-size: 13px; font-weight: 500; }
 
 /* Bestsellers keep their existing batch navigation and hot labels. */
-.home-screen1 .home-feat .cat-cat-head { align-items: center; }
-.home-screen1 .home-feat .cat-cat-head::before { content: ''; height: 2px; flex: 1; background: var(--color-primary-light); }
-/* Reserve equal space on both sides so only the words define the center. */
-.home-screen1 .home-feat .cat-cat-head h2 { flex: 0 0 auto; padding: 0 calc(.85em + 8px); text-align: center; }
-.home-feat-flame { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: .85em; height: 1.08em; color: var(--color-primary); }
+.home-screen1 .home-feat .cat-cat-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.home-screen1 .home-feat .cat-cat-head::before { content: ''; height: 2px; margin-right: 28px; background: var(--color-primary-light); }
+/* Equal grid tracks center the words; only the left rule reserves icon space. */
+.home-screen1 .home-feat .cat-cat-head h2 { padding: 0; text-align: center; }
+.home-feat-flame { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); width: .85em; height: 1.08em; color: var(--color-primary); }
 .home-feat-flame-inner { fill: var(--color-primary-light); }
 .home-screen1 .home-feat .cat-cat-head h2::before { display: none; }
 .dg-batch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-content: start; touch-action: pan-y pinch-zoom; }
@@ -102,6 +102,7 @@ body { --color-bg: #fff; }
   .dg-batch-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   :is(.home-screen1, .home-screen2) .cat-cat-head { gap: 10px; margin-bottom: 16px; }
   :is(.home-screen1, .home-screen2) .cat-cat-head h2 { font-size: 21px; }
+  .home-screen1 .home-feat .cat-cat-head::before { margin-right: 26px; }
   .dg-product-batch .cat-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 12px 0; overflow: visible; }
   .dg-product-batch .cat-card:first-child { padding-top: 0; }
   .dg-product-batch .cat-card:hover { transform: none; box-shadow: none; }
