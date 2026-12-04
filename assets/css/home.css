@@ -73,8 +73,9 @@ body { --color-bg: #fff; }
 /* Bestsellers keep their existing batch navigation and hot labels. */
 .home-screen1 .home-feat .cat-cat-head { align-items: center; }
 .home-screen1 .home-feat .cat-cat-head::before { content: ''; height: 2px; flex: 1; background: var(--color-primary-light); }
-.home-screen1 .home-feat .cat-cat-head h2 { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding-left: 0; text-align: center; }
-.home-feat-flame { width: .85em; height: 1.08em; flex: none; color: var(--color-primary); }
+/* Reserve equal space on both sides so only the words define the center. */
+.home-screen1 .home-feat .cat-cat-head h2 { flex: 0 0 auto; padding: 0 calc(.85em + 8px); text-align: center; }
+.home-feat-flame { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: .85em; height: 1.08em; color: var(--color-primary); }
 .home-feat-flame-inner { fill: var(--color-primary-light); }
 .home-screen1 .home-feat .cat-cat-head h2::before { display: none; }
 .dg-batch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-content: start; touch-action: pan-y pinch-zoom; }
