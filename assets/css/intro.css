@@ -1572,7 +1572,7 @@
 .ab-hero,
 .ab-section,
 .ab-features {
-  --font-display: var(--font-heading); /* 標題字型；與全站一致用思源黑體 */
+  --font-display: 'LXGW WenKai TC', var(--font-heading); /* 標題字型：霞鶩文楷（手寫楷書感），載入失敗時退回思源黑體 */
 }
 
 .ab-label {
