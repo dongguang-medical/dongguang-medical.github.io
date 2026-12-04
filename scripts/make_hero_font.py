@@ -1,8 +1,8 @@
-"""Build the locally hosted Source Han Sans TW bold subset for the hero title.
+"""Build the locally hosted LXGW WenKai TC bold subset for the hero title.
 
 Requires fonttools[woff] (asset maintenance only, not the catalog build).
-Usage: python scripts/make_hero_font.py path/to/SourceHanSansTW-Bold.otf
-The original font is downloaded separately; see assets/fonts/source-han-origin.txt.
+Usage: python scripts/make_hero_font.py path/to/LXGWWenKaiTC-Bold.ttf
+The original font is downloaded separately; see assets/fonts/hero-font-origin.txt.
 """
 import argparse
 import hashlib
@@ -30,25 +30,25 @@ def main():
     worker.populate(text=text)
     worker.subset(font)
     # Rename the derivative subset rather than reusing the original family name.
-    names = {1: "Dongguang Hero Sans", 2: "Bold", 3: "DongguangHeroSans-Bold-1",
-             4: "Dongguang Hero Sans Bold", 6: "DongguangHeroSans-Bold",
-             16: "Dongguang Hero Sans", 17: "Bold"}
+    names = {1: "Dongguang Hero", 2: "Bold", 3: "DongguangHero-Bold-1",
+             4: "Dongguang Hero Bold", 6: "DongguangHero-Bold",
+             16: "Dongguang Hero", 17: "Bold"}
     for record in font["name"].names:
         if record.nameID in names:
             record.string = names[record.nameID].encode(record.getEncoding())
     if "CFF " in font:
         cff = font["CFF "].cff
-        cff.fontNames[0] = "DongguangHeroSans-Bold"
-        cff.topDictIndex[0].FamilyName = "Dongguang Hero Sans"
-        cff.topDictIndex[0].FullName = "Dongguang Hero Sans Bold"
+        cff.fontNames[0] = "DongguangHero-Bold"
+        cff.topDictIndex[0].FamilyName = "Dongguang Hero"
+        cff.topDictIndex[0].FullName = "Dongguang Hero Bold"
     font.flavor = "woff2"
-    target = ROOT / "assets/fonts/source-han-hero-bold.woff2"
+    target = ROOT / "assets/fonts/hero-title-bold.woff2"
     font.save(target)
     version = hashlib.sha256(target.read_bytes()).hexdigest()[:10]
     css_path = ROOT / "assets/css/home.css"
     css = css_path.read_text(encoding="utf-8")
-    css = re.sub(r"/assets/fonts/source-han-hero-bold\.woff2(?:\?v=[a-f0-9]+)?",
-                 f"/assets/fonts/source-han-hero-bold.woff2?v={version}", css)
+    css = re.sub(r"/assets/fonts/hero-title-bold\.woff2(?:\?v=[a-f0-9]+)?",
+                 f"/assets/fonts/hero-title-bold.woff2?v={version}", css)
     css_path.write_text(css, encoding="utf-8")
     print(f"Built {target.name}: {target.stat().st_size} bytes")
 

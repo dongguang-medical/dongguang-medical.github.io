@@ -1,2 +1,0 @@
-Source: https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/SubsetOTF/TW/SourceHanSansTW-Bold.otf
-License: OFL-SourceHanSans.txt
