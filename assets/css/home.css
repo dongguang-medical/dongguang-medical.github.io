@@ -1,4 +1,11 @@
 /* Only the homepage hero. Typography and controls reuse site design tokens. */
+@font-face {
+  font-family: 'Dongguang Hero Sans';
+  src: url('/assets/fonts/source-han-hero-bold.woff2?v=a939edfab7') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
 .dg-hero { --hero-focus-x: 56%; position: relative; isolation: isolate; background: #f4f0e5; color: var(--color-text-primary); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .dg-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-focus-x) 67%; }
@@ -6,8 +13,8 @@
 .dg-hero-copy { width: 100%; }
 .dg-hero-eyebrow, .dg-hero h1, .dg-hero-sub { max-width: 54%; }
 .dg-hero-sub span { display: inline-block; }
-.dg-hero-eyebrow { color: var(--color-primary-dark); font-size: 16px; font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--color-primary); padding-left: 12px; }
-.dg-hero h1 { font-family: var(--font-heading); color: var(--color-text-primary); font-size: 40px; line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
+.dg-hero-eyebrow { color: var(--color-primary-dark); font-size: 16px; font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; }
+.dg-hero h1 { font-family: 'Dongguang Hero Sans', var(--font-heading); font-synthesis: none; color: var(--color-text-primary); font-size: 40px; line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
 .dg-hero-sub { color: var(--color-text-secondary); font-size: 16px; line-height: 1.85; }
 .dg-hero .dg-hero-search { width: 100%; max-width: 480px; margin: 26px 0 0; }
 .dg-hero-search input { min-height: 52px; font-size: 16px; padding-right: 88px; }
