@@ -18,10 +18,11 @@
   .dg-hero h1 { font-size: 32px; }
 }
 @media (max-width: 600px) {
-  .dg-hero { display: flex; flex-direction: column; }
-  .dg-hero-photo { position: relative; inset: auto; height: 180px; order: 2; z-index: auto; }
-  .dg-hero-photo img { object-position: center; }
-  .dg-hero-inner { width: 100%; min-height: 0; padding: 28px 20px 24px; }
+  /* Keep one continuous background. Fade the photograph behind the copy,
+     reserving the lower area for the wheelchair rather than covering text. */
+  .dg-hero-photo img { object-position: 62% bottom; }
+  .dg-hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(244,240,229,.97) 0%, rgba(244,240,229,.94) 40%, rgba(244,240,229,.82) 57%, rgba(244,240,229,.18) 76%, transparent 100%); }
+  .dg-hero-inner { width: 100%; min-height: 470px; align-items: flex-start; padding: 28px 20px 190px; }
   .dg-hero-copy { width: 100%; }
   .dg-hero-eyebrow { margin-bottom: 12px; }
   .dg-hero h1 { font-size: clamp(26px, 6.8vw, 32px); letter-spacing: 0; line-height: 1.5; }
