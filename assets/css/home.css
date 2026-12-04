@@ -39,13 +39,14 @@
 }
 
 /* Bestsellers only. Other category carousels retain their existing layout. */
-.home-feat .cat-cat-head { margin-bottom: 20px; padding-bottom: 16px; border-bottom-color: #e5ddd2; }
-.home-feat .cat-cat-head h2 { font-size: 24px; }
+.home-feat .cat-cat-head { margin-bottom: 20px; padding: 14px 22px; min-height: 64px; background: #493426; border-left: 8px solid var(--color-primary); border-bottom: 0; border-radius: 4px; }
+.home-feat .cat-cat-head h2 { font-size: 26px; color: #fff; font-weight: 700; }
 .dg-batch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-content: start; touch-action: pan-y pinch-zoom; }
 .dg-product-batch [hidden] { display: none !important; }
 .dg-product-batch .cat-card { min-width: 0; border: 1px solid #e5ddd2; border-radius: 7px; box-shadow: none; }
 .dg-product-batch .cat-card:hover { border-color: var(--color-primary-light); box-shadow: var(--shadow-sm); }
-.dg-product-batch .cat-card-photo { aspect-ratio: 4 / 3; background: #f6f4f0; padding: 12px; border-bottom: 1px solid #efebe4; }
+.dg-product-batch .cat-card-photo { position: relative; aspect-ratio: 4 / 3; background: #fff; padding: 28px 14px 12px; border-bottom: 0; }
+.dg-product-batch .cat-card-photo::before { content: '熱銷'; position: absolute; top: 10px; left: 10px; z-index: 1; padding: 3px 10px; border-radius: 3px; background: var(--color-primary-dark); color: #fff; font-size: 15px; font-weight: 500; line-height: 1.5; pointer-events: none; }
 .dg-product-batch .cat-card-photo picture { display: block; width: 100%; height: 100%; }
 .dg-product-batch .cat-card-photo img { object-fit: contain; }
 /* Keep the original zoom, including for cards introduced by a page switch. */
@@ -53,7 +54,7 @@
 .dg-product-batch .cat-card-body { padding: 14px; gap: 6px; }
 .dg-product-batch .cat-card-brand { order: -1; color: #756352; font-size: 14px; }
 .dg-product-batch .cat-card-body h3 { font-size: 18px; line-height: 1.5; font-weight: 500; min-height: 3em; overflow-wrap: anywhere; }
-.dg-product-batch .cat-card-price { color: var(--color-primary-dark); font-size: 22px; padding-top: 10px; }
+.dg-product-batch .cat-card-price { color: var(--color-primary-dark); font-size: 22px; padding-top: 10px; border-top: 1px solid #e5ddd2; }
 .dg-product-batch .cat-card-price.cat-price-ask { font-size: 18px; }
 .dg-product-batch .cat-tags { gap: 5px; margin-top: 3px; }
 .dg-product-batch .cat-badge { color: var(--color-primary-dark); background: var(--color-primary-pale); border: 0; border-radius: 4px; padding: 2px 7px; font-size: 13px; font-weight: 500; }
@@ -68,15 +69,17 @@
   .dg-product-batch .cat-card-photo { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 600px) {
+  .home-feat .cat-cat-head { padding: 12px 16px; min-height: 58px; border-left-width: 6px; }
   .home-feat .cat-cat-head h2 { font-size: 23px; }
   .dg-batch-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .dg-product-batch .cat-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; border: 0; border-bottom: 1px solid #e5ddd2; border-radius: 0; padding: 14px 0; background: transparent; overflow: visible; }
   .dg-product-batch .cat-card:first-child { padding-top: 0; }
   .dg-product-batch .cat-card:hover { transform: none; box-shadow: none; }
   .dg-product-batch .cat-card-photo { aspect-ratio: 1; border: 0; border-radius: 8px; padding: 8px; }
+  .dg-product-batch .cat-card-photo::before { top: 3px; left: 3px; padding: 1px 5px; font-size: 12px; }
   .dg-product-batch .cat-card-body { padding: 0; gap: 4px; }
   .dg-product-batch .cat-card-body h3 { min-height: 0; font-size: 18px; }
-  .dg-product-batch .cat-card-price { font-size: 21px; padding-top: 4px; }
+  .dg-product-batch .cat-card-price { font-size: 21px; padding-top: 4px; border-top: 0; }
   .dg-product-batch .cat-tags { margin-top: 2px; }
   .dg-product-batch .cat-badge { font-size: 13px; padding: 1px 6px; }
   .dg-batch-pages { gap: 4px; margin-top: 4px; }
