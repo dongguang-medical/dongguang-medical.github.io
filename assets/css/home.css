@@ -1,5 +1,5 @@
 /* Only the homepage hero. Typography and controls reuse site design tokens. */
-.dg-hero { --hero-focus-x: 65%; position: relative; isolation: isolate; background: #f4f0e5; color: var(--color-text-primary); }
+.dg-hero { --hero-focus-x: 75%; position: relative; isolation: isolate; background: #f4f0e5; color: var(--color-text-primary); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .dg-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-focus-x) 60%; }
 .dg-hero-inner { max-width: 1280px; margin: auto; min-height: 410px; display: flex; align-items: flex-start; padding: 52px 20px; }
