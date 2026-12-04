@@ -1,0 +1,210 @@
+{
+  "source": "品項.pdf（使用者提供，2026-12-04）",
+  "items": [
+    {
+      "name": "輪椅",
+      "category": "行動輔具",
+      "rent": 300,
+      "unit": "月",
+      "deposit": 1000,
+      "subsidy": 450,
+      "image": "assets/images/products/mobility-wheelchair.jpeg",
+      "stock": 12
+    },
+    {
+      "name": "輕量級輪椅",
+      "category": "行動輔具",
+      "rent": 700,
+      "unit": "月",
+      "deposit": 2000,
+      "subsidy": 450,
+      "image": "assets/images/products/mobility-wheelchair.jpeg",
+      "stock": 8
+    },
+    {
+      "name": "骨科輪椅",
+      "category": "行動輔具",
+      "rent": 500,
+      "unit": "月",
+      "deposit": 1500,
+      "subsidy": 450,
+      "image": "assets/images/products/mobility-wheelchair-orthopedic.jpg",
+      "stock": 6
+    },
+    {
+      "name": "躺式輪椅",
+      "category": "行動輔具",
+      "rent": 700,
+      "unit": "月",
+      "deposit": 2000,
+      "subsidy": 450,
+      "image": "assets/images/products/mobility-wheelchair-reclining.jpg",
+      "stock": 7
+    },
+    {
+      "name": "電動床",
+      "category": "個人照顧",
+      "rent": 2000,
+      "unit": "月",
+      "deposit": 2000,
+      "subsidy": 1700,
+      "image": "assets/images/products/bed-nursing.jpeg",
+      "stock": 10
+    },
+    {
+      "name": "氧氣機（舊機）",
+      "category": "呼吸與量測",
+      "rent": 2500,
+      "unit": "月",
+      "deposit": 5000,
+      "subsidy": 1500,
+      "image": "assets/images/products/respiratory-oxygen-concentrator.png",
+      "stock": 9
+    },
+    {
+      "name": "氧氣機（新機）",
+      "category": "呼吸與量測",
+      "rent": 3500,
+      "unit": "月",
+      "deposit": 5000,
+      "subsidy": 1500,
+      "image": "assets/images/products/respiratory-oxygen-concentrator.png",
+      "stock": 11
+    },
+    {
+      "name": "氣動式噴霧器",
+      "category": "呼吸與量測",
+      "rent": 300,
+      "unit": "月",
+      "deposit": 1000,
+      "subsidy": 200,
+      "image": "assets/images/products/respiratory-nebulizer.jpg",
+      "stock": 15
+    },
+    {
+      "name": "單缸抽痰機",
+      "category": "呼吸與量測",
+      "rent": 500,
+      "unit": "月",
+      "deposit": 1000,
+      "subsidy": 250,
+      "image": "assets/images/products/respiratory-suction.jpeg",
+      "stock": 8
+    },
+    {
+      "name": "雙缸抽痰機",
+      "category": "呼吸與量測",
+      "rent": 800,
+      "unit": "月",
+      "deposit": 1000,
+      "subsidy": 250,
+      "image": "assets/images/rental/suction-double.svg",
+      "illustration": true,
+      "stock": 6
+    },
+    {
+      "name": "助行器",
+      "category": "步行輔具",
+      "rent": 150,
+      "unit": "月",
+      "deposit": 300,
+      "subsidy": null,
+      "image": "assets/images/products/mobility-walker.jpg",
+      "stock": 18
+    },
+    {
+      "name": "四腳拐",
+      "category": "步行輔具",
+      "rent": 100,
+      "unit": "月",
+      "deposit": 300,
+      "subsidy": null,
+      "image": "assets/images/products/mobility-quad-cane.jpg",
+      "stock": 14
+    },
+    {
+      "name": "腋下拐",
+      "category": "步行輔具",
+      "rent": 150,
+      "unit": "月",
+      "deposit": 300,
+      "subsidy": null,
+      "image": "assets/images/products/mobility-crutches.jpg",
+      "stock": 12
+    },
+    {
+      "name": "可折洗澡便器椅",
+      "category": "個人照顧",
+      "rent": 250,
+      "unit": "月",
+      "deposit": 1000,
+      "subsidy": null,
+      "image": "assets/images/products/bathroom-commode-folding.jpeg",
+      "stock": 9
+    },
+    {
+      "name": "有輪洗澡便器椅",
+      "category": "個人照顧",
+      "rent": 350,
+      "unit": "月",
+      "deposit": 1000,
+      "subsidy": null,
+      "image": "assets/images/products/bathroom-commode-wheeled.jpg",
+      "stock": 8
+    },
+    {
+      "name": "有輪點滴架",
+      "category": "個人照顧",
+      "rent": 100,
+      "unit": "月",
+      "deposit": 500,
+      "subsidy": null,
+      "image": "assets/images/products/bed-iv-stand.jpg",
+      "stock": 10
+    },
+    {
+      "name": "氣墊床",
+      "category": "個人照顧",
+      "rent": 1000,
+      "unit": "月",
+      "deposit": 2000,
+      "subsidy": 500,
+      "subsidy_note": "免部分負擔",
+      "image": "assets/images/products/bed-air-mattress.jpg",
+      "stock": 7
+    },
+    {
+      "name": "血氧機",
+      "category": "呼吸與量測",
+      "rent": 500,
+      "unit": "月",
+      "deposit": 2000,
+      "subsidy": null,
+      "image": "assets/images/products/respiratory-oximeter.jpg",
+      "stock": 16
+    },
+    {
+      "name": "躺椅",
+      "category": "個人照顧",
+      "rent": 50,
+      "unit": "日",
+      "deposit": 300,
+      "subsidy": null,
+      "image": "assets/images/rental/recliner.svg",
+      "illustration": true,
+      "stock": 6
+    },
+    {
+      "name": "十全小蜜蜂攜帶式氧氣機",
+      "category": "呼吸與量測",
+      "rent": 6000,
+      "unit": "月",
+      "deposit": 10000,
+      "subsidy": null,
+      "image": "assets/images/rental/portable-oxygen.svg",
+      "illustration": true,
+      "stock": 5
+    }
+  ],
+  "stock_is_demo": true
+}

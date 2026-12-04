@@ -1646,42 +1646,89 @@ def build_subcategory_pages(products):
 
 
 def build_rental_page(products):
-    """租賃專區：跨分類集中所有可租賃品項（首頁租賃入口的落點）。"""
-    items = [p for p in products if p["rentable"]]
-    by_cat = [(c, [p for p in items if p["category"] == c])
-              for c in CATEGORY_NAMES]
+    """獨立租賃價目表，不混用販售商品的價格與 rentable 標記。"""
+    rental_data = json.loads((ROOT / "content/rental.json").read_text(encoding="utf-8"))
+    items = rental_data["items"]
+    stock_note = ('<p class="rental-stock-note">庫存數量為展示用模擬資料。</p>'
+                  if rental_data.get("stock_is_demo") else "")
+    # 照片與器材示意圖分開標示；分類圖示沿用本站線條風格。
+    icons = {
+        "行動輔具": '<circle cx="14" cy="4" r="2"/><path d="M13 8v7h7l3 6M13 10h6M10 12a7 7 0 1 0 7 8"/>',
+        "步行輔具": '<path d="M7 21 9 4h8l2 17M8 12h10M6 21h3m9 0h3M9 7h8"/>',
+        "個人照顧": '<path d="M3 20V7m0 10h21v-5H3m21 0v8M6 12V8h6v4m0-2h9a3 3 0 0 1 3 3"/>',
+        "呼吸與量測": '<rect x="6" y="3" width="14" height="18" rx="3"/><path d="M10 8h6m-3-3v6M9 16h2l2-3 2 5 2-2h1M10 21v2m6-2v2"/>',
+    }
+    def icon(category):
+        return ('<svg class="rental-icon" viewBox="0 0 28 26" fill="none" '
+                'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
+                f'stroke-linejoin="round" aria-hidden="true">{icons[category]}</svg>')
+
+    filters = ['<button type="button" data-category="all" aria-pressed="true">全部品項</button>']
     blocks = []
-    for cat_name, cat_items in by_cat:
-        if not cat_items:
-            continue
-        blocks.append(f"""<section class="cat-cat-block">
-  <div class="cat-cat-head">
-    <h2>{esc(cat_name)}</h2>
-  </div>
-  <div class="cat-grid">
-{chr(10).join(product_card(p) for p in cat_items)}
-  </div>
-</section>""")
-
-    body = "\n".join(blocks) if blocks else (
-        f'<div class="cat-empty">租賃品項調整中，歡迎來電 '
-        f'<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> 洽詢。</div>')
-
+    for category in icons:
+        cat_items = [item for item in items if item["category"] == category]
+        filters.append(f'<button type="button" data-category="{esc(category)}" '
+                       f'aria-pressed="false">{esc(category)}</button>')
+        cards = []
+        for item in cat_items:
+            stock = item["stock"]
+            if not isinstance(stock, int) or isinstance(stock, bool) or stock < 0:
+                raise ValueError(f'租賃庫存須為非負整數：{item["name"]}')
+            stock_status = "庫存足夠" if stock > 0 else "暫無庫存"
+            image_path = item.get("image", "")
+            if not image_path or not (ROOT / image_path).is_file():
+                raise ValueError(f'租賃品項缺少圖片：{item["name"]}')
+            image_label = "器材示意圖" if item.get("illustration") else ""
+            image_caption = f'<figcaption>{image_label}</figcaption>' if image_label else ""
+            image_class = "rental-card-image has-caption" if image_label else "rental-card-image"
+            image_html = (f'<figure class="{image_class}">'
+                          f'<img src="/{esc(image_path)}" alt="{esc(item["name"])}{image_label}" '
+                          f'width="400" height="280" loading="lazy" decoding="async">'
+                          f'{image_caption}</figure>')
+            subsidy = (f'NT${item["subsidy"]:,}' if item["subsidy"] is not None else "無補助")
+            if item.get("subsidy_note"):
+                subsidy += f'<small>{esc(item["subsidy_note"])}</small>'
+            cards.append(f'''<article class="rental-card">
+              {image_html}
+              <h4>{esc(item["name"])}</h4>
+              <p class="rental-stock"><span>{stock_status}</span><span>可租 <strong>{stock}</strong> 件</span></p>
+              <p class="rental-price"><small>NT$</small><strong>{item["rent"]:,}</strong><span>／{esc(item["unit"])}</span></p>
+              <dl>
+                <div><dt>押金</dt><dd>NT${item["deposit"]:,}</dd></div>
+                <div><dt>每月補助上限</dt><dd>{subsidy}</dd></div>
+              </dl>
+              <a class="rental-card-link" href="tel:{PHONE_TEL}" aria-label="來電洽詢{esc(item["name"])}租賃">洽詢租賃<span aria-hidden="true">↗</span></a>
+            </article>''')
+        blocks.append(f'''<section class="rental-group" data-rental-group="{esc(category)}" aria-labelledby="rental-group-{len(blocks)}">
+            <div class="rental-group-heading">{icon(category)}<h3 id="rental-group-{len(blocks)}">{esc(category)}</h3><span>{len(cat_items)} 項器材</span></div>
+            <div class="rental-grid">{chr(10).join(cards)}</div>
+          </section>''')
     bc = [("首頁", "/"), ("租賃專區", None)]
-    main = f"""    <div class="cat-section">
+    main = f"""    <div class="cat-section rental-page">
       <div class="cat-container">
         {breadcrumb(bc)}
         <h1 class="visually-hidden">租賃專區</h1>
-        <div class="cat-rental-note">
-          <p><strong>租賃流程</strong>：來電說明需求 → 專人評估機型 →
-             送貨到府並教學操作 → 租期結束回收消毒。台南市區可到府服務。</p>
-        </div>
-        {body}
+        <section class="rental-section" id="rental-items" aria-label="租賃品項與費用">
+          <div class="rental-filters" role="group" aria-label="依器材分類篩選" hidden>{''.join(filters)}</div>
+          <p class="visually-hidden" id="rental-result-count" role="status" aria-live="polite"></p>
+          <p class="rental-image-note">圖片僅供參考，實際租賃機型與配件以門市提供為準。</p>
+          {stock_note}
+          {chr(10).join(blocks)}
+        </section>
+        <section class="rental-section" id="rental-process" aria-labelledby="rental-process-title">
+          <div class="rental-section-heading"><h2 id="rental-process-title">租賃流程</h2><p>先確認需求，再安排租用</p></div>
+          <ol class="rental-steps">
+            <li><h3>聯絡說明需求</h3><p>來電或透過 LINE，告知使用情況、所需品項與預計租期。</p></li>
+            <li><h3>確認器材與費用</h3><p>與門市確認庫存、租金、押金及配件，並詢問補助相關事宜。</p></li>
+            <li><h3>安排交付與教學</h3><p>確認取用或到府服務安排，交付時說明器材操作與注意事項。</p></li>
+            <li><h3>期滿續租或歸還</h3><p>租期結束前聯絡門市，確認續租或歸還安排及押金結算。</p></li>
+          </ol>
+        </section>
       </div>
     </div>
 """
-    desc = ("東光醫療器材租賃專區：電動照護床、氣墊床、輪椅、氧氣製造機、抽痰機等"
-            "醫療輔具租賃，台南在地服務、到府送貨教學，可協助申請長照補助。")
+    desc = (f"台南東光醫療器材租賃專區：{len(items)} 項輪椅、電動床、氣墊床、氧氣機、抽痰機等"
+            "輔具的租金、押金與每月補助上限。查看租賃流程，來電確認庫存與服務安排。")
     jsonld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1703,6 +1750,10 @@ def build_rental_page(products):
         jsonld=jsonld,
         main_html=main,
         active_url="/rental/",
+        extra_css=(f'  <link rel="stylesheet" href="/assets/css/rental.css?v='
+                   f'{_content_hash(("assets/css/rental.css",))}">'),
+        extra_js=(f'  <script src="/assets/js/rental.js?v='
+                  f'{_content_hash(("assets/js/rental.js",))}" defer></script>\n'),
     )
     out = ROOT / "rental" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
