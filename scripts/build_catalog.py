@@ -69,7 +69,7 @@ def _content_hash(paths):
 # 樣式一有變動網址就不同，訪客瀏覽器不會再拿到舊快取
 CSS_VERSION = _content_hash(
     "assets/css/" + f
-    for f in ("design-system.css", "intro.css", "catalog.css", "subsidy.css")
+    for f in ("design-system.css", "intro.css", "catalog.css", "product-card.css", "subsidy.css")
 )
 # 補助試算頁的資產版本號（前端程式與 Word 範本）：只影響 /subsidy/，
 # 不與全站 CSS 版本綁在一起，範本更新時才不會白白讓所有頁面的樣式失效
@@ -85,6 +85,14 @@ LOGO = "assets/images/logo.png"
 # 洽詢電話（全站統一使用店面實際電話）
 PHONE_DISPLAY = "(06) 290-7244"
 PHONE_TEL = "062907244"
+
+# 租賃預約詢問表單（Google 表單，店裡帳號維護）。
+# 卡片連結會在 RENTAL_FORM_PREFILL 後面接上品項名稱，讓表單的「想租的品項」自動選好；
+# 表單裡該題的選項文字須與 content/rental.json 的品項名稱一字不差，才帶得進去。
+RENTAL_FORM_URL = "https://forms.gle/znqtTEtG6uCsbNHo9"
+RENTAL_FORM_PREFILL = ("https://docs.google.com/forms/d/e/"
+                       "1FAIpQLSfBj6VuxTzPQbzPh631p8mX7qGQxQ4k0nlDJifYUF7Q7CdLow/"
+                       "viewform?usp=pp_url&entry.1370332914=")
 
 # 販售藥商（東光自己）的法定資訊。每個商品都一樣，因此存在這裡由程式附在
 # 各商品「法定標示」區塊下方，不逐項寫進 frontmatter。
@@ -833,7 +841,8 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/design-system.css?v={CSS_VERSION}">
   <link rel="stylesheet" href="/assets/css/intro.css?v={CSS_VERSION}">
-  <link rel="stylesheet" href="/assets/css/catalog.css?v={CSS_VERSION}">{chr(10) + extra_css if extra_css else ''}
+  <link rel="stylesheet" href="/assets/css/catalog.css?v={CSS_VERSION}">
+  <link rel="stylesheet" href="/assets/css/product-card.css?v={CSS_VERSION}">{chr(10) + extra_css if extra_css else ''}
 </head>
 <body>
 
@@ -1693,7 +1702,6 @@ def build_rental_page(products):
     # 選項用客人認得的身分名稱（不寫「第幾類」）：第三類＝一般戶、第二類＝中低收入戶、第一類＝低收入戶
     identities = [("3", "一般戶", 30), ("2", "中低收入戶", 10), ("1", "低收入戶", 0)]
 
-    line_url = f"https://line.me/ti/p/~{PHONE_TEL}"
     tabs, panels = [], []
     for i, category in enumerate(icons):
         cat_items = [item for item in items if item["category"] == category]
@@ -1733,7 +1741,7 @@ def build_rental_page(products):
                     <div class="is-total"><dt>自付／{unit}</dt><dd><strong class="js-after">{rent:,}</strong> 元</dd></div>
                   </dl>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
-                  <a class="rental-card-link" href="{line_url}" target="_blank" rel="noopener" aria-label="LINE 預約詢問{esc(item["name"])}">預約詢問<span aria-hidden="true">↗</span></a>
+                  <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
                 </div>
               </article>''')
         panels.append(f'''<section class="rental-panel" id="{pid}" aria-labelledby="{pid}-title">
@@ -1784,7 +1792,7 @@ def build_rental_page(products):
     </div>
 """
     desc = (f"台南東光醫療器材租賃專區：{len(items)} 項輪椅、電動床、氣墊床、氧氣機、抽痰機等"
-            "輔具的租金、押金與每月補助上限。查看租賃流程，來電確認庫存與服務安排。")
+            "輔具的租金、押金與長照補助試算，可線上預約詢問或來電確認庫存。")
     jsonld = {
         "@context": "https://schema.org",
         "@graph": [

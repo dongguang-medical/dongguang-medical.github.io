@@ -1,0 +1,127 @@
+/* =====================================================
+   商品展示卡（.cat-card）— 全站共用、只寫在這裡
+   用在：首頁（熱銷精選、全部商品、搜尋結果）、分類頁輪播、子分類頁、品牌頁、
+   商品頁的「相關商品」。卡片外觀要改，只改這個檔案，全站一起變。
+   樣式：無邊框、無陰影，靠照片、品名、價格本身撐出層次。
+   顏色一律沿用 design-system.css 的變數，不另寫色碼。
+   首頁熱銷區專屬的「熱銷」角標、換批按鈕與手機版橫排，留在 home.css。
+   ===================================================== */
+
+:root {
+  --card-photo-ratio:   6 / 5;   /* 商品照片框的寬高比 */
+  --card-photo-padding: 6px;     /* 照片與照片框邊緣的留白 */
+  --card-name-size:     18px;    /* 品名字級 */
+  --card-brand-size:    14px;    /* 品牌字級 */
+  --card-price-size:    22px;    /* 價格字級 */
+  --card-ask-size:      18px;    /* 「歡迎洽詢」字級 */
+  --card-gap-row:       22px;    /* 卡片列表的上下間距 */
+  --card-gap-col:       18px;    /* 卡片列表的左右間距（輪播也用這個） */
+}
+
+@media (max-width: 600px) {
+  :root {
+    --card-gap-row: 18px;
+    --card-gap-col: 12px;
+  }
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cat-card:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: -2px;
+}
+
+.cat-card-photo {
+  position: relative;            /* 讓首頁「熱銷」角標可以定位在照片上 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--card-photo-ratio);
+  padding: var(--card-photo-padding);
+  background: var(--color-surface);
+  overflow: hidden;              /* 滑過放大時不外溢 */
+}
+
+.cat-card-photo picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cat-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.cat-card:hover .cat-card-photo img {
+  transform: scale(1.07);
+}
+
+.cat-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  padding: 10px 0 4px;
+}
+
+.cat-card-brand {
+  order: -1;                     /* 品牌排在品名上面 */
+  font-size: var(--card-brand-size);
+  color: var(--color-text-secondary);
+}
+
+.cat-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: var(--card-name-size);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.cat-card-price {
+  font-family: var(--font-heading);
+  font-size: var(--card-price-size);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  padding-top: 4px;
+}
+
+.cat-card-price.cat-price-ask {
+  font-size: var(--card-ask-size);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* ── 可租賃／線上可購／可申請補助標籤 ── */
+.cat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.cat-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-pale);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-card-photo img { transition: none; }
+}
