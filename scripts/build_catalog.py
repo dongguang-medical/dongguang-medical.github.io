@@ -659,13 +659,14 @@ def page_header(active_url=""):
             items.append(f'<div class="intro-nav-item">{link}</div>')
     desktop = "\n        ".join(items)
     # 行動版：導覽列的電話按鈕在 900px 以下會隱藏，因此補一個撥號項目。
-    # 手機版頁尾不顯示文字連結，文章專區改放在選單最後
+    # 手機版頁尾不顯示文字連結，文章專區與關於我們改放在選單最後
     mobile = "\n    ".join(
         '<a href="{u}"{cls} onclick="closeMobileNav()">{t}</a>'.format(
             u=u, t=esc(t),
             cls=(' class="mob-home"' if u == "/"
                  else ' class="nav-rental"' if u == "/rental/" else ""))
-        for t, u in nav_links() + [(ARTICLES_TITLE, "/articles/")])
+        for t, u in nav_links() + [(ARTICLES_TITLE, "/articles/"),
+                                   ("關於我們", "/about/")])
     return f"""  <header class="intro-header">
     <div class="intro-header-inner">
       <a href="/" class="intro-logo" aria-label="{SITE_NAME_FULL} 首頁">
