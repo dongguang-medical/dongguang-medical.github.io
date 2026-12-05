@@ -5,9 +5,12 @@ article_title_length.py
 ───────────────────────
 數文章標題的字數（確定性計算，不要用目測或 AI 估算）。
 
-規則：
-  - 半形字元算 0.5 字：英文字母、數字、半形空白與半形標點（Unicode 東亞寬度 Na／H）
-  - 其他字元算 1 字：中文、全形標點（，？、）、全形英數等
+規則（照標題字型實際量到的寬度，以一個中文字為 1，取略寬的值）：
+  - 中文、全形標點（，？、）、全形英數：1
+  - 大寫英文 A–Z：1（實測 M、W 約 0.9）
+  - 小寫英文 a–z、數字 0–9：0.6（實測約 0.59）
+  - 半形空白：0.25（實測約 0.23）
+  - 其他半形符號（- ( ) / 等，Unicode 東亞寬度 Na／H）：0.5（實測約 0.4）
 
 上限 TITLE_MAX = 24：文章頁電腦版的標題欄寬 720px、字級 30px，一行剛好放 24 個全形字，
 第 25 個字就會掉到第二行（catalog.css 的 .art-head h1）。改了那裡的寬度或字級，這裡要跟著改。
@@ -24,7 +27,20 @@ import unicodedata
 from pathlib import Path
 
 TITLE_MAX = 24
-HALF_WIDTH = ("Na", "H")   # unicodedata.east_asian_width 的半形類別，算 0.5 字
+HALF_WIDTH = ("Na", "H")   # unicodedata.east_asian_width 的半形類別
+
+
+def char_width(ch):
+    """一個字元的寬度（中文字 = 1）。"""
+    if "A" <= ch <= "Z":
+        return 1
+    if "a" <= ch <= "z" or "0" <= ch <= "9":
+        return 0.6
+    if ch == " ":
+        return 0.25
+    if unicodedata.east_asian_width(ch) in HALF_WIDTH:
+        return 0.5
+    return 1
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_DIR = ROOT / "content" / "articles"
@@ -32,13 +48,13 @@ ARTICLES_DIR = ROOT / "content" / "articles"
 
 def title_length(title):
     """標題字數：先做 NFC 正規化（組合字算一個字），去掉頭尾空白，
-    半形字元算 0.5、其他算 1。"""
+    再把每個字元的寬度（char_width）加起來，取到小數兩位。"""
     text = unicodedata.normalize("NFC", str(title or "")).strip()
-    return sum(0.5 if unicodedata.east_asian_width(ch) in HALF_WIDTH else 1 for ch in text)
+    return round(sum(char_width(ch) for ch in text), 2)
 
 
 def fmt(n):
-    """22.0 → 22、22.5 → 22.5"""
+    """22.0 → 22、22.45 → 22.45"""
     return f"{n:g}"
 
 
@@ -46,7 +62,7 @@ def _report(label, title):
     n = title_length(title)
     ok = n <= TITLE_MAX
     mark = "OK  " if ok else "超過"
-    print(f"{mark} {fmt(n):>4} 字  {label}{title}")
+    print(f"{mark} {fmt(n):>5} 字  {label}{title}")
     return ok
 
 
@@ -63,7 +79,8 @@ def main(argv):
         for md_file in files:
             fm, _ = parse_frontmatter(md_file.read_text(encoding="utf-8"))
             ok &= _report(f"{md_file.name}：", str(fm.get("title", "") or ""))
-    print(f"上限 {TITLE_MAX} 字（中文與全形標點算 1；英文、數字、半形空白與標點算 0.5）")
+    print(f"上限 {TITLE_MAX} 字（中文、全形標點、大寫英文 1；小寫英文與數字 0.6；"
+          "半形空白 0.25；其他半形符號 0.5）")
     return 0 if ok else 1
 
 
