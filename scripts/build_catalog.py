@@ -1729,7 +1729,9 @@ def build_rental_page(products):
             else:
                 attrs = ""
                 sub_dd = '<span class="rental-none">無長照補助</span>'
-            stock_txt = f"庫存尚有 {stock} 件" if stock > 0 else "暫無庫存"
+            stock_txt = f"尚有 {stock} 件" if stock > 0 else "暫無庫存"
+            # 庫存標籤疊在照片左上角
+            figure = figure.replace("</figure>", f'<span class="rental-stock">{stock_txt}</span></figure>')
             cards.append(f'''<article class="rental-card{'' if stock else ' is-out'}"{attrs}>
                 {figure}
                 <div class="rental-card-body">
@@ -1737,7 +1739,6 @@ def build_rental_page(products):
                     <h3>{esc(item["name"])}</h3>
                     <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
                   </div>
-                  <p class="rental-stock">{stock_txt}</p>
                   <dl class="rental-calc">
                     <div><dt>租金</dt><dd><strong>{rent:,}</strong> 元／{unit}</dd></div>
                     <div><dt>補助</dt><dd>{sub_dd}</dd></div>
