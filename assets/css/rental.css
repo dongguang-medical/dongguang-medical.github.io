@@ -40,32 +40,26 @@
 .rental-panel[hidden] { display: none; }
 .rental-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 40px; }
 
-/* 卡片：圖左、資訊右；同首頁商品卡無外框，hover 只放大圖片 */
-.rental-card { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 18px; align-items: center; min-width: 0; }
-.rental-card-image { position: relative; display: flex; align-items: center; justify-content: center; margin: 0; padding: 6px; background: #fff; overflow: hidden; }
-.rental-card-image img { width: 100%; height: 100%; max-height: 220px; object-fit: contain; transition: transform .3s ease; }
+/* 卡片（方案 D）：大圖在淺米色圓角底上、庫存標籤疊左上角；
+   品名＋預約詢問 → 自付金額（大字）→ 租金與補助算式 → 押金。無外框，同首頁商品卡 */
+.rental-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+.rental-card { display: flex; flex-direction: column; min-width: 0; }
+.rental-card-image { position: relative; aspect-ratio: 4 / 3; margin: 0; padding: 14px; border-radius: 12px; background: var(--color-bg-subtle); overflow: hidden; }
+.rental-card-image img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .3s ease; }
 .rental-card:hover .rental-card-image img { transform: scale(1.05); }
-.rental-card-image figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; color: var(--color-text-secondary); font-size: 11px; }
-.rental-card-body { display: flex; flex-direction: column; padding: 4px 0; }
+.rental-card-image figcaption { position: absolute; right: 12px; bottom: 8px; color: var(--color-text-secondary); font-size: 11px; }
+.rental-stock { position: absolute; left: 12px; top: 12px; z-index: 1; padding: 2px 10px; border-radius: var(--radius-full); background: var(--color-surface); box-shadow: var(--shadow-sm); color: var(--color-primary-dark); font-size: 13px; font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
+.rental-card.is-out .rental-stock { color: var(--color-text-secondary); }
+.rental-card-body { display: flex; flex-direction: column; padding-top: 12px; }
+.rental-card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; }
 .rental-card h3 { font-size: 20px; font-weight: 700; line-height: 1.4; }
-/* 庫存標籤：疊在照片左上角（淺橘底深橘字）；無庫存時改灰 */
-.rental-stock { position: absolute; left: 6px; top: 6px; z-index: 1; padding: 2px 10px; border-radius: var(--radius-full); background: var(--color-primary-pale); color: var(--color-primary-dark); font-size: 13px; font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
-.rental-card.is-out .rental-stock { background: var(--color-bg-subtle); color: var(--color-text-secondary); }
-/* 試算三行放進淺米色底塊（像一張小收據），讓資訊區有份量 */
-.rental-calc { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--color-bg-subtle); font-size: 15px; }
-.rental-calc div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 2px 0; }
-.rental-calc dd { white-space: nowrap; font-size: 14px; }
-.rental-calc dd strong { font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.rental-minus { margin-right: 14px; color: var(--color-text-secondary); }
-.rental-none { color: var(--color-text-secondary); font-size: 13px; }
-.rental-calc .is-total { align-items: center; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--color-border); }
-.rental-calc .is-total dt { font-weight: 700; }
-.rental-calc .is-total dd { color: var(--color-primary); font-weight: 700; }
-.rental-calc .is-total dd strong { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
-.rental-deposit { margin-top: 8px; color: var(--color-text-secondary); font-size: 14px; font-variant-numeric: tabular-nums; }
-.rental-card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
 .rental-card-link { display: inline-flex; flex: none; gap: 4px; color: var(--color-primary-dark); font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
 .rental-card-link:hover { color: var(--color-primary); }
+.rental-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; color: var(--color-primary); }
+.rental-price strong { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.rental-price small { color: var(--color-text-secondary); font-size: 14px; }
+.rental-calc, .rental-deposit { color: var(--color-text-secondary); font-size: 14px; font-variant-numeric: tabular-nums; }
+.rental-calc span { color: var(--color-text-primary); }
 .rental-footnote { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--color-border-light); color: var(--color-text-secondary); font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,11 +67,11 @@
   .rental-card:hover .rental-card-image img { transform: none; }
 }
 @media (max-width: 1180px) {
-  .rental-grid { grid-template-columns: minmax(0, 1fr); }
-  .rental-card { grid-template-columns: 220px minmax(0, 1fr); }
+  .rental-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* 窄螢幕：目錄改成上方可換行的分類標籤（同首頁） */
 @media (max-width: 1000px) {
+  .rental-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .rental-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .rental-side { position: static; padding: 0; border-right: 0; margin-bottom: 18px; }
   .rental-side h2, .rental-help { display: none; }
@@ -89,16 +83,18 @@
   .rental-explain > div { left: auto; right: 0; }
   .rental-tabs { flex-direction: row; flex-wrap: wrap; gap: 8px; }
   .rental-tab { min-height: 44px; padding: 0 16px; gap: 6px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: 15px; }
-    /* 白字壓在 --color-primary 上對比不足，選中的標籤改用深一階的橘（同首頁） */
+  /* 白字壓在 --color-primary 上對比不足，選中的標籤改用深一階的橘（同首頁） */
   .rental-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
+}
+@media (max-width: 760px) {
+  .rental-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
 }
 @media (max-width: 600px) {
   .rental-identity select { min-width: 0; }
-  .rental-grid { gap: 28px; }
-  .rental-card { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
+  .rental-card-image { padding: 10px; border-radius: 10px; }
+  .rental-stock { left: 8px; top: 8px; padding: 1px 8px; font-size: 12px; }
   .rental-card h3 { font-size: 17px; }
-  .rental-deposit { font-size: 13px; }
-  .rental-stock { left: 0; top: 0; padding: 1px 8px; font-size: 12px; }
-  .rental-calc { margin-top: 8px; padding: 10px 12px; }
-  .rental-calc .is-total dd strong { font-size: 24px; }
+  .rental-card-link { font-size: 14px; }
+  .rental-price strong { font-size: 26px; }
+  .rental-price small, .rental-calc, .rental-deposit { font-size: 13px; }
 }

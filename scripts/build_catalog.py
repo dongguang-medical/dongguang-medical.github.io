@@ -1727,10 +1727,10 @@ def build_rental_page(products):
             if cap is not None:
                 attrs = f' data-rent="{rent}" data-cap="{cap}"' + (
                     ' data-free="1"' if item.get("subsidy_note") == "免部分負擔" else "")
-                sub_dd = '<span class="rental-minus" aria-label="減">−</span><strong class="js-gov">0</strong> 元／' + unit
+                calc = (f'租金 <span>{rent:,}</span> − 補助 <span class="js-gov">0</span>')
             else:
                 attrs = ""
-                sub_dd = '<span class="rental-none">無長照補助</span>'
+                calc = f'租金 <span>{rent:,}</span>・無長照補助'
             stock_txt = f"尚有 {stock} 件" if stock > 0 else "暫無庫存"
             # 庫存標籤疊在照片左上角
             figure = figure.replace("</figure>", f'<span class="rental-stock">{stock_txt}</span></figure>')
@@ -1741,11 +1741,8 @@ def build_rental_page(products):
                     <h3>{esc(item["name"])}</h3>
                     <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
                   </div>
-                  <dl class="rental-calc">
-                    <div><dt>租金</dt><dd><strong>{rent:,}</strong> 元／{unit}</dd></div>
-                    <div><dt>補助</dt><dd>{sub_dd}</dd></div>
-                    <div class="is-total"><dt>自付</dt><dd><strong class="js-after">{rent:,}</strong> 元／{unit}</dd></div>
-                  </dl>
+                  <p class="rental-price"><strong class="js-after">{rent:,}</strong><small>元／{unit}　自付</small></p>
+                  <p class="rental-calc">{calc}</p>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
                 </div>
               </article>''')
