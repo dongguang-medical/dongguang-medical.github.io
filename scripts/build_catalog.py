@@ -69,7 +69,7 @@ def _content_hash(paths):
 # 樣式一有變動網址就不同，訪客瀏覽器不會再拿到舊快取
 CSS_VERSION = _content_hash(
     "assets/css/" + f
-    for f in ("design-system.css", "intro.css", "catalog.css", "subsidy.css")
+    for f in ("design-system.css", "intro.css", "catalog.css", "product-card.css", "subsidy.css")
 )
 # 補助試算頁的資產版本號（前端程式與 Word 範本）：只影響 /subsidy/，
 # 不與全站 CSS 版本綁在一起，範本更新時才不會白白讓所有頁面的樣式失效
@@ -833,7 +833,8 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/design-system.css?v={CSS_VERSION}">
   <link rel="stylesheet" href="/assets/css/intro.css?v={CSS_VERSION}">
-  <link rel="stylesheet" href="/assets/css/catalog.css?v={CSS_VERSION}">{chr(10) + extra_css if extra_css else ''}
+  <link rel="stylesheet" href="/assets/css/catalog.css?v={CSS_VERSION}">
+  <link rel="stylesheet" href="/assets/css/product-card.css?v={CSS_VERSION}">{chr(10) + extra_css if extra_css else ''}
 </head>
 <body>
 

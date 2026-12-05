@@ -1324,7 +1324,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 240px;
-  gap: 14px;
+  gap: var(--card-gap-col);  /* 與卡片列表同間距，設定在 product-card.css */
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding: 4px 2px;
@@ -1460,7 +1460,7 @@
 
 /* 分類頁子分類輪播：一次四格 */
 .cat-sub-carousel {
-  grid-auto-columns: calc((100% - 42px) / 4); /* 3 個 14px 間距 */
+  grid-auto-columns: calc((100% - 3 * var(--card-gap-col)) / 4); /* 四格之間有 3 個間距 */
 }
 
 .intro-cat-count {
@@ -1550,7 +1550,7 @@
 
   .intro-equipment-grid { grid-template-columns: 1fr 1fr; }
   .intro-cat-grid { grid-template-columns: 1fr 1fr; }
-  .cat-sub-carousel { grid-auto-columns: calc((100% - 14px) / 2); }
+  .cat-sub-carousel { grid-auto-columns: calc((100% - var(--card-gap-col)) / 2); }
   .intro-reviews-grid { grid-template-columns: 1fr; }
   .intro-backcta { flex-direction: column; align-items: flex-start; }
 }

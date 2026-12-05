@@ -8,6 +8,8 @@
   這些頁面的文字與版面要改產生器，不要直接改產出的 HTML——下次建置會被覆蓋。
 - `about/index.html`（關於我們）是手刻頁，內容直接改它；頁首頁尾由產生器的 `sync_about_chrome()` 同步。
 - 樣式在 `assets/css/`；改了樣式，產生器會自動更新版本號。
+- 商品展示卡（`.cat-card`，首頁、分類頁、品牌頁、商品頁相關商品共用）的樣式只寫在 `assets/css/product-card.css`，
+  檔案開頭的 `--card-*` 變數控制照片比例、字級與卡片間距；要改卡片外觀改這個檔，不要在各頁另外覆寫。
 - 右下角的補助問答懸浮球：程式是 `tainan-aid-rag` 專案打包好的 `assets/js/rag-widget.js`，不要直接改；
   顏色、大小、間距等外觀改 `assets/css/design-system.css` 最下面 `tainan-aid-chat` 區塊的 `--tac-*` 參數。
 - 商品資料在 `content/products/*.md`，由後台（Sveltia CMS，`admin/`）維護，欄位契約見產生器開頭註解與 `docs/商品內容整理規則.md`。
