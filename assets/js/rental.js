@@ -1,5 +1,5 @@
 /* 租賃專區
-   1. 分類目錄：一次只顯示一類（同首頁「全部商品」）。停用 JS 時全部列出，目錄是頁內錨點。
+   1. 分類目錄：一次只顯示一類（同首頁「全部商品」）。手機（≤760px）與停用 JS 時全部列出，目錄是頁內錨點。
    2. 補助身分：依所選身分試算補助與自付；預設「全額自費」，不套補助。
       算法同 build_catalog.py 註解：核定範圍 = min(租金, 上限)；自付 = floor(核定範圍 × 比率)。 */
 (function () {
@@ -25,10 +25,24 @@
       try { history.replaceState(null, '', '#' + tab.dataset.panel); } catch (err) {}
     });
   });
-  if (tabs.length) {
+  // 手機（與 rental.css 同一斷點）不分類切換，全部面板都顯示；轉向或拉寬視窗時再切回一次一類
+  var mobile = window.matchMedia('(max-width: 760px)');
+  function layout() {
+    if (!tabs.length) return;
+    if (mobile.matches) {
+      tabs.forEach(function (t) {
+        var panel = document.getElementById(t.dataset.panel);
+        if (panel) panel.hidden = false;
+      });
+      return;
+    }
+    var cur = tabs.filter(function (t) { return t.getAttribute('aria-current') === 'true'; })[0];
     var fromHash = tabs.filter(function (t) { return '#' + t.dataset.panel === location.hash; })[0];
-    select(fromHash || tabs[0], false);
+    select(fromHash || cur || tabs[0], false);
   }
+  layout();
+  if (mobile.addEventListener) mobile.addEventListener('change', layout);
+  else if (mobile.addListener) mobile.addListener(layout);
 
   // 試算說明：點頁面其他地方或按 Esc 就收起
   var explain = document.querySelector('.rental-explain');

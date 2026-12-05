@@ -90,8 +90,14 @@
   /* 白字壓在 --color-primary 上對比不足，選中的標籤改用深一階的橘（同首頁） */
   .rental-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
 }
+/* 手機：不分類切換，所有分類由上往下全部列出（rental.js 同一斷點不藏面板），
+   拿掉分類標籤，改在每類上方顯示分類名稱；照片靠 loading="lazy" 滑到才載入 */
 @media (max-width: 760px) {
   .rental-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .rental-tabs { display: none; }
+  .rental-identity { margin-top: 0; }
+  .rental-panel + .rental-panel { margin-top: 28px; }
+  .rental-panel-title.visually-hidden { position: static; width: auto; height: auto; margin: 0 0 12px; overflow: visible; clip: auto; white-space: normal; font-size: 19px; }
 }
 @media (max-width: 600px) {
   .rental-identity select { min-width: 0; }

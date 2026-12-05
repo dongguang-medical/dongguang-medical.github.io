@@ -1759,7 +1759,7 @@ def build_rental_page(products):
                 </div>
               </article>''')
         panels.append(f'''<section class="rental-panel" id="{pid}" aria-labelledby="{pid}-title">
-              <h2 class="visually-hidden" id="{pid}-title">{esc(category)}</h2>
+              <h2 class="visually-hidden rental-panel-title" id="{pid}-title">{esc(category)}</h2>
               <div class="rental-grid">
               {chr(10).join(cards)}
               </div>

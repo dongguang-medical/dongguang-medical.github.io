@@ -8,7 +8,7 @@
       "unit": "月",
       "deposit": 1000,
       "subsidy": 450,
-      "image": "assets/images/rental/wheelchair.png",
+      "image": "assets/images/rental/wheelchair.webp",
       "stock": 3
     },
     {
@@ -18,7 +18,7 @@
       "unit": "月",
       "deposit": 2000,
       "subsidy": 450,
-      "image": "assets/images/rental/wheelchair-light.png",
+      "image": "assets/images/rental/wheelchair-light.webp",
       "stock": 2
     },
     {
