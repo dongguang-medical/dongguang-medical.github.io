@@ -62,7 +62,7 @@
   <link rel="stylesheet" href="/assets/css/design-system.css?v=6ef45eb8b4">
   <link rel="stylesheet" href="/assets/css/intro.css?v=6ef45eb8b4">
   <link rel="stylesheet" href="/assets/css/catalog.css?v=6ef45eb8b4">
-  <link rel="stylesheet" href="/assets/css/rental.css?v=851fe9655c">
+  <link rel="stylesheet" href="/assets/css/rental.css?v=4b0a87e8da">
 </head>
 <body>
 
@@ -128,300 +128,229 @@
     <div class="cat-section rental-page">
       <div class="cat-container">
         <nav class="cat-breadcrumb" aria-label="麵包屑"><a href="/">首頁</a><span class="cat-bc-sep">›</span><span class="cat-bc-current">租賃專區</span></nav>
-        <h1 class="visually-hidden">租賃專區</h1>
-        <section class="rental-section" id="rental-items" aria-label="租賃品項與費用">
-          <nav class="rental-nav" aria-label="租賃品項分類"><a href="#rental-group-0" data-target="rental-group-0"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M13 8v7h7l3 6M13 10h6M10 12a7 7 0 1 0 7 8"/></svg><span>行動輔具</span><small>4</small></a><a href="#rental-group-1" data-target="rental-group-1"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21 9 4h8l2 17M8 12h10M6 21h3m9 0h3M9 7h8"/></svg><span>步行輔具</span><small>3</small></a><a href="#rental-group-2" data-target="rental-group-2"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V7m0 10h21v-5H3m21 0v8M6 12V8h6v4m0-2h9a3 3 0 0 1 3 3"/></svg><span>個人照顧</span><small>6</small></a><a href="#rental-group-3" data-target="rental-group-3"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="14" height="18" rx="3"/><path d="M10 8h6m-3-3v6M9 16h2l2-3 2 5 2-2h1M10 21v2m6-2v2"/></svg><span>呼吸與量測</span><small>7</small></a></nav>
-          <p class="rental-image-note">圖片僅供參考，實際租賃機型與配件以門市提供為準。庫存數量為展示用模擬資料。</p>
-          <fieldset class="rental-identity" hidden>
-            <legend>選擇補助身分<span>卡片上的預估補助會依身分重新計算</span></legend>
-            <div class="rental-identity-options"><label><input type="radio" name="rental-identity" value="1" data-pct="0" data-label="第一類"><span><b>第一類</b>低收入戶<small>自付 0%</small></span></label><label><input type="radio" name="rental-identity" value="2" data-pct="10" data-label="第二類"><span><b>第二類</b>中低收入戶<small>自付 10%</small></span></label><label><input type="radio" name="rental-identity" value="3" data-pct="30" data-label="第三類" checked><span><b>第三類</b>一般戶<small>自付 30%</small></span></label></div>
-          </fieldset>
-          <section class="rental-group" id="rental-group-0" aria-labelledby="rental-group-0-title">
-            <div class="rental-group-heading"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M13 8v7h7l3 6M13 10h6M10 12a7 7 0 1 0 7 8"/></svg><h3 id="rental-group-0-title">行動輔具</h3><span>4 項器材</span></div>
-            <div class="rental-grid"><article class="rental-card" data-rent="300" data-cap="450">
+        <header class="rental-head">
+          <div class="rental-head-text">
+            <h1>租賃專區</h1>
+            <p>月租、押金、長照補助一次看清楚。</p>
+          </div>
+          <div class="rental-head-contact">
+            <a class="rental-btn" href="tel:062907244">來電洽詢 (06) 290-7244</a>
+            <a class="rental-btn is-ghost" href="https://line.me/ti/p/~062907244" target="_blank" rel="noopener">LINE 詢問</a>
+          </div>
+        </header>
+        <fieldset class="rental-identity">
+          <legend>補助身分</legend>
+          <div class="rental-identity-options"><label><input type="radio" name="rental-identity" value="1" data-pct="0" data-label="第一類"><span><b>第一類</b> 低收入戶<small>自付 0%</small></span></label><label><input type="radio" name="rental-identity" value="2" data-pct="10" data-label="第二類"><span><b>第二類</b> 中低收入戶<small>自付 10%</small></span></label><label><input type="radio" name="rental-identity" value="3" data-pct="30" data-label="第三類" checked><span><b>第三類</b> 一般戶<small>自付 30%</small></span></label></div>
+          <p class="rental-identity-note">補助＝每月上限內的租金扣掉自付比率，超過上限自付；實際依長照核定為準。圖片僅供參考，實際機型與配件以門市為準；庫存為示意。</p>
+        </fieldset>
+        <nav class="rental-nav" aria-label="租賃品項分類"><a href="#rental-group-0" data-target="rental-group-0"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M13 8v7h7l3 6M13 10h6M10 12a7 7 0 1 0 7 8"/></svg><span>行動輔具</span><small>4</small></a><a href="#rental-group-1" data-target="rental-group-1"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21 9 4h8l2 17M8 12h10M6 21h3m9 0h3M9 7h8"/></svg><span>步行輔具</span><small>3</small></a><a href="#rental-group-2" data-target="rental-group-2"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V7m0 10h21v-5H3m21 0v8M6 12V8h6v4m0-2h9a3 3 0 0 1 3 3"/></svg><span>個人照顧</span><small>6</small></a><a href="#rental-group-3" data-target="rental-group-3"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="14" height="18" rx="3"/><path d="M10 8h6m-3-3v6M9 16h2l2-3 2 5 2-2h1M10 21v2m6-2v2"/></svg><span>呼吸與量測</span><small>7</small></a></nav>
+        <section class="rental-group" id="rental-group-0" aria-labelledby="rental-group-0-title">
+          <h2 class="rental-group-title" id="rental-group-0-title"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M13 8v7h7l3 6M13 10h6M10 12a7 7 0 1 0 7 8"/></svg>行動輔具</h2>
+          <div class="rental-grid">
+            <article class="rental-card" data-rent="300" data-cap="450">
               <figure class="rental-card-image"><img src="/assets/images/products/mobility-wheelchair.jpeg" alt="輪椅" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>輪椅</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・12 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>300</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$450</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">210</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">90</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$1,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢輪椅租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>輪椅</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">90</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>300</dd></div><div><dt>長照補助<small>上限 450</small></dt><dd>−<span class="js-gov">210</span></dd></div><div><dt>押金</dt><dd>1,000</dd></div></dl>
+                <p class="rental-card-stock">可租 12 件</p>
               </div>
             </article>
 <article class="rental-card" data-rent="700" data-cap="450">
               <figure class="rental-card-image"><img src="/assets/images/products/mobility-wheelchair.jpeg" alt="輕量級輪椅" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>輕量級輪椅</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・8 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>700</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$450</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">315</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">385</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$2,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢輕量級輪椅租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>輕量級輪椅</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">385</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>700</dd></div><div><dt>長照補助<small>上限 450</small></dt><dd>−<span class="js-gov">315</span></dd></div><div><dt>押金</dt><dd>2,000</dd></div></dl>
+                <p class="rental-card-stock">可租 8 件</p>
               </div>
             </article>
 <article class="rental-card" data-rent="500" data-cap="450">
               <figure class="rental-card-image"><img src="/assets/images/products/mobility-wheelchair-orthopedic.jpg" alt="骨科輪椅" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>骨科輪椅</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・6 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>500</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$450</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">315</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">185</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$1,500</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢骨科輪椅租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>骨科輪椅</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">185</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>500</dd></div><div><dt>長照補助<small>上限 450</small></dt><dd>−<span class="js-gov">315</span></dd></div><div><dt>押金</dt><dd>1,500</dd></div></dl>
+                <p class="rental-card-stock">可租 6 件</p>
               </div>
             </article>
 <article class="rental-card" data-rent="700" data-cap="450">
               <figure class="rental-card-image"><img src="/assets/images/products/mobility-wheelchair-reclining.jpg" alt="躺式輪椅" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>躺式輪椅</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・7 件</p><span class="rental-tag js-tag">第三類試算</span></div>
+              <div class="rental-card-body">
+                <h3>躺式輪椅</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">385</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>700</dd></div><div><dt>長照補助<small>上限 450</small></dt><dd>−<span class="js-gov">315</span></dd></div><div><dt>押金</dt><dd>2,000</dd></div></dl>
+                <p class="rental-card-stock">可租 7 件</p>
               </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>700</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$450</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">315</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">385</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$2,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢躺式輪椅租賃">洽詢租賃</a>
-              </div>
-            </article></div>
-          </section>
+            </article>
+          </div>
+        </section>
 <section class="rental-group" id="rental-group-1" aria-labelledby="rental-group-1-title">
-            <div class="rental-group-heading"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21 9 4h8l2 17M8 12h10M6 21h3m9 0h3M9 7h8"/></svg><h3 id="rental-group-1-title">步行輔具</h3><span>3 項器材</span></div>
-            <div class="rental-grid"><article class="rental-card">
+          <h2 class="rental-group-title" id="rental-group-1-title"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21 9 4h8l2 17M8 12h10M6 21h3m9 0h3M9 7h8"/></svg>步行輔具</h2>
+          <div class="rental-grid">
+            <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/products/mobility-walker.jpg" alt="助行器" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>助行器</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・18 件</p><span class="rental-tag is-none">無長照補助</span></div>
-              </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／月</dt><dd><strong>150</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$300</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢助行器租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>助行器</h3>
+                <p class="rental-card-price"><span>月租</span><strong>150</strong><small>元／月</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>300</dd></div></dl>
+                <p class="rental-card-stock">可租 18 件</p>
               </div>
             </article>
 <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/products/mobility-quad-cane.jpg" alt="四腳拐" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>四腳拐</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・14 件</p><span class="rental-tag is-none">無長照補助</span></div>
-              </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／月</dt><dd><strong>100</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$300</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢四腳拐租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>四腳拐</h3>
+                <p class="rental-card-price"><span>月租</span><strong>100</strong><small>元／月</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>300</dd></div></dl>
+                <p class="rental-card-stock">可租 14 件</p>
               </div>
             </article>
 <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/products/mobility-crutches.jpg" alt="腋下拐" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>腋下拐</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・12 件</p><span class="rental-tag is-none">無長照補助</span></div>
+              <div class="rental-card-body">
+                <h3>腋下拐</h3>
+                <p class="rental-card-price"><span>月租</span><strong>150</strong><small>元／月</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>300</dd></div></dl>
+                <p class="rental-card-stock">可租 12 件</p>
               </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／月</dt><dd><strong>150</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$300</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢腋下拐租賃">洽詢租賃</a>
-              </div>
-            </article></div>
-          </section>
+            </article>
+          </div>
+        </section>
 <section class="rental-group" id="rental-group-2" aria-labelledby="rental-group-2-title">
-            <div class="rental-group-heading"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V7m0 10h21v-5H3m21 0v8M6 12V8h6v4m0-2h9a3 3 0 0 1 3 3"/></svg><h3 id="rental-group-2-title">個人照顧</h3><span>6 項器材</span></div>
-            <div class="rental-grid"><article class="rental-card" data-rent="2000" data-cap="1700">
+          <h2 class="rental-group-title" id="rental-group-2-title"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V7m0 10h21v-5H3m21 0v8M6 12V8h6v4m0-2h9a3 3 0 0 1 3 3"/></svg>個人照顧</h2>
+          <div class="rental-grid">
+            <article class="rental-card" data-rent="2000" data-cap="1700">
               <figure class="rental-card-image"><img src="/assets/images/products/bed-nursing.jpeg" alt="電動床" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>電動床</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・10 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>2,000</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$1,700</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">1,190</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">810</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$2,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢電動床租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>電動床</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">810</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>2,000</dd></div><div><dt>長照補助<small>上限 1,700</small></dt><dd>−<span class="js-gov">1,190</span></dd></div><div><dt>押金</dt><dd>2,000</dd></div></dl>
+                <p class="rental-card-stock">可租 10 件</p>
               </div>
             </article>
 <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/products/bathroom-commode-folding.jpeg" alt="可折洗澡便器椅" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>可折洗澡便器椅</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・9 件</p><span class="rental-tag is-none">無長照補助</span></div>
-              </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／月</dt><dd><strong>250</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$1,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢可折洗澡便器椅租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>可折洗澡便器椅</h3>
+                <p class="rental-card-price"><span>月租</span><strong>250</strong><small>元／月</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>1,000</dd></div></dl>
+                <p class="rental-card-stock">可租 9 件</p>
               </div>
             </article>
 <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/products/bathroom-commode-wheeled.jpg" alt="有輪洗澡便器椅" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>有輪洗澡便器椅</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・8 件</p><span class="rental-tag is-none">無長照補助</span></div>
-              </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／月</dt><dd><strong>350</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$1,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢有輪洗澡便器椅租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>有輪洗澡便器椅</h3>
+                <p class="rental-card-price"><span>月租</span><strong>350</strong><small>元／月</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>1,000</dd></div></dl>
+                <p class="rental-card-stock">可租 8 件</p>
               </div>
             </article>
 <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/products/bed-iv-stand.jpg" alt="有輪點滴架" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>有輪點滴架</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・10 件</p><span class="rental-tag is-none">無長照補助</span></div>
-              </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／月</dt><dd><strong>100</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$500</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢有輪點滴架租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>有輪點滴架</h3>
+                <p class="rental-card-price"><span>月租</span><strong>100</strong><small>元／月</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>500</dd></div></dl>
+                <p class="rental-card-stock">可租 10 件</p>
               </div>
             </article>
 <article class="rental-card" data-rent="1000" data-cap="500" data-free="1">
               <figure class="rental-card-image"><img src="/assets/images/products/bed-air-mattress.jpg" alt="氣墊床" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>氣墊床</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・7 件</p><span class="rental-tag">免部分負擔</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>1,000</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$500</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">500</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">500</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$2,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢氣墊床租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>氣墊床</h3>
+                <p class="rental-card-price"><span>免部分負擔，補助後</span><strong class="js-after">500</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>1,000</dd></div><div><dt>長照補助<small>上限 500</small></dt><dd>−<span class="js-gov">500</span></dd></div><div><dt>押金</dt><dd>2,000</dd></div></dl>
+                <p class="rental-card-stock">可租 7 件</p>
               </div>
             </article>
 <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/rental/recliner.svg" alt="躺椅器材示意圖" width="400" height="280" loading="lazy" decoding="async"><figcaption>器材示意圖</figcaption></figure>
-              <div class="rental-card-title">
-                <h4>躺椅</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・6 件</p><span class="rental-tag is-none">無長照補助</span></div>
+              <div class="rental-card-body">
+                <h3>躺椅</h3>
+                <p class="rental-card-price"><span>日租</span><strong>50</strong><small>元／日</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>300</dd></div></dl>
+                <p class="rental-card-stock">可租 6 件</p>
               </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／日</dt><dd><strong>50</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$300</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢躺椅租賃">洽詢租賃</a>
-              </div>
-            </article></div>
-          </section>
+            </article>
+          </div>
+        </section>
 <section class="rental-group" id="rental-group-3" aria-labelledby="rental-group-3-title">
-            <div class="rental-group-heading"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="14" height="18" rx="3"/><path d="M10 8h6m-3-3v6M9 16h2l2-3 2 5 2-2h1M10 21v2m6-2v2"/></svg><h3 id="rental-group-3-title">呼吸與量測</h3><span>7 項器材</span></div>
-            <div class="rental-grid"><article class="rental-card" data-rent="2500" data-cap="1500">
+          <h2 class="rental-group-title" id="rental-group-3-title"><svg class="rental-icon" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="14" height="18" rx="3"/><path d="M10 8h6m-3-3v6M9 16h2l2-3 2 5 2-2h1M10 21v2m6-2v2"/></svg>呼吸與量測</h2>
+          <div class="rental-grid">
+            <article class="rental-card" data-rent="2500" data-cap="1500">
               <figure class="rental-card-image"><img src="/assets/images/products/respiratory-oxygen-concentrator.png" alt="氧氣機（舊機）" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>氧氣機（舊機）</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・9 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>2,500</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$1,500</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">1,050</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">1,450</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$5,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢氧氣機（舊機）租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>氧氣機（舊機）</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">1,450</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>2,500</dd></div><div><dt>長照補助<small>上限 1,500</small></dt><dd>−<span class="js-gov">1,050</span></dd></div><div><dt>押金</dt><dd>5,000</dd></div></dl>
+                <p class="rental-card-stock">可租 9 件</p>
               </div>
             </article>
 <article class="rental-card" data-rent="3500" data-cap="1500">
               <figure class="rental-card-image"><img src="/assets/images/products/respiratory-oxygen-concentrator.png" alt="氧氣機（新機）" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>氧氣機（新機）</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・11 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>3,500</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$1,500</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">1,050</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">2,450</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$5,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢氧氣機（新機）租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>氧氣機（新機）</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">2,450</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>3,500</dd></div><div><dt>長照補助<small>上限 1,500</small></dt><dd>−<span class="js-gov">1,050</span></dd></div><div><dt>押金</dt><dd>5,000</dd></div></dl>
+                <p class="rental-card-stock">可租 11 件</p>
               </div>
             </article>
 <article class="rental-card" data-rent="300" data-cap="200">
               <figure class="rental-card-image"><img src="/assets/images/products/respiratory-nebulizer.jpg" alt="氣動式噴霧器" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>氣動式噴霧器</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・15 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>300</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$200</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">140</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">160</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$1,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢氣動式噴霧器租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>氣動式噴霧器</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">160</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>300</dd></div><div><dt>長照補助<small>上限 200</small></dt><dd>−<span class="js-gov">140</span></dd></div><div><dt>押金</dt><dd>1,000</dd></div></dl>
+                <p class="rental-card-stock">可租 15 件</p>
               </div>
             </article>
 <article class="rental-card" data-rent="500" data-cap="250">
               <figure class="rental-card-image"><img src="/assets/images/products/respiratory-suction.jpeg" alt="單缸抽痰機" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>單缸抽痰機</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・8 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>500</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$250</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">175</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">325</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$1,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢單缸抽痰機租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>單缸抽痰機</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">325</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>500</dd></div><div><dt>長照補助<small>上限 250</small></dt><dd>−<span class="js-gov">175</span></dd></div><div><dt>押金</dt><dd>1,000</dd></div></dl>
+                <p class="rental-card-stock">可租 8 件</p>
               </div>
             </article>
 <article class="rental-card" data-rent="800" data-cap="250">
               <figure class="rental-card-image"><img src="/assets/images/rental/suction-double.svg" alt="雙缸抽痰機器材示意圖" width="400" height="280" loading="lazy" decoding="async"><figcaption>器材示意圖</figcaption></figure>
-              <div class="rental-card-title">
-                <h4>雙缸抽痰機</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・6 件</p><span class="rental-tag js-tag">第三類試算</span></div>
-              </div>
-              <dl class="rental-calc"><div><dt>月租</dt><dd><strong>800</strong> 元</dd></div><div class="is-subsidy"><dt>預估補助<small>每月上限 NT$250</small></dt><dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">175</strong> 元</dd></div><div class="is-total"><dt>補助後／月</dt><dd><strong class="js-after">625</strong> 元</dd></div></dl>
-              <a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$1,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢雙缸抽痰機租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>雙缸抽痰機</h3>
+                <p class="rental-card-price"><span class=js-label>第三類補助後</span><strong class="js-after">625</strong><small>元／月</small></p>
+                <dl><div><dt>月租</dt><dd>800</dd></div><div><dt>長照補助<small>上限 250</small></dt><dd>−<span class="js-gov">175</span></dd></div><div><dt>押金</dt><dd>1,000</dd></div></dl>
+                <p class="rental-card-stock">可租 6 件</p>
               </div>
             </article>
 <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/products/respiratory-oximeter.jpg" alt="血氧機" width="400" height="280" loading="lazy" decoding="async"></figure>
-              <div class="rental-card-title">
-                <h4>血氧機</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・16 件</p><span class="rental-tag is-none">無長照補助</span></div>
-              </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／月</dt><dd><strong>500</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$2,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢血氧機租賃">洽詢租賃</a>
+              <div class="rental-card-body">
+                <h3>血氧機</h3>
+                <p class="rental-card-price"><span>月租</span><strong>500</strong><small>元／月</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>2,000</dd></div></dl>
+                <p class="rental-card-stock">可租 16 件</p>
               </div>
             </article>
 <article class="rental-card">
               <figure class="rental-card-image"><img src="/assets/images/rental/portable-oxygen.svg" alt="十全小蜜蜂攜帶式氧氣機器材示意圖" width="400" height="280" loading="lazy" decoding="async"><figcaption>器材示意圖</figcaption></figure>
-              <div class="rental-card-title">
-                <h4>十全小蜜蜂攜帶式氧氣機</h4>
-                <div class="rental-card-meta"><p class="rental-stock">庫存充足・5 件</p><span class="rental-tag is-none">無長照補助</span></div>
+              <div class="rental-card-body">
+                <h3>十全小蜜蜂攜帶式氧氣機</h3>
+                <p class="rental-card-price"><span>月租</span><strong>6,000</strong><small>元／月</small></p>
+                <dl><div><dt>長照補助</dt><dd class="is-none">不適用</dd></div><div><dt>押金</dt><dd>10,000</dd></div></dl>
+                <p class="rental-card-stock">可租 5 件</p>
               </div>
-              <dl class="rental-calc"><div class="is-total"><dt>租金／月</dt><dd><strong>6,000</strong> 元</dd></div></dl>
-              <p class="rental-calc-link" aria-hidden="true"></p>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT$10,000</strong></p>
-                <a class="rental-card-cta" href="tel:062907244" aria-label="來電洽詢十全小蜜蜂攜帶式氧氣機租賃">洽詢租賃</a>
-              </div>
-            </article></div>
-          </section>
-          <aside class="rental-calc-note" id="rental-calc-note" aria-labelledby="rental-calc-note-title">
-            <h3 id="rental-calc-note-title">補助怎麼算</h3>
-            <p>長照輔具租賃的補助依身分別計算自付比率：<strong>第一類（低收入戶）自付 0%、第二類（中低收入戶）自付 10%、第三類（一般戶）自付 30%</strong>。
-            月租在每月補助上限內的部分，扣掉自付比率後由政府補助；超過上限的部分自付。標示「免部分負擔」的品項，上限內全額補助。</p>
-            <p>以上為情境示意，假設已核定長照資格且額度足夠，實際補助依長照核定結果為準；購買輔具的補助可用<a href="/subsidy/">補助試算</a>計算。</p>
-          </aside>
+            </article>
+          </div>
         </section>
-        <section class="rental-section" id="rental-process" aria-labelledby="rental-process-title">
-          <div class="rental-section-heading"><h2 id="rental-process-title">租賃流程</h2><p>先確認需求，再安排租用</p></div>
+        <section class="rental-steps-wrap" aria-labelledby="rental-steps-title">
+          <h2 id="rental-steps-title">怎麼租</h2>
           <ol class="rental-steps">
-            <li><h3>聯絡說明需求</h3><p>來電或透過 LINE，告知使用情況、所需品項與預計租期。</p></li>
-            <li><h3>確認器材與費用</h3><p>與門市確認庫存、租金、押金及配件，並詢問補助相關事宜。</p></li>
-            <li><h3>安排交付與教學</h3><p>確認取用或到府服務安排，交付時說明器材操作與注意事項。</p></li>
-            <li><h3>期滿續租或歸還</h3><p>租期結束前聯絡門市，確認續租或歸還安排及押金結算。</p></li>
+            <li><b>聯絡</b>來電或 LINE 說明需求與租期</li>
+            <li><b>確認</b>庫存、租金、押金與補助</li>
+            <li><b>交付</b>取用或到府，現場教學操作</li>
+            <li><b>歸還</b>期滿續租或歸還，結算押金</li>
           </ol>
         </section>
       </div>
@@ -555,7 +484,7 @@
       }, { passive: true });
     })();
   </script>
-  <script src="/assets/js/rental.js?v=c12be5d5bc" defer></script>
+  <script src="/assets/js/rental.js?v=1ae4c4d5eb" defer></script>
   <script src="/assets/js/rag-widget.js?v=072157b677" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>
