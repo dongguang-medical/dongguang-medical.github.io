@@ -561,6 +561,17 @@
   color: var(--color-text-primary);
 }
 
+/* 第一欄是項目名稱時（標題列第一格空白）：同標題列淺底粗體，欄寬依字數、不換行 */
+.cat-desc .md-table tbody th {
+  width: 1%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.cat-desc .md-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
 .cat-desc .md-table tbody tr:last-child td {
   border-bottom: none;
 }

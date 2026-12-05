@@ -106,7 +106,10 @@ function tableHtml(lines, inl) {
   });
   const fit = (arr) => Array.from({ length: n }, (_, i) => arr[i] ?? '');
   const al = fit(aligns);
-  const row = (cells, tag) => `<tr>${fit(cells).map((c, i) => `<${tag}${al[i]}>${inl(c)}</${tag}>`).join('')}</tr>`;
+  const rowHeads = head[0] === '';   // 標題列第一格空白：第一欄是項目名稱
+  const row = (cells, tag) => `<tr>${fit(cells).map((c, i) => (tag === 'td' && i === 0 && rowHeads
+    ? `<th scope="row"${al[i]}>${inl(c)}</th>`
+    : `<${tag}${al[i]}>${inl(c)}</${tag}>`)).join('')}</tr>`;
   const body = lines.slice(2).map((ln) => row(tableCells(ln), 'td')).join('');
   return `<div class="md-table"><table><thead>${row(head, 'th')}</thead><tbody>${body}</tbody></table></div>`;
 }

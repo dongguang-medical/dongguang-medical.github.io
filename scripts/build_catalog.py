@@ -294,7 +294,8 @@ def _is_table(lines):
 
 
 def _table_html(lines):
-    """表格外面包一層 .md-table：手機上欄位放不下時可以左右滑，不會把整頁撐寬。"""
+    """表格外面包一層 .md-table：手機上欄位放不下時可以左右滑，不會把整頁撐寬。
+    標題列第一格空白時，第一欄是各列的項目名稱（例如「特點」「適合誰」），輸出成 <th scope="row">。"""
     head = _table_cells(lines[0])
     aligns = []
     for c in _table_cells(lines[1]):
@@ -303,11 +304,17 @@ def _table_html(lines):
         aligns.append(f' style="text-align:{a}"' if a else "")
     n = len(head)
     aligns = (aligns + [""] * n)[:n]
+    row_heads = head[0] == ""
 
     def row(cells, tag):
         cells = (cells + [""] * n)[:n]   # 欄數不齊時補空格或截掉，以標題列為準
-        return "<tr>" + "".join(f"<{tag}{al}>{_inline(c)}</{tag}>"
-                                for c, al in zip(cells, aligns)) + "</tr>"
+        out = []
+        for i, (c, al) in enumerate(zip(cells, aligns)):
+            if tag == "td" and i == 0 and row_heads:
+                out.append(f'<th scope="row"{al}>{_inline(c)}</th>')
+            else:
+                out.append(f"<{tag}{al}>{_inline(c)}</{tag}>")
+        return "<tr>" + "".join(out) + "</tr>"
 
     body = "".join(row(_table_cells(ln), "td") for ln in lines[2:])
     return (f'<div class="md-table"><table><thead>{row(head, "th")}</thead>'
