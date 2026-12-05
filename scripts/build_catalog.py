@@ -806,8 +806,10 @@ GA_EVENTS_JS = """  <script>
 
 
 def render_page(*, title, description, path, og_type, og_image, jsonld,
-                main_html, extra_js="", active_url="", extra_head="", extra_css=""):
-    """組出完整 HTML 頁面。path 為不含開頭斜線的網站路徑（用於 canonical）。"""
+                main_html, extra_js="", active_url="", extra_head="", extra_css="",
+                body_class=""):
+    """組出完整 HTML 頁面。path 為不含開頭斜線的網站路徑（用於 canonical）。
+    body_class 會加在 <body> 上，例如 page-bg-warm（保留米白底色，見 design-system.css）。"""
     canonical = BASE_URL + url_path(path)
     jsonld_tag = ""
     if jsonld:
@@ -844,7 +846,7 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
   <link rel="stylesheet" href="/assets/css/catalog.css?v={CSS_VERSION}">
   <link rel="stylesheet" href="/assets/css/product-card.css?v={CSS_VERSION}">{chr(10) + extra_css if extra_css else ''}
 </head>
-<body>
+<body{f' class="{body_class}"' if body_class else ''}>
 
 {page_header(active_url)}
   <main class="cat-main">
@@ -2343,6 +2345,7 @@ def build_articles_page(articles):
         og_type="website",
         og_image=f"{BASE_URL}/{LOGO}",
         jsonld=jsonld,
+        body_class="page-bg-warm",
         main_html=main,
     )
     out = ROOT / "articles" / "index.html"
@@ -2522,6 +2525,7 @@ def build_article_pages(articles, products):
             og_type="article",
             og_image=og_image,
             jsonld=jsonld,
+            body_class="page-bg-warm",
             main_html=main,
             extra_js=ARTICLE_JS,
         )
@@ -2690,6 +2694,7 @@ def build_subsidy_page():
         og_type="website",
         og_image=f"{BASE_URL}/{LOGO}",
         jsonld=jsonld,
+        body_class="page-bg-warm",
         main_html=main,
         extra_head=(f'\n  <link rel="stylesheet" '
                     f'href="/assets/css/subsidy.css?v={CSS_VERSION}">'),
