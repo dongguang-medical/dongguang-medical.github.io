@@ -1741,7 +1741,7 @@ def build_rental_page(products):
                     <h3>{esc(item["name"])}</h3>
                     <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
                   </div>
-                  <p class="rental-price"><strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}　自付</small></p>
+                  <p class="rental-price"><small class="rental-price-label">自付</small> <strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}</small></p>
                   <p class="rental-calc">{calc}</p>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
                 </div>
