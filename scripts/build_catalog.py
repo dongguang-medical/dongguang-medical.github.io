@@ -796,6 +796,12 @@ NAV_JS = """  <script>
       if (e.target === mobileNav) closeMobileNav();
     });
 
+    /* 按上一頁返回時（bfcache 還原），剛點過的 tab 仍保有焦點，下拉選單會停在展開狀態：還原時移除焦點 */
+    window.addEventListener('pageshow', function (e) {
+      var el = document.activeElement;
+      if (e.persisted && el && el.closest && el.closest('.intro-nav')) el.blur();
+    });
+
     /* 向下捲動收起頁首、向上捲動顯示 */
     var siteHeader = document.querySelector('.intro-header');
     var lastScrollY = window.scrollY;
@@ -1515,6 +1521,7 @@ def build_home_page(products):
         og_image=f"{BASE_URL}/{LOGO}",
         jsonld=jsonld,
         main_html=main,
+        active_url="/",
         extra_js=CATALOG_SEARCH_JS
                  + f'<script src="/assets/js/home-products.js?v={_content_hash(["assets/js/home-products.js"])}" defer></script>\n'
                  + f'<script src="/assets/js/home-browse.js?v={_content_hash(["assets/js/home-browse.js"])}" defer></script>\n',

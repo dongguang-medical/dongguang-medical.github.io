@@ -154,8 +154,9 @@
   z-index: 101;
 }
 
+/* 鍵盤操作才用焦點展開（:focus-visible）；滑鼠點擊後殘留的焦點不展開 */
 .intro-nav-item:hover .intro-nav-drop,
-.intro-nav-item:focus-within .intro-nav-drop {
+.intro-nav-item:has(:focus-visible) .intro-nav-drop {
   display: flex;
 }
 

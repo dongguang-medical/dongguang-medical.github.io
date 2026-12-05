@@ -96,10 +96,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/design-system.css?v=55a5f865c1">
-  <link rel="stylesheet" href="/assets/css/intro.css?v=55a5f865c1">
-  <link rel="stylesheet" href="/assets/css/catalog.css?v=55a5f865c1">
-  <link rel="stylesheet" href="/assets/css/product-card.css?v=55a5f865c1">
+  <link rel="stylesheet" href="/assets/css/design-system.css?v=dcf97b46c0">
+  <link rel="stylesheet" href="/assets/css/intro.css?v=dcf97b46c0">
+  <link rel="stylesheet" href="/assets/css/catalog.css?v=dcf97b46c0">
+  <link rel="stylesheet" href="/assets/css/product-card.css?v=dcf97b46c0">
   <link rel="stylesheet" href="/assets/css/home.css?v=32985c1005">
 </head>
 <body>
@@ -111,7 +111,7 @@
         <div class="intro-logo-name">台南東光醫療器材</div>
       </a>
       <nav class="intro-nav" aria-label="主要導覽">
-        <div class="intro-nav-item"><a href="/">首頁</a></div>
+        <div class="intro-nav-item"><a href="/" class="active">首頁</a></div>
         <div class="intro-nav-item"><a href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">行動輔具</a><div class="intro-nav-drop"><a href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/%E5%8A%A9%E8%A1%8C%E5%99%A8%E9%85%8D%E4%BB%B6/">助行器配件</a></div></div>
         <div class="intro-nav-item"><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/">臥床照護</a><div class="intro-nav-drop"><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%A7%BB%E4%BD%8D%E8%BC%94%E5%85%B7/">移位輔具</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%AE%A1%E8%B7%AF%E7%85%A7%E8%AD%B7%E7%94%A8%E5%93%81/">管路照護用品</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%B4%84%E6%9D%9F%E8%88%87%E5%AE%89%E5%85%A8%E5%B8%B6/">約束與安全帶</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E5%8F%A3%E8%85%94%E7%85%A7%E8%AD%B7/">口腔照護</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E5%BA%8A%E9%82%8A%E9%85%8D%E4%BB%B6/">床邊配件</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%85%A7%E8%AD%B7%E8%A1%A3%E7%89%A9/">照護衣物</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E6%93%BA%E4%BD%8D%E6%9E%95/">擺位枕</a></div></div>
         <div class="intro-nav-item"><a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/">衛浴與居家安全</a><div class="intro-nav-drop"><a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/%E6%B2%90%E6%B5%B4%E6%B8%85%E6%BD%94%E7%94%A8%E5%93%81/">沐浴清潔用品</a><a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/%E6%B4%97%E6%BE%A1%E6%A4%85/">洗澡椅</a><a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/%E4%BE%BF%E7%9B%86%E6%A4%85%E9%85%8D%E4%BB%B6/">便盆椅配件</a></div></div>
@@ -2141,6 +2141,12 @@
     });
     mobileNav.addEventListener('click', function (e) {
       if (e.target === mobileNav) closeMobileNav();
+    });
+
+    /* 按上一頁返回時（bfcache 還原），剛點過的 tab 仍保有焦點，下拉選單會停在展開狀態：還原時移除焦點 */
+    window.addEventListener('pageshow', function (e) {
+      var el = document.activeElement;
+      if (e.persisted && el && el.closest && el.closest('.intro-nav')) el.blur();
     });
 
     /* 向下捲動收起頁首、向上捲動顯示 */

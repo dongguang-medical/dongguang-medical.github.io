@@ -82,10 +82,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/design-system.css?v=55a5f865c1">
-  <link rel="stylesheet" href="/assets/css/intro.css?v=55a5f865c1">
-  <link rel="stylesheet" href="/assets/css/catalog.css?v=55a5f865c1">
-  <link rel="stylesheet" href="/assets/css/product-card.css?v=55a5f865c1">
+  <link rel="stylesheet" href="/assets/css/design-system.css?v=dcf97b46c0">
+  <link rel="stylesheet" href="/assets/css/intro.css?v=dcf97b46c0">
+  <link rel="stylesheet" href="/assets/css/catalog.css?v=dcf97b46c0">
+  <link rel="stylesheet" href="/assets/css/product-card.css?v=dcf97b46c0">
 </head>
 <body>
 
@@ -343,6 +343,12 @@
     });
     mobileNav.addEventListener('click', function (e) {
       if (e.target === mobileNav) closeMobileNav();
+    });
+
+    /* 按上一頁返回時（bfcache 還原），剛點過的 tab 仍保有焦點，下拉選單會停在展開狀態：還原時移除焦點 */
+    window.addEventListener('pageshow', function (e) {
+      var el = document.activeElement;
+      if (e.persisted && el && el.closest && el.closest('.intro-nav')) el.blur();
     });
 
     /* 向下捲動收起頁首、向上捲動顯示 */
