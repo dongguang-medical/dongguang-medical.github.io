@@ -1,6 +1,5 @@
 /* 租賃專區：沿用全站暖橘色系，獨立載入以免影響商品頁。 */
 .rental-page { padding-bottom: 72px; }
-.rental-page .cat-container { max-width: min(var(--content-max-width), 1120px); }
 .rental-section { scroll-margin-top: calc(var(--header-total) + 24px); }
 .rental-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .rental-section-heading h2 { font-size: 26px; }
