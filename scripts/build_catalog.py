@@ -1725,7 +1725,7 @@ def build_rental_page(products):
             if cap is not None:
                 attrs = f' data-rent="{rent}" data-cap="{cap}"' + (
                     ' data-free="1"' if item.get("subsidy_note") == "免部分負擔" else "")
-                sub_dd = '<span class="rental-minus" aria-label="減">−</span><strong class="js-gov">0</strong> 元'
+                sub_dd = '<span class="rental-minus" aria-label="減">−</span><strong class="js-gov">0</strong> 元／' + unit
             else:
                 attrs = ""
                 sub_dd = '<span class="rental-none">無長照補助</span>'
@@ -1739,9 +1739,9 @@ def build_rental_page(products):
                   </div>
                   <p class="rental-stock">{stock_txt}</p>
                   <dl class="rental-calc">
-                    <div><dt>{unit}租</dt><dd><strong>{rent:,}</strong> 元</dd></div>
+                    <div><dt>租金</dt><dd><strong>{rent:,}</strong> 元／{unit}</dd></div>
                     <div><dt>補助</dt><dd>{sub_dd}</dd></div>
-                    <div class="is-total"><dt>自付／{unit}</dt><dd><strong class="js-after">{rent:,}</strong> 元</dd></div>
+                    <div class="is-total"><dt>自付</dt><dd><strong class="js-after">{rent:,}</strong> 元／{unit}</dd></div>
                   </dl>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
                 </div>
