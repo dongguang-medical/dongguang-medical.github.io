@@ -1700,7 +1700,7 @@ def build_rental_page(products):
         pid = f"rental-group-{i}"
         cur = ' aria-current="true"' if i == 0 else ""
         tabs.append(f'<a class="rental-tab" href="#{pid}" data-panel="{pid}"{cur}>'
-                    f'{icon(category)}<span>{esc(category)}</span><small>{len(cat_items)}</small></a>')
+                    f'{icon(category)}<span>{esc(category)}</span></a>')
         cards = []
         for item in cat_items:
             stock = item["stock"]
@@ -1752,13 +1752,7 @@ def build_rental_page(products):
     main = f"""    <div class="cat-section rental-page">
       <div class="cat-container">
         {breadcrumb(bc)}
-        <header class="rental-head">
-          <div>
-            <h1>租賃專區</h1>
-            <a class="rental-phone" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
-          </div>
-          <a class="rental-cta" href="{line_url}" target="_blank" rel="noopener">線上預約詢問<span aria-hidden="true">↗</span></a>
-        </header>
+        <h1 class="visually-hidden">租賃專區</h1>
         <div class="rental-layout">
           <aside class="rental-side">
             <h2>器材分類</h2>
@@ -1779,7 +1773,6 @@ def build_rental_page(products):
                   <p>補助＝每月補助上限內的租金扣掉自付比率；超過上限的部分自付。部分品項免部分負擔。</p>
                 </div>
               </details>
-              <p class="rental-toolbar-note">選擇身分後查看預估自付，實際依核定結果。</p>
             </div>
             {chr(10).join(panels)}
             <p class="rental-footnote">{footnote}</p>

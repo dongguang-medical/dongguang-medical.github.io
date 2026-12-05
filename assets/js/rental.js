@@ -1,6 +1,6 @@
 /* 租賃專區
    1. 分類目錄：一次只顯示一類（同首頁「全部商品」）。停用 JS 時全部列出，目錄是頁內錨點。
-   2. 補助身分：依所選身分試算補助與自付；「全額自費」不套補助。
+   2. 補助身分：依所選身分試算補助與自付；預設「全額自費」，不套補助。
       算法同 build_catalog.py 註解：核定範圍 = min(租金, 上限)；自付 = floor(核定範圍 × 比率)。 */
 (function () {
   'use strict';
@@ -32,7 +32,6 @@
 
   var sel = document.getElementById('rental-identity');
   if (!sel) return;
-  var KEY = 'dg-rental-identity';
   var cards = document.querySelectorAll('.rental-card[data-cap]');
   var fmt = function (n) { return n.toLocaleString('en-US'); };
   function apply() {
@@ -46,13 +45,8 @@
       card.querySelector('.js-after').textContent = fmt(rent - gov);
     });
   }
-  try {
-    var saved = localStorage.getItem(KEY);
-    if (saved && sel.querySelector('option[value="' + saved + '"]')) sel.value = saved;
-  } catch (e) {}
+  // 每次進頁都從「全額自費」開始（瀏覽器返回頁面時可能保留上次的選項，一併重設）
+  sel.value = '0';
   apply();
-  sel.addEventListener('change', function () {
-    apply();
-    try { localStorage.setItem(KEY, sel.value); } catch (e) {}
-  });
+  sel.addEventListener('change', apply);
 })();
