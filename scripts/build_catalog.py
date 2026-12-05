@@ -45,6 +45,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+from article_title_length import TITLE_MAX, title_length   # 文章標題字數（同目錄的確定性計算）
+
 # ── 常數 ────────────────────────────────────────────────
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -513,6 +515,9 @@ def load_articles():
         if not title:
             print(f"⚠️  articles/{md_file.name}：缺少 title，略過", file=sys.stderr)
             continue
+        if title_length(title) > TITLE_MAX:
+            print(f"⚠️  articles/{md_file.name}：標題 {title_length(title)} 字，超過 {TITLE_MAX} 字，"
+                  "電腦版會折成兩行", file=sys.stderr)
         created, updated = git_dates(md_file)
         if created is None:
             # git 不能用時退回檔名開頭的日期（後台新增的文章檔名是 YYYYMMDD-亂數）
