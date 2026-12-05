@@ -10,7 +10,7 @@ article_links.py
 所以新增、上下架商品或文章之後，要先跑 python3 scripts/build_catalog.py 再用本程式。
 
 用法：
-  python3 scripts/article_links.py list              # 列出全部可連的網址與頁面名稱
+  python3 scripts/article_links.py list              # 列出全部可連的網址與頁面名稱（含頁內分區錨點）
   python3 scripts/article_links.py list 血壓          # 只列網址或頁面名稱含關鍵字的
   python3 scripts/article_links.py check             # 檢查 content/articles/ 全部文章
   python3 scripts/article_links.py check content/articles/xxx.md   # 只檢查指定文章
@@ -18,6 +18,7 @@ article_links.py
 check 檢查的項目：
   - 站內頁面連結（/ 開頭，或 https://dongguang-medical.com/ 開頭）要在 sitemap.xml 裡，
     結尾要有斜線（/rental/ 而不是 /rental）
+  - 有 # 錨點的（例如 /rental/#walking），該頁要有這個 id
   - 站內檔案連結與圖片（/assets/... 這類有副檔名的）檔案要存在
   - 不能用相對路徑（不是 / 、http(s):、tel:、mailto: 開頭的）
 有任何問題時結束代碼為 1。
@@ -39,6 +40,10 @@ BASE_URL = "https://dongguang-medical.com"
 _MD_LINK_RE = re.compile(r"(!?)\[([^\]]*)\]\(([^)\s]+)\)")
 _LOC_RE = re.compile(r"<loc>([^<]+)</loc>")
 _TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
+_ID_RE = re.compile(r'\sid="([^"]+)"')
+# 頁面自己的頁內連結 <a href="#x">名稱</a>：這些是頁面設計好讓人跳過去的分區（例如租賃專區的分類分頁），
+# list 會把它們列成可連的錨點。文章頁的目錄（#sec-1…）跟著小標題順序變，不列出來
+_IN_PAGE_LINK_RE = re.compile(r'<a\b[^>]*\shref="#([^"]+)"[^>]*>(.*?)</a>', re.S)
 
 # list 時的分組順序與名稱（依網址第一段）
 GROUPS = [
@@ -72,6 +77,33 @@ def page_title(path):
     return re.sub(r"\s*—\s*東光醫療器材$", "", title) if path != "/" else title
 
 
+def page_html(path):
+    try:
+        return (ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+
+
+def page_ids(path, _cache={}):
+    """頁面上所有元素的 id。"""
+    if path not in _cache:
+        _cache[path] = set(_ID_RE.findall(page_html(path)))
+    return _cache[path]
+
+
+def page_anchors(path):
+    """頁面設計好的分區錨點 [(id, 名稱)]：頁面自己有 <a href="#id"> 連過去、而且該 id 存在的。"""
+    if path.startswith("/articles/"):
+        return []
+    ids = page_ids(path)
+    seen, out = set(), []
+    for anchor, inner in _IN_PAGE_LINK_RE.findall(page_html(path)):
+        if anchor in ids and anchor not in seen:
+            seen.add(anchor)
+            out.append((anchor, html.unescape(re.sub(r"<[^>]+>|\s+", "", inner))))
+    return out
+
+
 def group_of(path):
     first = path.strip("/").split("/")[0]
     keys = [k for k, _ in GROUPS]
@@ -82,15 +114,20 @@ def cmd_list(keyword):
     pages = load_pages()
     shown = 0
     for key, label in GROUPS:
-        items = [(p, t) for p, t in pages.items()
-                 if group_of(p) == key and (not keyword or keyword in p or keyword in t)]
+        items = []
+        for p, t in pages.items():
+            if group_of(p) != key:
+                continue
+            items.append((p, t))
+            items += [(f"{p}#{a}", f"{t}・{name}") for a, name in page_anchors(p)]
+        items = [(p, t) for p, t in items if not keyword or keyword in p or keyword in t]
         if not items:
             continue
         print(f"\n## {label}（{len(items)}）")
         for p, t in sorted(items):
             print(f"{p}\t{t}")
         shown += len(items)
-    print(f"\n共 {shown} 個可連的網址（以 sitemap.xml 為準）")
+    print(f"\n共 {shown} 個可連的網址（以 sitemap.xml 為準；# 後面是頁內分區）")
     return 0
 
 
@@ -104,11 +141,15 @@ def check_link(url, pages):
         return None
     elif not url.startswith("/"):
         return "相對路徑：站內連結要用 / 開頭的完整路徑"
-    path = unquote(urlsplit(url).path)
+    parts = urlsplit(url)
+    path = unquote(parts.path)
+    anchor = unquote(parts.fragment)
     last = path.rstrip("/").rsplit("/", 1)[-1]
     if "." in last:                            # 有副檔名：檔案或圖片
         return None if (ROOT / path.lstrip("/")).is_file() else "檔案不存在"
     if path in pages:
+        if anchor and anchor not in page_ids(path):
+            return f"這一頁沒有 #{anchor} 這個錨點"
         return None
     if path + "/" in pages:
         return f"結尾少了斜線，應為 {path}/"
