@@ -1690,8 +1690,8 @@ def build_rental_page(products):
     #   核定範圍 = min(租金, 每月補助上限)；自付 = floor(核定範圍 × 比率)；補助 = 核定範圍 − 自付
     # subsidy_note 為「免部分負擔」的品項，補助 = 核定範圍。
     # 靜態頁以「全額自費」輸出，身分切換由 assets/js/rental.js 計算。
-    identities = [("1", "第一類", "低收入戶", 0), ("2", "第二類", "中低收入戶", 10),
-                  ("3", "第三類", "一般戶", 30)]
+    # 選項用客人認得的身分名稱（不寫「第幾類」）：第三類＝一般戶、第二類＝中低收入戶、第一類＝低收入戶
+    identities = [("3", "一般戶", 30), ("2", "中低收入戶", 10), ("1", "低收入戶", 0)]
 
     line_url = f"https://line.me/ti/p/~{PHONE_TEL}"
     tabs, panels = [], []
@@ -1744,9 +1744,9 @@ def build_rental_page(products):
             </section>''')
 
     # 補助身分：預設「全額自費」（不套補助），選了身分才試算；data-pct 空白表示不套補助。
-    id_opts = '<option value="0" data-pct="">全額自費</option>' + "".join(
-        f'<option value="{k}" data-pct="{pct}">{cls}　{who}</option>'
-        for k, cls, who, pct in identities)
+    id_opts = '<option value="0" data-pct="">全額自費（未申請長照）</option>' + "".join(
+        f'<option value="{k}" data-pct="{pct}">{who} 自付{pct}%</option>' for k, who, pct in identities)
+    id_list = "".join(f"<li>{who}：自付 {pct}%</li>" for k, who, pct in reversed(identities))
     footnote = "圖片" + ("與庫存" if stock_is_demo else "") + "為示意，租期、配件與運送費用請洽門市確認。"
     bc = [("首頁", "/"), ("租賃專區", None)]
     main = f"""    <div class="cat-section rental-page">
@@ -1758,13 +1758,15 @@ def build_rental_page(products):
             <h2>器材分類</h2>
             <nav class="rental-tabs" aria-label="器材分類">{''.join(tabs)}</nav>
             <div class="rental-identity">
-              <label for="rental-identity">補助身分</label>
+              <label for="rental-identity">長照補助身分</label>
               <select id="rental-identity">{id_opts}</select>
               <details class="rental-explain">
-                <summary>試算說明<span aria-hidden="true">i</span></summary>
+                <summary aria-label="試算說明" title="試算說明"><span aria-hidden="true">i</span></summary>
                 <div>
-                  <p>長照輔具租賃依身分自付：第一類（低收入戶）0%、第二類（中低收入戶）10%、第三類（一般戶）30%。</p>
-                  <p>補助＝每月補助上限內的租金扣掉自付比率；超過上限的部分自付。部分品項免部分負擔。</p>
+                  <p><b>要先申請長照才有補助。</b>須由照管專員到府評估，核定為長照失能等級 2～8 級，才能用長照額度補助輔具租賃；還沒申請可撥長照專線 1966。</p>
+                  <p><b>核定後依身分自付：</b></p>
+                  <ul>{id_list}</ul>
+                  <p>補助＝每月補助上限內的租金扣掉自付部分；超過上限的租金自付。部分品項（如氣墊床）免部分負擔。實際金額以核定結果為準。</p>
                 </div>
               </details>
             </div>
