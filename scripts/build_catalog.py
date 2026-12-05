@@ -86,6 +86,14 @@ LOGO = "assets/images/logo.png"
 PHONE_DISPLAY = "(06) 290-7244"
 PHONE_TEL = "062907244"
 
+# 租賃預約詢問表單（Google 表單，店裡帳號維護）。
+# 卡片連結會在 RENTAL_FORM_PREFILL 後面接上品項名稱，讓表單的「想租的品項」自動選好；
+# 表單裡該題的選項文字須與 content/rental.json 的品項名稱一字不差，才帶得進去。
+RENTAL_FORM_URL = "https://forms.gle/znqtTEtG6uCsbNHo9"
+RENTAL_FORM_PREFILL = ("https://docs.google.com/forms/d/e/"
+                       "1FAIpQLSfBj6VuxTzPQbzPh631p8mX7qGQxQ4k0nlDJifYUF7Q7CdLow/"
+                       "viewform?usp=pp_url&entry.1370332914=")
+
 # 販售藥商（東光自己）的法定資訊。每個商品都一樣，因此存在這裡由程式附在
 # 各商品「法定標示」區塊下方，不逐項寫進 frontmatter。
 STORE_REGULATORY = """
@@ -1721,7 +1729,12 @@ def build_rental_page(products):
                 <div><dt>押金</dt><dd>NT${item["deposit"]:,}</dd></div>
                 <div><dt>每月補助上限</dt><dd>{subsidy}</dd></div>
               </dl>
-              <a class="rental-card-link" href="tel:{PHONE_TEL}" aria-label="來電洽詢{esc(item["name"])}租賃">洽詢租賃<span aria-hidden="true">↗</span></a>
+              <div class="rental-card-actions">
+                <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
+                <a class="rental-card-tel" href="tel:{PHONE_TEL}" aria-label="來電洽詢{esc(item["name"])}租賃">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>
+                </a>
+              </div>
             </article>''')
         blocks.append(f'''<section class="rental-group" data-rental-group="{esc(category)}" aria-labelledby="rental-group-{len(blocks)}">
             <div class="rental-group-heading">{icon(category)}<h3 id="rental-group-{len(blocks)}">{esc(category)}</h3><span>{len(cat_items)} 項器材</span></div>
@@ -1732,6 +1745,13 @@ def build_rental_page(products):
       <div class="cat-container">
         {breadcrumb(bc)}
         <h1 class="visually-hidden">租賃專區</h1>
+        <section class="rental-booking" aria-labelledby="rental-booking-title">
+          <div class="rental-booking-text">
+            <h2 id="rental-booking-title">線上預約詢問</h2>
+            <p>填寫需求表單，門市會在營業時間內來電確認庫存與費用，確認後才算預約完成。急用請直接來電 <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>。</p>
+          </div>
+          <a class="rental-booking-btn" href="{esc(RENTAL_FORM_URL)}" target="_blank" rel="noopener">填寫預約表單<span class="visually-hidden">（開啟新視窗）</span><span aria-hidden="true">↗</span></a>
+        </section>
         <section class="rental-section" id="rental-items" aria-label="租賃品項與費用">
           <div class="rental-filters" role="group" aria-label="依器材分類篩選" hidden>{''.join(filters)}</div>
           <p class="visually-hidden" id="rental-result-count" role="status" aria-live="polite"></p>
@@ -1742,7 +1762,7 @@ def build_rental_page(products):
         <section class="rental-section" id="rental-process" aria-labelledby="rental-process-title">
           <div class="rental-section-heading"><h2 id="rental-process-title">租賃流程</h2><p>先確認需求，再安排租用</p></div>
           <ol class="rental-steps">
-            <li><h3>聯絡說明需求</h3><p>來電或透過 LINE，告知使用情況、所需品項與預計租期。</p></li>
+            <li><h3>聯絡說明需求</h3><p>填寫<a href="{esc(RENTAL_FORM_URL)}" target="_blank" rel="noopener">線上預約表單</a>，或來電、透過 LINE，告知使用情況、所需品項與預計租期。</p></li>
             <li><h3>確認器材與費用</h3><p>與門市確認庫存、租金、押金及配件，並詢問補助相關事宜。</p></li>
             <li><h3>安排交付與教學</h3><p>確認取用或到府服務安排，交付時說明器材操作與注意事項。</p></li>
             <li><h3>期滿續租或歸還</h3><p>租期結束前聯絡門市，確認續租或歸還安排及押金結算。</p></li>
@@ -1752,7 +1772,7 @@ def build_rental_page(products):
     </div>
 """
     desc = (f"台南東光醫療器材租賃專區：{len(items)} 項輪椅、電動床、氣墊床、氧氣機、抽痰機等"
-            "輔具的租金、押金與每月補助上限。查看租賃流程，來電確認庫存與服務安排。")
+            "輔具的租金、押金與每月補助上限。查看租賃流程，線上預約詢問或來電確認庫存。")
     jsonld = {
         "@context": "https://schema.org",
         "@graph": [
