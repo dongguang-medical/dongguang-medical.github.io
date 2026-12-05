@@ -378,6 +378,19 @@ collections:
         multiple: true
         required: false
 
+      # 文章頁標題下方的署名。撰文空白時顯示「東光醫療器材 編輯部」；審閱空白時不顯示
+      - label: 撰文
+        name: author
+        widget: string
+        required: false
+        hint: 空白時顯示「東光醫療器材 編輯部」。
+
+      - label: 審閱
+        name: reviewer
+        widget: string
+        required: false
+        hint: 有請醫護或治療師看過才填，照實寫姓名與資格，例如「王小明 物理治療師」；沒有就留空。
+
       - label: 發布
         name: published
         widget: boolean
