@@ -654,7 +654,9 @@ def page_header(active_url=""):
           LINE<span class="intro-infobar-line-text"> {PHONE_TEL}</span>
         </a>
 {SHOPEE_INFOBAR_LINK}
-        <span class="intro-infobar-hours"><strong>營業 9:30–21:30（週日 10:00–17:00）</strong></span>
+        <span class="intro-infobar-hours">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          每日營業 9:30–21:30（週日 10:00–17:00）</span>
       </div>
     </div>
   </header>

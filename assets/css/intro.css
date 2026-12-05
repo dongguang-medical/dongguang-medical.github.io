@@ -55,7 +55,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 30px;
   font-size: 13px;
   color: rgba(255,255,255,0.92);
   white-space: nowrap;
@@ -78,7 +78,10 @@
 }
 
 .intro-infobar-hours {
-  color: rgba(255,255,255,0.78);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #fff; /* 與資訊列其他項目（連結）同色 */
 }
 
 .intro-logo {
@@ -1571,7 +1574,7 @@
 
   .home-carousel { grid-auto-columns: 200px; }
   .cat-sub-carousel { grid-auto-columns: 200px; }
-  .intro-infobar-inner { gap: 14px; font-size: 12px; padding: 0 12px; }
+  .intro-infobar-inner { gap: 18px; font-size: 12px; padding: 0 12px; }
   .intro-infobar-addr,
   .intro-infobar-shopee .intro-infobar-shopee-text,
   .intro-infobar-line .intro-infobar-line-text { display: none; }
