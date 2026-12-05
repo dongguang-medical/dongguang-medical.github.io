@@ -123,3 +123,44 @@ body { --color-bg: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .dg-product-batch .cat-card, .dg-product-batch .cat-card-photo img { transition: none; }
 }
+
+/* 依分類逛：左側分類目錄＋一次一類（互動見 assets/js/home-browse.js）。
+   顏色全沿用 design-system.css 的品牌橘與暖色中性。依店家要求不顯示任何件數。 */
+.home-browse { margin-bottom: 28px; }
+.hb-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; }
+.hb-side { position: sticky; top: calc(var(--header-total) + 16px); display: flex; flex-direction: column; gap: 2px; padding-right: 14px; border-right: 1px solid var(--color-border-light); transition: top .28s ease; }
+.intro-header.header-hidden ~ .cat-main .hb-side { top: 16px; }
+.hb-tab { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border-radius: var(--radius-md); color: var(--color-text-secondary); font-size: 16px; text-decoration: none; transition: background var(--transition-fast), color var(--transition-fast); }
+.hb-tab svg { flex: none; }
+.hb-tab:hover { background: var(--color-primary-pale); color: var(--color-primary-dark); }
+.hb-tab[aria-current="true"] { background: var(--color-primary-pale); color: var(--color-primary-dark); font-weight: 700; }
+.hb-tab:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
+.hb-panels { scroll-margin-top: calc(var(--header-total) + 16px); }
+.hb-panel[hidden], .hb-panel .cat-card[hidden], .hb-more[hidden] { display: none !important; }
+.hb-panel-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 16px; }
+.hb-panel-head h3 { margin: 0; font-size: 22px; color: var(--color-text-primary); }
+.hb-subs { color: var(--color-text-secondary); font-size: 14px; }
+.hb-link { margin-left: auto; color: var(--color-primary-dark); font-size: 15px; white-space: nowrap; text-decoration: none; }
+.hb-link:hover { text-decoration: underline; }
+.hb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; }
+.hb-more { display: flex; justify-content: center; margin-top: 24px; }
+.hb-more button { min-height: 44px; padding: 0 26px; border: 1.5px solid var(--color-primary); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-primary-dark); font-family: var(--font-primary); font-size: 15px; font-weight: 600; cursor: pointer; }
+.hb-more button:hover { background: var(--color-primary-pale); }
+.hb-more button:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
+/* 窄螢幕：目錄改成排在上方、可換行的分類標籤 */
+@media (max-width: 1000px) {
+  .hb-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hb-side { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0; border-right: 0; margin-bottom: 22px; }
+  .hb-tab { min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: 15px; gap: 6px; }
+  /* 白字壓在 --color-primary 上對比只有約 3.3:1，選中的標籤改用深一階的橘 */
+  .hb-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
+  .hb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .hb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .hb-panel-head h3 { font-size: 20px; }
+  .hb-subs { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-side, .hb-tab { transition: none; }
+}

@@ -1214,9 +1214,8 @@ HOME_JSONLD_STORE = {
 
 FEATURED_FALLBACK_COUNT = 8
 
-# 首頁手機版每個分類先出幾項（其餘走「查看全部」進分類頁）。
-# 照護耗材有 63 項，全塞進首頁只是讓頁面變重，滑不完也沒人滑。
-HOME_CAT_PREVIEW = 12
+# 首頁「依分類逛」一開始只露出幾項，往下捲再每次補幾項（home-browse.js 讀這個值）。
+HOME_BROWSE_STEP = 12
 
 CAROUSEL_JS ="""  <script>
     (function () {
@@ -1329,33 +1328,58 @@ def category_cards(products):
           </a>""" for name, _desc in CATEGORIES)
 
 
-def category_product_blocks(products, limit):
-    """依主分類分區的商品輪播，每類最多 limit 項。空分類不輸出。"""
-    blocks = []
+def home_category_browser(products):
+    """首頁「依分類逛」：左側分類目錄，右側一次只顯示一類。
+
+    每類的商品全部寫進 HTML（搜尋引擎看得到、沒有 JS 也能看第一類），
+    由 home-browse.js 先只露出 HOME_BROWSE_STEP 項，客人往下捲才逐批補上；
+    點目錄切換分類。目錄本身是連到分類頁的連結，JS 失效時照樣能逛。
+    依店家要求不顯示任何件數。空分類不輸出。
+    """
+    tabs, panels = [], []
     for name, _desc in CATEGORIES:
         items = [p for p in products if p["category"] == name]
         if not items:
             continue
+        i = len(tabs)
         cat_url = url_path(f"category/{name}/")
-        cards = "\n".join(product_card(p) for p in items[:limit])
-        blocks.append(f"""          <section class="cat-cat-block">
-            <div class="cat-cat-head">
-              <h2><a href="{cat_url}">{esc(name)}</a><span class="cat-cat-sub">{len(items)} 項</span></h2>
-              <a class="cat-cat-more" href="{cat_url}">查看全部 →</a>
-            </div>
-            <div class="carousel-wrap">
-              <button class="car-prev" aria-label="上一批">‹</button>
-              <div class="home-carousel">
+        icon = (f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                f'{CAT_ICONS.get(name, "")}</svg>')
+        current = ' aria-current="true"' if i == 0 else ""
+        tabs.append(f'<a class="hb-tab" href="{cat_url}" data-panel="hb-panel-{i}"{current}>'
+                    f'{icon}<span>{esc(name)}</span></a>')
+        subs = "・".join(esc(x) for x in NAV_SUBS.get(name, [])[:5])
+        cards = "\n".join(product_card(p) for p in items)
+        hidden = "" if i == 0 else " hidden"
+        panels.append(f"""            <div class="hb-panel" id="hb-panel-{i}"{hidden}>
+              <div class="hb-panel-head">
+                <h3>{esc(name)}</h3>
+                {f'<span class="hb-subs">{subs}</span>' if subs else ''}
+                <a class="hb-link" href="{cat_url}">前往分類頁 →</a>
+              </div>
+              <div class="hb-grid">
 {cards}
               </div>
-              <button class="car-next" aria-label="下一批">›</button>
+            </div>""")
+    if not tabs:
+        return ""
+    return f"""        <section class="home-browse" id="browse" data-step="{HOME_BROWSE_STEP}">
+          <div class="cat-cat-head"><h2>依分類逛</h2></div>
+          <div class="hb-layout">
+            <nav class="hb-side" aria-label="商品分類">
+              {"".join(tabs)}
+            </nav>
+            <div class="hb-panels">
+{chr(10).join(panels)}
+              <div class="hb-more" hidden><button type="button">顯示更多</button></div>
             </div>
-          </section>""")
-    return "\n".join(blocks)
+          </div>
+        </section>"""
 
 
 def build_home_page(products):
-    """首頁：資訊列（醫院對面）→ 搜尋 → 熱銷輪播 → 各分類商品 → 聯絡資訊。"""
+    """首頁：主視覺與搜尋 → 熱銷精選 → 依分類逛（左側目錄、一次一類）。"""
     featured = pick_featured(products)
     carousel = "\n".join(product_card(p) for p in featured)
     feat_section = ""
@@ -1373,9 +1397,9 @@ def build_home_page(products):
           </div>
         </section>"""
 
-    # 首頁直接列各分類的商品，不再放分類卡——分類卡只是名稱與子分類標籤，
-    # 要看到東西還得再點一層。純分類目錄移到 /category/。
-    cat_products = category_product_blocks(products, HOME_CAT_PREVIEW)
+    # 首頁直接逛各分類的商品（一次一類），不再放分類卡——分類卡只是名稱與
+    # 子分類標籤，要看到東西還得再點一層。純分類目錄在 /category/。
+    browse = home_category_browser(products)
 
     main = f"""    <section class="dg-hero" aria-labelledby="home-title">
       <picture class="dg-hero-photo">
@@ -1408,9 +1432,7 @@ def build_home_page(products):
 
     <div class="cat-section home-screen2 search-hide" id="categories">
       <div class="cat-container">
-        <div class="home-cat-products">
-{cat_products}
-        </div>
+{browse}
         <p class="home-cat-all"><a href="/category/">查看全部商品分類 →</a></p>
       </div>
     </div>
@@ -1437,8 +1459,9 @@ def build_home_page(products):
         og_image=f"{BASE_URL}/{LOGO}",
         jsonld=jsonld,
         main_html=main,
-        extra_js=CATALOG_SEARCH_JS + CAROUSEL_JS
-                 + f'<script src="/assets/js/home-products.js?v={_content_hash(["assets/js/home-products.js"])}" defer></script>\n',
+        extra_js=CATALOG_SEARCH_JS
+                 + f'<script src="/assets/js/home-products.js?v={_content_hash(["assets/js/home-products.js"])}" defer></script>\n'
+                 + f'<script src="/assets/js/home-browse.js?v={_content_hash(["assets/js/home-browse.js"])}" defer></script>\n',
         extra_css=f'  <link rel="stylesheet" href="/assets/css/home.css?v={_content_hash(["assets/css/home.css"])}">',
         extra_head='\n  <meta name="google-site-verification" '
                    'content="c2vod6zryQNa5_kj1qKnbEpmSReGXSjPSgtubfUTuUw">',
