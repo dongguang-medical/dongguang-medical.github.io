@@ -14,7 +14,8 @@
   --color-primary-pale:   #FEF0E4;
 
   /* Warm Neutrals */
-  --color-bg:             #FCF8F2;
+  --color-bg:             #FFFFFF;  /* 全站頁面底色 */
+  --color-bg-subtle:      #FCF8F2;  /* 白底上需要區隔的淺底：規格表表頭、補助品項方塊、關於我們交錯段落、問答對話區 */
   --color-surface:        #FFFFFF;  /* 卡片、頁首等浮出面（原 --color-white 已併入） */
   --color-border:         #F0DCC6;
   --color-border-light:   #F7EEE2;
@@ -162,7 +163,7 @@ tainan-aid-chat {
   --tac-accent-ink:  #FFFFFF;                      /* 上面那些地方的字與圖示 */
   --tac-accent-text: var(--color-primary-dark);    /* 白底上的連結、建議問題按鈕文字 */
   --tac-bg:          var(--color-surface);         /* 對話面板、回答泡泡底色 */
-  --tac-surface:     var(--color-bg);              /* 對話區底色、輸入框底色 */
+  --tac-surface:     var(--color-bg-subtle);       /* 對話區底色、輸入框底色 */
   --tac-ink:         var(--color-text-primary);    /* 主要文字 */
   --tac-muted:       var(--color-text-secondary);  /* 次要文字、提示 */
   --tac-line:        var(--color-border);          /* 框線 */

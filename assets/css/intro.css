@@ -1764,7 +1764,7 @@
   padding: 64px 24px;
 }
 
-.ab-section-alt { background: var(--color-bg); }
+.ab-section-alt { background: var(--color-bg-subtle); }
 
 /* 門市介紹 */
 .ab-store {

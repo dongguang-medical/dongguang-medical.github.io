@@ -1,5 +1,4 @@
-/* Loaded only on the homepage. Keep its white canvas local to this page. */
-body { --color-bg: #fff; }
+/* Loaded only on the homepage. */
 @font-face {
   font-family: 'Dongguang Hero';
   src: url('/assets/fonts/hero-title-bold.woff2?v=2a621ad055') format('woff2');
