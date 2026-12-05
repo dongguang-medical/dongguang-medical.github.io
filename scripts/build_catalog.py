@@ -2208,7 +2208,6 @@ def build_admin_preview_constants():
         "STORE_REGULATORY": STORE_REGULATORY.strip(),
         "PRODUCT_CTA_SUB": PRODUCT_CTA_SUB,
         "ARTICLE_COVER_MIN_RATIO": ARTICLE_COVER_MIN_RATIO,
-        "ARTICLE_DISCLAIMER": ARTICLE_DISCLAIMER,
     }
     lines = ["// 由 scripts/build_catalog.py 產生，請勿手改。", ""]
     lines += [f"export const {k} = {json.dumps(v, ensure_ascii=False)};"
@@ -2355,10 +2354,6 @@ def build_articles_page(articles):
 
 ARTICLE_OTHERS_COUNT = 5   # 右欄「其他文章」最多列幾篇
 
-# 每篇文章文末固定的衛教免責聲明（後台預覽經 admin/preview-constants.js 共用同一份）
-ARTICLE_DISCLAIMER = ("本文內容僅供一般衛教與選購參考，不能取代醫師、護理師或治療師的專業評估。"
-                      "若有傷口、疼痛或身體狀況變化，請先諮詢醫療專業人員。")
-
 # 封面寬高比（寬 ÷ 高）至少這麼橫，才放到文章頁標題上方（固定 16:9 置中裁切）。
 # 4:3 約 1.33；正方形、直式的商品照會被切掉太多，不放。後台預覽 admin/preview.js 用同一個值
 ARTICLE_COVER_MIN_RATIO = 1.3
@@ -2431,17 +2426,13 @@ def article_cover(article, credit_md):
 
 
 def article_byline(article):
-    """標題下方：發布日期靠左、更新日期靠右（窄螢幕放不下時換行）。"""
-    return (f'<div class="art-byline art-date">'
-            f'<span>發布日期：{article_date_html(article, "created")}</span>'
-            f'<span>更新日期：{article_date_html(article)}</span></div>')
+    """標題下方：發布日期。"""
+    return f'<div class="art-byline art-date">發布日期：{article_date_html(article, "created")}</div>'
 
 
-def article_disclaimer():
-    return f"""<aside class="art-note" role="note">
-            <strong>溫馨提醒</strong>
-            <p>{esc(ARTICLE_DISCLAIMER)}</p>
-          </aside>"""
+def article_updated(article):
+    """文章最底部：最後更新日期。"""
+    return f'<div class="art-updated art-date">最後更新日期：{article_date_html(article)}</div>'
 
 ARTICLE_JS = """  <script>
     (function () {
@@ -2581,7 +2572,7 @@ def build_article_pages(articles, products):
           <div class="cat-desc art-body">
 {body_html}
           </div>
-          {article_disclaimer()}
+          {article_updated(a)}
         </article>
         <div class="art-back"><a href="/articles/">← 回{ARTICLES_TITLE}</a></div>
         </div>

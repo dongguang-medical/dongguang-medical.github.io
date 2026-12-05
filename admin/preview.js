@@ -14,7 +14,7 @@
 // 店家資料與顯示開關由產生器輸出，跟網站用的是同一份。
 // 沿用本檔網址上的版本號（?v=…，產生器加的），常數檔更新時才不會拿到快取的舊版
 const {
-  ARTICLE_COVER_MIN_RATIO, ARTICLE_DISCLAIMER,
+  ARTICLE_COVER_MIN_RATIO,
   OFFERINGS, PLACEHOLDER, PRODUCT_CTA_SUB, SHOPEE_ENABLED, STORE_REGULATORY, SUBSIDIES,
 } = await import(`./preview-constants.js${new URL(import.meta.url).search}`);
 
@@ -371,10 +371,10 @@ ${draft}${articleCardsHtml(data, title, imageUrl)}
   ${cover}
   <header class="art-head">
     <h1>${esc(title)}</h1>
-    <div class="art-byline art-date"><span>發布日期：${articleDateHtml()}</span><span>更新日期：${articleDateHtml()}</span></div>
+    <div class="art-byline art-date">發布日期：${articleDateHtml()}</div>
   </header>
   <div class="cat-desc art-body">${mdToHtml(bodyMd, 2, imageUrl)}</div>
-  <aside class="art-note" role="note"><strong>溫馨提醒</strong><p>${esc(ARTICLE_DISCLAIMER)}</p></aside>
+  <div class="art-updated art-date">最後更新日期：${articleDateHtml()}</div>
 </article></div>
 </div></div></main>`;
 
