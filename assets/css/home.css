@@ -124,7 +124,7 @@ body { --color-bg: #fff; }
   .dg-product-batch .cat-card, .dg-product-batch .cat-card-photo img { transition: none; }
 }
 
-/* 依分類逛：左側分類目錄＋一次一類（互動見 assets/js/home-browse.js）。
+/* 全部商品：左側分類目錄＋一次一類（互動見 assets/js/home-browse.js）。
    顏色全沿用 design-system.css 的品牌橘與暖色中性。依店家要求不顯示任何件數。 */
 .home-browse { margin-bottom: 28px; }
 .hb-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; }

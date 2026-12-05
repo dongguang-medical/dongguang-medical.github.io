@@ -1214,7 +1214,7 @@ HOME_JSONLD_STORE = {
 
 FEATURED_FALLBACK_COUNT = 8
 
-# 首頁「依分類逛」一開始只露出幾項，往下捲再每次補幾項（home-browse.js 讀這個值）。
+# 首頁「全部商品」一開始只露出幾項，往下捲再每次補幾項（home-browse.js 讀這個值）。
 HOME_BROWSE_STEP = 12
 
 CAROUSEL_JS ="""  <script>
@@ -1329,7 +1329,7 @@ def category_cards(products):
 
 
 def home_category_browser(products):
-    """首頁「依分類逛」：左側分類目錄，右側一次只顯示一類。
+    """首頁「全部商品」：左側分類目錄，右側一次只顯示一類。
 
     每類的商品全部寫進 HTML（搜尋引擎看得到、沒有 JS 也能看第一類），
     由 home-browse.js 先只露出 HOME_BROWSE_STEP 項，客人往下捲才逐批補上；
@@ -1365,7 +1365,7 @@ def home_category_browser(products):
     if not tabs:
         return ""
     return f"""        <section class="home-browse" id="browse" data-step="{HOME_BROWSE_STEP}">
-          <div class="cat-cat-head"><h2>依分類逛</h2></div>
+          <div class="cat-cat-head"><h2>全部商品</h2></div>
           <div class="hb-layout">
             <nav class="hb-side" aria-label="商品分類">
               {"".join(tabs)}
@@ -1379,7 +1379,7 @@ def home_category_browser(products):
 
 
 def build_home_page(products):
-    """首頁：主視覺與搜尋 → 熱銷精選 → 依分類逛（左側目錄、一次一類）。"""
+    """首頁：主視覺與搜尋 → 熱銷精選 → 全部商品（左側目錄、一次一類）。"""
     featured = pick_featured(products)
     carousel = "\n".join(product_card(p) for p in featured)
     feat_section = ""
