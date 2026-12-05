@@ -58,6 +58,7 @@
 .rental-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; color: var(--color-primary); }
 .rental-price strong { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .rental-price small { color: var(--color-text-secondary); font-size: 14px; }
+.rental-dollar { margin-right: 2px; font-size: .7em; font-weight: 700; }
 .rental-calc, .rental-deposit { color: var(--color-text-secondary); font-size: 14px; font-variant-numeric: tabular-nums; }
 .rental-calc span { color: var(--color-text-primary); }
 .rental-footnote { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--color-border-light); color: var(--color-text-secondary); font-size: 14px; }

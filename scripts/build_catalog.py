@@ -1741,7 +1741,7 @@ def build_rental_page(products):
                     <h3>{esc(item["name"])}</h3>
                     <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
                   </div>
-                  <p class="rental-price"><strong class="js-after">{rent:,}</strong><small>元／{unit}　自付</small></p>
+                  <p class="rental-price"><strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}　自付</small></p>
                   <p class="rental-calc">{calc}</p>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
                 </div>
@@ -1755,8 +1755,8 @@ def build_rental_page(products):
 
     # 補助身分：預設「全額自費」（不套補助），選了身分才試算；data-pct 空白表示不套補助。
     id_opts = '<option value="0" data-pct="">全額自費（未申請長照）</option>' + "".join(
-        f'<option value="{k}" data-pct="{pct}">{who}（自付{pct}%）</option>' for k, who, pct in identities)
-    id_list = "".join(f"<li>{who}：自付 {pct}%</li>" for k, who, pct in reversed(identities))
+        f'<option value="{k}" data-pct="{pct}">{who}（補助{100 - pct}%）</option>' for k, who, pct in identities)
+    id_list = "".join(f"<li>{who}：補助 {100 - pct}%（自付 {pct}%）</li>" for k, who, pct in reversed(identities))
     footnote = "圖片" + ("與庫存" if stock_is_demo else "") + "為示意，租期、配件與運送費用請洽門市確認。"
     bc = [("首頁", "/"), ("租賃專區", None)]
     main = f"""    <div class="cat-section rental-page">
@@ -1774,9 +1774,9 @@ def build_rental_page(products):
                 <summary aria-label="試算說明" title="試算說明"><span aria-hidden="true">i</span></summary>
                 <div>
                   <p><b>要先申請長照才有補助。</b>須由照管專員到府評估，核定為長照失能等級 2～8 級，才能用長照額度補助輔具租賃；還沒申請可撥長照專線 1966。</p>
-                  <p><b>核定後依身分自付：</b></p>
+                  <p><b>核定後依身分補助：</b></p>
                   <ul>{id_list}</ul>
-                  <p>補助＝每月補助上限內的租金扣掉自付部分；超過上限的租金自付。部分品項（如氣墊床）免部分負擔。實際金額以核定結果為準。</p>
+                  <p>補助比例只算在每月補助上限內，超過上限的租金自付。部分品項（如氣墊床）免部分負擔。實際金額以核定結果為準。</p>
                 </div>
               </details>
             </div>
