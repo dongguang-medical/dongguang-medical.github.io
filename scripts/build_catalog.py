@@ -1689,18 +1689,18 @@ def build_rental_page(products):
     #   第一類 低收入戶 0%、第二類 中低收入戶 10%、第三類 一般戶 30%
     #   核定範圍 = min(租金, 每月補助上限)；自付 = floor(核定範圍 × 比率)；補助 = 核定範圍 − 自付
     # subsidy_note 為「免部分負擔」的品項，補助 = 核定範圍。
-    # 靜態頁先以第三類輸出（停用 JS 也看得到），身分切換由 assets/js/rental.js 重算；兩邊算法必須一致。
+    # 靜態頁以「全額自費」輸出，身分切換由 assets/js/rental.js 計算。
     identities = [("1", "第一類", "低收入戶", 0), ("2", "第二類", "中低收入戶", 10),
                   ("3", "第三類", "一般戶", 30)]
-    default_id = "3"
-    _, default_cls, _, copay_pct = next(i for i in identities if i[0] == default_id)
 
-    nav_links, blocks = [], []
-    for category in icons:
+    line_url = f"https://line.me/ti/p/~{PHONE_TEL}"
+    tabs, panels = [], []
+    for i, category in enumerate(icons):
         cat_items = [item for item in items if item["category"] == category]
-        gid = f"rental-group-{len(blocks)}"
-        nav_links.append(f'<a href="#{gid}" data-target="{gid}">{icon(category)}'
-                         f'<span>{esc(category)}</span><small>{len(cat_items)}</small></a>')
+        pid = f"rental-group-{i}"
+        cur = ' aria-current="true"' if i == 0 else ""
+        tabs.append(f'<a class="rental-tab" href="#{pid}" data-panel="{pid}"{cur}>'
+                    f'{icon(category)}<span>{esc(category)}</span><small>{len(cat_items)}</small></a>')
         cards = []
         for item in cat_items:
             stock = item["stock"]
@@ -1711,76 +1711,80 @@ def build_rental_page(products):
                 raise ValueError(f'租賃品項缺少圖片：{item["name"]}')
             illus = "器材示意圖" if item.get("illustration") else ""
             figure = (f'<figure class="rental-card-image"><img src="/{esc(image_path)}" '
-                      f'alt="{esc(item["name"])}{illus}" width="400" height="280" loading="lazy" decoding="async">'
+                      f'alt="{esc(item["name"])}{illus}" width="400" height="300" loading="lazy" decoding="async">'
                       + (f'<figcaption>{illus}</figcaption>' if illus else "") + '</figure>')
             rent, unit, cap = item["rent"], esc(item["unit"]), item["subsidy"]
-            free = item.get("subsidy_note") == "免部分負擔"
-            attrs = ""
             if cap is not None:
-                base = min(rent, cap)
-                gov = base if free else base - base * copay_pct // 100
-                attrs = f' data-rent="{rent}" data-cap="{cap}"' + (' data-free="1"' if free else "")
-                tag = ('<span class="rental-tag">免部分負擔</span>' if free
-                       else f'<span class="rental-tag js-tag">{default_cls}試算</span>')
-                rows = (f'<div><dt>{unit}租</dt><dd><strong>{rent:,}</strong> 元</dd></div>'
-                        f'<div class="is-sub"><dt>預估補助<small>上限 {cap:,}</small></dt>'
-                        f'<dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">{gov:,}</strong> 元</dd></div>'
-                        f'<div class="is-total"><dt>補助後／{unit}</dt><dd><strong class="js-after">{rent - gov:,}</strong> 元</dd></div>')
+                attrs = f' data-rent="{rent}" data-cap="{cap}"' + (
+                    ' data-free="1"' if item.get("subsidy_note") == "免部分負擔" else "")
+                sub_dd = '<span class="rental-minus" aria-label="減">−</span><strong class="js-gov">0</strong> 元'
             else:
-                tag = '<span class="rental-tag is-none">無長照補助</span>'
-                rows = f'<div class="is-total"><dt>租金／{unit}</dt><dd><strong>{rent:,}</strong> 元</dd></div>'
-            stock_txt = f"庫存充足・{stock} 件" if stock > 0 else "暫無庫存"
+                attrs = ""
+                sub_dd = '<span class="rental-none">無長照補助</span>'
+            stock_txt = f"庫存足夠・可租 {stock} 件" if stock > 0 else "暫無庫存"
             cards.append(f'''<article class="rental-card{'' if stock else ' is-out'}"{attrs}>
-              {figure}
-              <div class="rental-card-body">
-                <h3>{esc(item["name"])}</h3>
-                <div class="rental-card-meta"><span class="rental-stock">{stock_txt}</span>{tag}</div>
-                <dl class="rental-calc">{rows}</dl>
+                {figure}
+                <div class="rental-card-body">
+                  <h3>{esc(item["name"])}</h3>
+                  <p class="rental-stock">{stock_txt}</p>
+                  <dl class="rental-calc">
+                    <div><dt>{unit}租</dt><dd><strong>{rent:,}</strong> 元</dd></div>
+                    <div><dt>補助</dt><dd>{sub_dd}</dd></div>
+                    <div class="is-total"><dt>自付／{unit}</dt><dd><strong class="js-after">{rent:,}</strong> 元</dd></div>
+                  </dl>
+                  <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
+                  <a class="rental-card-link" href="{line_url}" target="_blank" rel="noopener" aria-label="LINE 預約詢問{esc(item["name"])}">預約詢問<span aria-hidden="true">↗</span></a>
+                </div>
+              </article>''')
+        panels.append(f'''<section class="rental-panel" id="{pid}" aria-labelledby="{pid}-title">
+              <div class="rental-panel-head"><h2 id="{pid}-title">{esc(category)}</h2><span>{len(cat_items)} 項器材</span></div>
+              <div class="rental-grid">
+              {chr(10).join(cards)}
               </div>
-              <div class="rental-card-foot">
-                <p>押金另計<strong>NT${item["deposit"]:,}</strong></p>
-                <a class="rental-btn" href="tel:{PHONE_TEL}" aria-label="來電洽詢{esc(item["name"])}租賃">洽詢租賃</a>
-              </div>
-            </article>''')
-        blocks.append(f'''<section class="rental-group" id="{gid}" aria-labelledby="{gid}-title">
-          <h2 class="rental-group-title" id="{gid}-title">{icon(category)}{esc(category)}</h2>
-          <div class="rental-grid">
-            {chr(10).join(cards)}
-          </div>
-        </section>''')
+            </section>''')
 
-    identity_opts = "".join(
-        f'<label><input type="radio" name="rental-identity" value="{k}" data-pct="{pct}" data-label="{cls}"'
-        f'{" checked" if k == default_id else ""}><span><b>{cls}</b> {who}<small>自付 {pct}%</small></span></label>'
+    # 補助身分：預設「全額自費」（不套補助），選了身分才試算；data-pct 空白表示不套補助。
+    id_opts = '<option value="0" data-pct="">全額自費</option>' + "".join(
+        f'<option value="{k}" data-pct="{pct}">{cls}　{who}（自付 {pct}%）</option>'
         for k, cls, who, pct in identities)
-    notes = "圖片僅供參考・補助以長照核定為準" + ("・庫存為示意" if stock_is_demo else "")
+    footnote = "圖片" + ("與庫存" if stock_is_demo else "") + "為示意，租期、配件與運送費用請洽門市確認。"
     bc = [("首頁", "/"), ("租賃專區", None)]
     main = f"""    <div class="cat-section rental-page">
       <div class="cat-container">
         {breadcrumb(bc)}
         <header class="rental-head">
-          <h1>租賃專區</h1>
-          <div class="rental-head-contact">
-            <a class="rental-btn" href="tel:{PHONE_TEL}">來電洽詢 {PHONE_DISPLAY}</a>
-            <a class="rental-btn is-ghost" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">LINE 詢問</a>
+          <div>
+            <h1>租賃專區</h1>
+            <a class="rental-phone" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>
           </div>
+          <a class="rental-cta" href="{line_url}" target="_blank" rel="noopener">線上預約詢問<span aria-hidden="true">↗</span></a>
         </header>
-        <fieldset class="rental-identity">
-          <legend>補助身分</legend>
-          <div class="rental-identity-options">{identity_opts}</div>
-        </fieldset>
-        <nav class="rental-nav" aria-label="租賃品項分類">{''.join(nav_links)}</nav>
-        {chr(10).join(blocks)}
-        <section class="rental-steps-wrap" aria-labelledby="rental-steps-title">
-          <h2 id="rental-steps-title">怎麼租</h2>
-          <ol class="rental-steps">
-            <li><b>聯絡</b>來電或 LINE 說明需求與租期</li>
-            <li><b>確認</b>庫存、租金、押金與補助</li>
-            <li><b>交付</b>取用或到府，現場教學操作</li>
-            <li><b>歸還</b>期滿續租或歸還，結算押金</li>
-          </ol>
-        </section>
-        <p class="rental-footnote">{notes}</p>
+        <div class="rental-layout">
+          <aside class="rental-side">
+            <h2>器材分類</h2>
+            <nav class="rental-tabs" aria-label="器材分類">{''.join(tabs)}</nav>
+            <div class="rental-help">
+              <b>不確定怎麼選？</b>
+              <a href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a>
+            </div>
+          </aside>
+          <div class="rental-main">
+            <div class="rental-toolbar">
+              <label for="rental-identity">補助身分</label>
+              <select id="rental-identity">{id_opts}</select>
+              <details class="rental-explain">
+                <summary>試算說明<span aria-hidden="true">i</span></summary>
+                <div>
+                  <p>長照輔具租賃依身分自付：第一類（低收入戶）0%、第二類（中低收入戶）10%、第三類（一般戶）30%。</p>
+                  <p>補助＝每月補助上限內的租金扣掉自付比率；超過上限的部分自付。部分品項免部分負擔。</p>
+                </div>
+              </details>
+              <p class="rental-toolbar-note">選擇身分後查看預估自付，實際依核定結果。</p>
+            </div>
+            {chr(10).join(panels)}
+            <p class="rental-footnote">{footnote}</p>
+          </div>
+        </div>
       </div>
     </div>
 """
