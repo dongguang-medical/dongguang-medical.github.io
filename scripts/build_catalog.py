@@ -1719,25 +1719,27 @@ def build_rental_page(products):
             if cap is not None:
                 base = min(rent, cap)
                 gov = base if free else base - base * copay_pct // 100
-                label = "免部分負擔，補助後" if free else f"{default_cls}補助後"
                 attrs = f' data-rent="{rent}" data-cap="{cap}"' + (' data-free="1"' if free else "")
-                price = (f'<p class="rental-card-price"><span{"" if free else " class=js-label"}>{label}</span>'
-                         f'<strong class="js-after">{rent - gov:,}</strong><small>元／{unit}</small></p>')
-                rows = (f'<div><dt>{unit}租</dt><dd>{rent:,}</dd></div>'
-                        f'<div><dt>長照補助<small>上限 {cap:,}</small></dt><dd>−<span class="js-gov">{gov:,}</span></dd></div>')
+                tag = ('<span class="rental-tag">免部分負擔</span>' if free
+                       else f'<span class="rental-tag js-tag">{default_cls}試算</span>')
+                rows = (f'<div><dt>{unit}租</dt><dd><strong>{rent:,}</strong> 元</dd></div>'
+                        f'<div class="is-sub"><dt>預估補助<small>上限 {cap:,}</small></dt>'
+                        f'<dd><span class="rental-minus" aria-label="減">−</span><strong class="js-gov">{gov:,}</strong> 元</dd></div>'
+                        f'<div class="is-total"><dt>補助後／{unit}</dt><dd><strong class="js-after">{rent - gov:,}</strong> 元</dd></div>')
             else:
-                price = (f'<p class="rental-card-price"><span>{unit}租</span>'
-                         f'<strong>{rent:,}</strong><small>元／{unit}</small></p>')
-                rows = '<div><dt>長照補助</dt><dd class="is-none">不適用</dd></div>'
-            rows += f'<div><dt>押金</dt><dd>{item["deposit"]:,}</dd></div>'
-            stock_txt = f"可租 {stock} 件" if stock > 0 else "暫無庫存"
+                tag = '<span class="rental-tag is-none">無長照補助</span>'
+                rows = f'<div class="is-total"><dt>租金／{unit}</dt><dd><strong>{rent:,}</strong> 元</dd></div>'
+            stock_txt = f"庫存充足・{stock} 件" if stock > 0 else "暫無庫存"
             cards.append(f'''<article class="rental-card{'' if stock else ' is-out'}"{attrs}>
               {figure}
               <div class="rental-card-body">
                 <h3>{esc(item["name"])}</h3>
-                {price}
-                <dl>{rows}</dl>
-                <p class="rental-card-stock">{stock_txt}</p>
+                <div class="rental-card-meta"><span class="rental-stock">{stock_txt}</span>{tag}</div>
+                <dl class="rental-calc">{rows}</dl>
+              </div>
+              <div class="rental-card-foot">
+                <p>押金另計<strong>NT${item["deposit"]:,}</strong></p>
+                <a class="rental-btn" href="tel:{PHONE_TEL}" aria-label="來電洽詢{esc(item["name"])}租賃">洽詢租賃</a>
               </div>
             </article>''')
         blocks.append(f'''<section class="rental-group" id="{gid}" aria-labelledby="{gid}-title">
@@ -1751,16 +1753,13 @@ def build_rental_page(products):
         f'<label><input type="radio" name="rental-identity" value="{k}" data-pct="{pct}" data-label="{cls}"'
         f'{" checked" if k == default_id else ""}><span><b>{cls}</b> {who}<small>自付 {pct}%</small></span></label>'
         for k, cls, who, pct in identities)
-    notes = "圖片僅供參考，實際機型與配件以門市為準" + ("；庫存為示意" if stock_is_demo else "") + "。"
+    notes = "圖片僅供參考・補助以長照核定為準" + ("・庫存為示意" if stock_is_demo else "")
     bc = [("首頁", "/"), ("租賃專區", None)]
     main = f"""    <div class="cat-section rental-page">
       <div class="cat-container">
         {breadcrumb(bc)}
         <header class="rental-head">
-          <div class="rental-head-text">
-            <h1>租賃專區</h1>
-            <p>月租、押金、長照補助一次看清楚。</p>
-          </div>
+          <h1>租賃專區</h1>
           <div class="rental-head-contact">
             <a class="rental-btn" href="tel:{PHONE_TEL}">來電洽詢 {PHONE_DISPLAY}</a>
             <a class="rental-btn is-ghost" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">LINE 詢問</a>
@@ -1769,7 +1768,6 @@ def build_rental_page(products):
         <fieldset class="rental-identity">
           <legend>補助身分</legend>
           <div class="rental-identity-options">{identity_opts}</div>
-          <p class="rental-identity-note">補助＝每月上限內的租金扣掉自付比率，超過上限自付；實際依長照核定為準。{notes}</p>
         </fieldset>
         <nav class="rental-nav" aria-label="租賃品項分類">{''.join(nav_links)}</nav>
         {chr(10).join(blocks)}
@@ -1782,6 +1780,7 @@ def build_rental_page(products):
             <li><b>歸還</b>期滿續租或歸還，結算押金</li>
           </ol>
         </section>
+        <p class="rental-footnote">{notes}</p>
       </div>
     </div>
 """

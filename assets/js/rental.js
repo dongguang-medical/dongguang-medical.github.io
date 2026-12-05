@@ -39,8 +39,8 @@
       var gov = card.dataset.free ? base : base - Math.floor(base * pct / 100);
       card.querySelector('.js-gov').textContent = fmt(gov);
       card.querySelector('.js-after').textContent = fmt(rent - gov);
-      var label = card.querySelector('.js-label');
-      if (label) label.textContent = input.dataset.label + '補助後';
+      var tag = card.querySelector('.js-tag');
+      if (tag) tag.textContent = input.dataset.label + '試算';
     });
   };
   var saved = null;
