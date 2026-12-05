@@ -259,7 +259,7 @@ def parse_frontmatter(text):
     return data, body
 
 
-# ── Markdown → HTML（段落／粗體／清單／子標題） ─────────────────
+# ── Markdown → HTML（段落／粗體／清單／子標題／表格） ─────────────────
 
 # 文章裡以這個字樣開頭的段落是寫給店員的待補充備註（AI 草稿留的），網站上不顯示，
 # 後台預覽會用醒目的底色標出來（admin/preview.js 的 STAFF_NOTE_MARK）
@@ -274,6 +274,44 @@ _ITALIC_RE = re.compile(r"(?<![\w*])([*_])(?=\S)(.+?)(?<=\S)\1(?![\w*])", re.ASC
 _LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 _UL_ITEM_RE = re.compile(r"^[-*]\s+")
 _OL_ITEM_RE = re.compile(r"^\d+[.、]\s*")
+# 表格（GitHub 寫法）：每一行都以 | 開頭，第二行是 |---|:---:|---:| 這種分隔列（冒號決定對齊）
+_TABLE_SEP_CELL_RE = re.compile(r"^:?-{3,}:?$")
+
+
+def _table_cells(line):
+    """| a | b | → ['a', 'b']；儲存格內要放 | 時寫成 \\|。"""
+    line = line.strip()
+    if line.startswith("|"):
+        line = line[1:]
+    if line.endswith("|") and not line.endswith("\\|"):
+        line = line[:-1]
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line)]
+
+
+def _is_table(lines):
+    return (len(lines) >= 2 and all(ln.lstrip().startswith("|") for ln in lines)
+            and all(_TABLE_SEP_CELL_RE.match(c) for c in _table_cells(lines[1])))
+
+
+def _table_html(lines):
+    """表格外面包一層 .md-table：手機上欄位放不下時可以左右滑，不會把整頁撐寬。"""
+    head = _table_cells(lines[0])
+    aligns = []
+    for c in _table_cells(lines[1]):
+        a = ("center" if c.startswith(":") and c.endswith(":")
+             else "right" if c.endswith(":") else "")
+        aligns.append(f' style="text-align:{a}"' if a else "")
+    n = len(head)
+    aligns = (aligns + [""] * n)[:n]
+
+    def row(cells, tag):
+        cells = (cells + [""] * n)[:n]   # 欄數不齊時補空格或截掉，以標題列為準
+        return "<tr>" + "".join(f"<{tag}{al}>{_inline(c)}</{tag}>"
+                                for c, al in zip(cells, aligns)) + "</tr>"
+
+    body = "".join(row(_table_cells(ln), "td") for ln in lines[2:])
+    return (f'<div class="md-table"><table><thead>{row(head, "th")}</thead>'
+            f'<tbody>{body}</tbody></table></div>')
 
 
 def _inline(text):
@@ -299,7 +337,9 @@ def md_to_html(md, min_heading=3):
             continue
         if lines[0].lstrip().startswith(STAFF_NOTE_MARK):
             continue          # 給店員的待補充備註，只在後台預覽看得到
-        if all(_UL_ITEM_RE.match(ln) for ln in lines):
+        if _is_table(lines):
+            parts.append(_table_html(lines))
+        elif all(_UL_ITEM_RE.match(ln) for ln in lines):
             items = "".join(
                 f"<li>{_inline(_UL_ITEM_RE.sub('', ln))}</li>" for ln in lines)
             parts.append(f"<ul>{items}</ul>")
@@ -321,7 +361,7 @@ def md_to_text(md, limit=150):
     """給 meta description 用的純文字摘要。"""
     text = _IMG_RE.sub("", md or "")
     text = _LINK_RE.sub(r"\1", text)   # 連結只留文字，不把網址印進摘要
-    text = re.sub(r"[#*>`\[\]()\-]", "", text)
+    text = re.sub(r"[#*>`\[\]()\-|]", "", text)
     text = re.sub(r"\s+", "", text)
     return text[:limit]
 

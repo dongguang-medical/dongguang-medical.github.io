@@ -82,6 +82,34 @@ const IMG_ESC_RE = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;.*?&quot;)?\)/g;
 const LINK_RE = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 const UL_ITEM_RE = /^[-*]\s+/;
 const OL_ITEM_RE = /^\d+[.、]\s*/;
+// 表格（同 build_catalog.py 的 _is_table／_table_html）
+const TABLE_SEP_CELL_RE = /^:?-{3,}:?$/;
+
+function tableCells(line) {
+  let s = line.trim();
+  if (s.startsWith('|')) s = s.slice(1);
+  if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+  return s.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
+}
+
+function isTable(lines) {
+  return lines.length >= 2 && lines.every((ln) => ln.trimStart().startsWith('|'))
+    && tableCells(lines[1]).every((c) => TABLE_SEP_CELL_RE.test(c));
+}
+
+function tableHtml(lines, inl) {
+  const head = tableCells(lines[0]);
+  const n = head.length;
+  const aligns = tableCells(lines[1]).map((c) => {
+    const a = c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : '';
+    return a ? ` style="text-align:${a}"` : '';
+  });
+  const fit = (arr) => Array.from({ length: n }, (_, i) => arr[i] ?? '');
+  const al = fit(aligns);
+  const row = (cells, tag) => `<tr>${fit(cells).map((c, i) => `<${tag}${al[i]}>${inl(c)}</${tag}>`).join('')}</tr>`;
+  const body = lines.slice(2).map((ln) => row(tableCells(ln), 'td')).join('');
+  return `<div class="md-table"><table><thead>${row(head, 'th')}</thead><tbody>${body}</tbody></table></div>`;
+}
 
 // imageUrl：把內文圖片路徑換成預覽框看得到的網址（剛上傳、還沒存檔的圖片）
 const inline = (text, imageUrl = (src) => src) =>
@@ -104,7 +132,9 @@ function mdToHtml(md, minHeading = 3, imageUrl = undefined) {
       parts.push(`<p style="background:#fff3c4;border-left:4px solid #e0a800;padding:8px 12px">${lines.map(inl).join('<br>')}<br><small>（這段只在後台看得到，網站上不會顯示）</small></p>`);
       continue;
     }
-    if (lines.every((ln) => UL_ITEM_RE.test(ln))) {
+    if (isTable(lines)) {
+      parts.push(tableHtml(lines, inl));
+    } else if (lines.every((ln) => UL_ITEM_RE.test(ln))) {
       parts.push(`<ul>${lines.map((ln) => `<li>${inl(ln.replace(UL_ITEM_RE, ''))}</li>`).join('')}</ul>`);
     } else if (lines.every((ln) => OL_ITEM_RE.test(ln))) {
       parts.push(`<ol>${lines.map((ln) => `<li>${inl(ln.replace(OL_ITEM_RE, ''))}</li>`).join('')}</ol>`);

@@ -523,6 +523,49 @@
   color: var(--color-text-primary);
 }
 
+/* 內文表格（Markdown 表格，商品說明與文章共用）：
+   外框圓角、標題列淺底；手機上欄位放不下時表格本身左右滑，不撐寬整頁 */
+.cat-desc .md-table {
+  margin: 4px 0 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cat-desc .md-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cat-desc .md-table th,
+.cat-desc .md-table td {
+  min-width: 6em;          /* 窄螢幕寧可左右滑，也不要擠成一字一行 */
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.cat-desc .md-table th {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom-color: var(--color-border);
+}
+
+.cat-desc .md-table td {
+  color: var(--color-text-primary);
+}
+
+.cat-desc .md-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 /* Spec table */
 .cat-spec-table {
   width: 100%;
