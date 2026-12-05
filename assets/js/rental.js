@@ -22,3 +22,36 @@
   }, { rootMargin: '-180px 0px -55% 0px' });
   groups.forEach(function (g) { if (g) io.observe(g); });
 })();
+
+/* 補助身分：依所選身分重算每張卡片的預估補助與補助後金額。
+   算法同 build_catalog.py：核定範圍 = min(月租, 上限)；自付 = floor(核定範圍 × 比率)。 */
+(function () {
+  var box = document.querySelector('.rental-identity');
+  if (!box) return;
+  var KEY = 'dg-rental-identity';
+  var cards = document.querySelectorAll('.rental-card[data-cap]');
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function apply(input) {
+    var pct = parseInt(input.dataset.pct, 10);
+    cards.forEach(function (card) {
+      var rent = parseInt(card.dataset.rent, 10);
+      var base = Math.min(rent, parseInt(card.dataset.cap, 10));
+      var gov = card.dataset.free ? base : base - Math.floor(base * pct / 100);
+      card.querySelector('.js-gov').textContent = fmt(gov);
+      card.querySelector('.js-after').textContent = fmt(rent - gov);
+      var tag = card.querySelector('.js-tag');
+      if (tag) tag.textContent = input.dataset.label + '試算';
+    });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var start = saved && box.querySelector('input[value="' + saved + '"]');
+  if (start) start.checked = true;
+  box.hidden = false;
+  apply(box.querySelector('input:checked'));
+  box.addEventListener('change', function (e) {
+    if (e.target.name !== 'rental-identity') return;
+    apply(e.target);
+    try { localStorage.setItem(KEY, e.target.value); } catch (err) {}
+  });
+})();
