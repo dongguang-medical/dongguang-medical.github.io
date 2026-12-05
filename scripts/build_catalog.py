@@ -1737,7 +1737,7 @@ def build_rental_page(products):
                 </div>
               </article>''')
         panels.append(f'''<section class="rental-panel" id="{pid}" aria-labelledby="{pid}-title">
-              <div class="rental-panel-head"><h2 id="{pid}-title">{esc(category)}</h2><span>{len(cat_items)} 項器材</span></div>
+              <h2 class="visually-hidden" id="{pid}-title">{esc(category)}</h2>
               <div class="rental-grid">
               {chr(10).join(cards)}
               </div>
@@ -1745,7 +1745,7 @@ def build_rental_page(products):
 
     # 補助身分：預設「全額自費」（不套補助），選了身分才試算；data-pct 空白表示不套補助。
     id_opts = '<option value="0" data-pct="">全額自費</option>' + "".join(
-        f'<option value="{k}" data-pct="{pct}">{cls}　{who}（自付 {pct}%）</option>'
+        f'<option value="{k}" data-pct="{pct}">{cls}　{who}</option>'
         for k, cls, who, pct in identities)
     footnote = "圖片" + ("與庫存" if stock_is_demo else "") + "為示意，租期、配件與運送費用請洽門市確認。"
     bc = [("首頁", "/"), ("租賃專區", None)]
@@ -1757,13 +1757,7 @@ def build_rental_page(products):
           <aside class="rental-side">
             <h2>器材分類</h2>
             <nav class="rental-tabs" aria-label="器材分類">{''.join(tabs)}</nav>
-            <div class="rental-help">
-              <b>不確定怎麼選？</b>
-              <a href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a>
-            </div>
-          </aside>
-          <div class="rental-main">
-            <div class="rental-toolbar">
+            <div class="rental-identity">
               <label for="rental-identity">補助身分</label>
               <select id="rental-identity">{id_opts}</select>
               <details class="rental-explain">
@@ -1774,6 +1768,12 @@ def build_rental_page(products):
                 </div>
               </details>
             </div>
+            <div class="rental-help">
+              <b>不確定怎麼選？</b>
+              <a href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a>
+            </div>
+          </aside>
+          <div class="rental-main">
             {chr(10).join(panels)}
             <p class="rental-footnote">{footnote}</p>
           </div>
