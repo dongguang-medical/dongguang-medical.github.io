@@ -554,7 +554,6 @@
   background: var(--color-bg-subtle);
   color: var(--color-text-primary);
   font-weight: 700;
-  white-space: nowrap;
   border-bottom-color: var(--color-border);
 }
 
