@@ -1717,10 +1717,17 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   .intro-footer-social a.intro-footer-social-mobile { display: inline-flex; }
   .intro-footer-social a.intro-footer-social-desktop { display: none; }
   .intro-footer-col li.intro-footer-phone-li { display: none; }
+  .intro-footer-col li.intro-footer-hours-li { display: none; }
+  /* 營業時間拿掉後聯絡欄是空的，整欄隱藏；只縮小圓形 logo 那一區的上下留白，版權與員工登入那一列維持原樣 */
+  .intro-footer-col:has(.intro-footer-contact-row) { display: none; }
+  .intro-footer { padding-top: 16px; }
+  .intro-footer-inner { gap: 0; padding-bottom: 12px; }
   .intro-footer-links-col { display: none; }
   .intro-footer-map-col { display: none; }
   .intro-footer-contact-h4 { display: none; }
   .intro-footer-about-desktop { display: none; }
+  /* 手機版不顯示員工登入 */
+  .intro-footer-staff { display: none; }
 
   .home-carousel { grid-auto-columns: 200px; }
   .cat-sub-carousel { grid-auto-columns: 200px; }
