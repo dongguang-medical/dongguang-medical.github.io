@@ -9,7 +9,7 @@
       "deposit": 1000,
       "subsidy": 450,
       "image": "assets/images/rental/wheelchair.png",
-      "stock": 12
+      "stock": 3
     },
     {
       "name": "輕量級輪椅",
@@ -19,7 +19,7 @@
       "deposit": 2000,
       "subsidy": 450,
       "image": "assets/images/rental/wheelchair-light.png",
-      "stock": 8
+      "stock": 2
     },
     {
       "name": "骨科輪椅",
@@ -29,7 +29,7 @@
       "deposit": 1500,
       "subsidy": 450,
       "image": "assets/images/products/mobility-wheelchair-orthopedic.jpg",
-      "stock": 6
+      "stock": 1
     },
     {
       "name": "躺式輪椅",
@@ -39,7 +39,7 @@
       "deposit": 2000,
       "subsidy": 450,
       "image": "assets/images/products/mobility-wheelchair-reclining.jpg",
-      "stock": 7
+      "stock": 1
     },
     {
       "name": "電動床",
@@ -49,7 +49,7 @@
       "deposit": 2000,
       "subsidy": 1700,
       "image": "assets/images/products/bed-nursing.jpeg",
-      "stock": 10
+      "stock": 2
     },
     {
       "name": "氧氣機（舊機）",
@@ -59,7 +59,7 @@
       "deposit": 5000,
       "subsidy": 1500,
       "image": "assets/images/rental/oxygen-concentrator-old.jpg",
-      "stock": 9
+      "stock": 2
     },
     {
       "name": "氧氣機（新機）",
@@ -69,7 +69,7 @@
       "deposit": 5000,
       "subsidy": 1500,
       "image": "assets/images/rental/oxygen-concentrator-new.jpg",
-      "stock": 11
+      "stock": 1
     },
     {
       "name": "氣動式噴霧器",
@@ -79,7 +79,7 @@
       "deposit": 1000,
       "subsidy": 200,
       "image": "assets/images/products/respiratory-nebulizer.jpg",
-      "stock": 15
+      "stock": 3
     },
     {
       "name": "單缸抽痰機",
@@ -89,7 +89,7 @@
       "deposit": 1000,
       "subsidy": 250,
       "image": "assets/images/products/respiratory-suction.jpeg",
-      "stock": 8
+      "stock": 2
     },
     {
       "name": "雙缸抽痰機",
@@ -100,7 +100,7 @@
       "subsidy": 250,
       "image": "assets/images/rental/suction-double.svg",
       "illustration": true,
-      "stock": 6
+      "stock": 1
     },
     {
       "name": "助行器",
@@ -110,7 +110,7 @@
       "deposit": 300,
       "subsidy": null,
       "image": "assets/images/products/mobility-walker.jpg",
-      "stock": 18
+      "stock": 6
     },
     {
       "name": "四腳拐",
@@ -120,7 +120,7 @@
       "deposit": 300,
       "subsidy": null,
       "image": "assets/images/products/mobility-quad-cane.jpg",
-      "stock": 14
+      "stock": 5
     },
     {
       "name": "腋下拐",
@@ -130,7 +130,7 @@
       "deposit": 300,
       "subsidy": null,
       "image": "assets/images/products/mobility-crutches.jpg",
-      "stock": 12
+      "stock": 4
     },
     {
       "name": "可折洗澡便器椅",
@@ -140,7 +140,7 @@
       "deposit": 1000,
       "subsidy": null,
       "image": "assets/images/products/bathroom-commode-folding.jpeg",
-      "stock": 9
+      "stock": 3
     },
     {
       "name": "有輪洗澡便器椅",
@@ -150,7 +150,7 @@
       "deposit": 1000,
       "subsidy": null,
       "image": "assets/images/products/bathroom-commode-wheeled.jpg",
-      "stock": 8
+      "stock": 2
     },
     {
       "name": "有輪點滴架",
@@ -160,7 +160,7 @@
       "deposit": 500,
       "subsidy": null,
       "image": "assets/images/products/bed-iv-stand.jpg",
-      "stock": 10
+      "stock": 4
     },
     {
       "name": "氣墊床",
@@ -171,7 +171,7 @@
       "subsidy": 500,
       "subsidy_note": "免部分負擔",
       "image": "assets/images/products/bed-air-mattress.jpg",
-      "stock": 7
+      "stock": 2
     },
     {
       "name": "血氧機",
@@ -181,7 +181,7 @@
       "deposit": 2000,
       "subsidy": null,
       "image": "assets/images/products/respiratory-oximeter.jpg",
-      "stock": 16
+      "stock": 5
     },
     {
       "name": "躺椅",
@@ -192,7 +192,7 @@
       "subsidy": null,
       "image": "assets/images/rental/recliner.svg",
       "illustration": true,
-      "stock": 6
+      "stock": 2
     },
     {
       "name": "十全小蜜蜂攜帶式氧氣機",
@@ -203,7 +203,7 @@
       "subsidy": null,
       "image": "assets/images/rental/portable-oxygen.svg",
       "illustration": true,
-      "stock": 5
+      "stock": 1
     }
   ],
   "stock_is_demo": true

@@ -1729,11 +1729,14 @@ def build_rental_page(products):
             else:
                 attrs = ""
                 sub_dd = '<span class="rental-none">無長照補助</span>'
-            stock_txt = f"庫存足夠・可租 {stock} 件" if stock > 0 else "暫無庫存"
+            stock_txt = f"庫存尚有 {stock} 件" if stock > 0 else "暫無庫存"
             cards.append(f'''<article class="rental-card{'' if stock else ' is-out'}"{attrs}>
                 {figure}
                 <div class="rental-card-body">
-                  <h3>{esc(item["name"])}</h3>
+                  <div class="rental-card-title">
+                    <h3>{esc(item["name"])}</h3>
+                    <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
+                  </div>
                   <p class="rental-stock">{stock_txt}</p>
                   <dl class="rental-calc">
                     <div><dt>{unit}租</dt><dd><strong>{rent:,}</strong> 元</dd></div>
@@ -1741,7 +1744,6 @@ def build_rental_page(products):
                     <div class="is-total"><dt>自付／{unit}</dt><dd><strong class="js-after">{rent:,}</strong> 元</dd></div>
                   </dl>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
-                  <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
                 </div>
               </article>''')
         panels.append(f'''<section class="rental-panel" id="{pid}" aria-labelledby="{pid}-title">

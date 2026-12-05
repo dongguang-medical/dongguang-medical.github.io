@@ -30,6 +30,20 @@
     select(fromHash || tabs[0], false);
   }
 
+  // 試算說明：點頁面其他地方或按 Esc 就收起
+  var explain = document.querySelector('.rental-explain');
+  if (explain) {
+    document.addEventListener('click', function (e) {
+      if (explain.open && !explain.contains(e.target)) explain.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && explain.open) {
+        explain.open = false;
+        explain.querySelector('summary').focus();
+      }
+    });
+  }
+
   var sel = document.getElementById('rental-identity');
   if (!sel) return;
   var cards = document.querySelectorAll('.rental-card[data-cap]');
