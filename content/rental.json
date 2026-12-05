@@ -8,7 +8,7 @@
       "unit": "月",
       "deposit": 1000,
       "subsidy": 450,
-      "image": "assets/images/products/mobility-wheelchair.jpeg",
+      "image": "assets/images/rental/wheelchair.png",
       "stock": 12
     },
     {
@@ -18,7 +18,7 @@
       "unit": "月",
       "deposit": 2000,
       "subsidy": 450,
-      "image": "assets/images/products/mobility-wheelchair.jpeg",
+      "image": "assets/images/rental/wheelchair-light.png",
       "stock": 8
     },
     {
@@ -58,7 +58,7 @@
       "unit": "月",
       "deposit": 5000,
       "subsidy": 1500,
-      "image": "assets/images/products/respiratory-oxygen-concentrator.png",
+      "image": "assets/images/rental/oxygen-concentrator-old.jpg",
       "stock": 9
     },
     {
@@ -68,7 +68,7 @@
       "unit": "月",
       "deposit": 5000,
       "subsidy": 1500,
-      "image": "assets/images/products/respiratory-oxygen-concentrator.png",
+      "image": "assets/images/rental/oxygen-concentrator-new.jpg",
       "stock": 11
     },
     {
