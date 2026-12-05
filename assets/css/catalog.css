@@ -524,13 +524,14 @@
 }
 
 /* 內文表格（Markdown 表格，商品說明與文章共用）：
-   直角外框、格線縱橫都畫、標題列淺底；手機上欄位放不下時表格本身左右滑，不撐寬整頁 */
+   圓角外框、格線縱橫都畫（橫線與項目欄右線較深、內容欄之間的直線較淺）、標題列淺底；手機上欄位放不下時表格本身左右滑，不撐寬整頁 */
 .cat-desc .md-table {
   margin: 4px 0 16px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 .cat-desc .md-table table {
@@ -546,7 +547,7 @@
   padding: 10px 14px;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border);         /* 橫列之間的線 */
   border-right: 1px solid var(--color-border-light);   /* 直的格線 */
 }
 
@@ -560,7 +561,6 @@
   background: var(--color-bg-subtle);
   color: var(--color-text-primary);
   font-weight: 700;
-  border-bottom-color: var(--color-border);
 }
 
 .cat-desc .md-table td {
@@ -572,7 +572,6 @@
   width: 1%;
   min-width: 0;
   white-space: nowrap;
-  border-bottom-color: var(--color-border-light);
   border-right-color: var(--color-border);   /* 與標題列底線同色，項目欄與內容分得清楚 */
 }
 
