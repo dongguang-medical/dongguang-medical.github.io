@@ -1,23 +1,24 @@
-/* 分類篩選只增強已完整輸出的頁面；停用 JS 仍可瀏覽所有費用。 */
+/* 分類列：點選平滑捲到該區，捲動時標示目前所在分類。停用 JS 時仍是一般錨點連結。 */
 (function () {
-  var filters = document.querySelector('.rental-filters');
-  if (!filters) return;
-  var buttons = filters.querySelectorAll('button');
-  var groups = document.querySelectorAll('[data-rental-group]');
-  var status = document.getElementById('rental-result-count');
-  filters.hidden = false;
-  filters.addEventListener('click', function (event) {
-    var button = event.target.closest('button[data-category]');
-    if (!button) return;
-    var category = button.dataset.category;
-    var count = 0;
-    buttons.forEach(function (item) {
-      item.setAttribute('aria-pressed', String(item === button));
+  var nav = document.querySelector('.rental-nav');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[data-target]'));
+  var groups = links.map(function (a) { return document.getElementById(a.dataset.target); });
+  function mark(id) {
+    links.forEach(function (a) {
+      var on = a.dataset.target === id;
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      if (on && nav.scrollWidth > nav.clientWidth) {
+        nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+      }
     });
-    groups.forEach(function (group) {
-      group.hidden = category !== 'all' && group.dataset.rentalGroup !== category;
-      if (!group.hidden) count += group.querySelectorAll('.rental-card').length;
-    });
-    status.textContent = (category === 'all' ? '全部品項' : category) + '，共 ' + count + ' 項';
-  });
+  }
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    for (var i = 0; i < groups.length; i++) {
+      if (visible[groups[i].id]) { mark(groups[i].id); return; }
+    }
+  }, { rootMargin: '-180px 0px -55% 0px' });
+  groups.forEach(function (g) { if (g) io.observe(g); });
 })();

@@ -1699,9 +1699,9 @@ def build_rental_page(products):
     blocks = []
     for category in icons:
         cat_items = [item for item in items if item["category"] == category]
-        cat_filters.append(f'<button type="button" data-category="{esc(category)}" '
-                           f'aria-pressed="false">{icon(category)}<span>{esc(category)}</span>'
-                           f'<small>{len(cat_items)}</small></button>')
+        gid = f"rental-group-{len(blocks)}"
+        cat_filters.append(f'<a href="#{gid}" data-target="{gid}">{icon(category)}'
+                           f'<span>{esc(category)}</span><small>{len(cat_items)}</small></a>')
         cards = []
         for item in cat_items:
             stock = item["stock"]
@@ -1714,7 +1714,7 @@ def build_rental_page(products):
             image_caption = f'<figcaption>{image_label}</figcaption>' if image_label else ""
             image_html = (f'<figure class="rental-card-image">'
                           f'<img src="/{esc(image_path)}" alt="{esc(item["name"])}{image_label}" '
-                          f'width="240" height="200" loading="lazy" decoding="async">'
+                          f'width="400" height="280" loading="lazy" decoding="async">'
                           f'{image_caption}</figure>')
             rent, unit, cap = item["rent"], esc(item["unit"]), item["subsidy"]
             no_copay = item.get("subsidy_note") == "免部分負擔"
@@ -1733,13 +1733,10 @@ def build_rental_page(products):
             tag_class = "rental-tag is-none" if cap is None else "rental-tag"
             stock_class = "rental-stock" if stock > 0 else "rental-stock is-out"
             cards.append(f'''<article class="rental-card">
-              <div class="rental-card-head">
-                {image_html}
-                <div class="rental-card-title">
-                  <h4>{esc(item["name"])}</h4>
-                  <p class="{stock_class}">{stock_text(stock)}</p>
-                  <span class="{tag_class}">{tag}</span>
-                </div>
+              {image_html}
+              <div class="rental-card-title">
+                <h4>{esc(item["name"])}</h4>
+                <div class="rental-card-meta"><p class="{stock_class}">{stock_text(stock)}</p><span class="{tag_class}">{tag}</span></div>
               </div>
               <dl class="rental-calc">{rows}</dl>
               {'<a class="rental-calc-link" href="#rental-calc-note">計算說明<span aria-hidden="true">↗</span></a>' if cap is not None else '<p class="rental-calc-link" aria-hidden="true"></p>'}
@@ -1748,16 +1745,13 @@ def build_rental_page(products):
                 <a class="rental-card-cta" href="tel:{PHONE_TEL}" aria-label="來電洽詢{esc(item["name"])}租賃">洽詢租賃</a>
               </div>
             </article>''')
-        blocks.append(f'''<section class="rental-group" data-rental-group="{esc(category)}" aria-labelledby="rental-group-{len(blocks)}">
-            <div class="rental-group-heading">{icon(category)}<h3 id="rental-group-{len(blocks)}">{esc(category)}</h3><span>{len(cat_items)} 項器材</span></div>
+        blocks.append(f'''<section class="rental-group" id="{gid}" aria-labelledby="{gid}-title">
+            <div class="rental-group-heading">{icon(category)}<h3 id="{gid}-title">{esc(category)}</h3><span>{len(cat_items)} 項器材</span></div>
             <div class="rental-grid">{chr(10).join(cards)}</div>
           </section>''')
-    # 「全部品項」是重設鍵，與分類鍵分開擺，避免看起來像同一層的分類。
-    filters = (f'<button type="button" class="rental-filter-all" data-category="all" '
-               f'aria-pressed="true">全部品項<small>{len(items)}</small></button>'
-               f'<span class="rental-filter-divider" aria-hidden="true"></span>'
-               f'<span class="rental-filter-label">依分類</span>'
-               f'<div class="rental-filter-cats">{"".join(cat_filters)}</div>')
+    # 頁面一律列出全部品項；分類列只負責跳到該區（捲動時自動標示目前分類），
+    # 因此不需要「全部品項」鍵，也不會把全部與分類擺成同一層。
+    filters = "".join(cat_filters)
     calc_note = (f'''<aside class="rental-calc-note" id="rental-calc-note" aria-labelledby="rental-calc-note-title">
             <h3 id="rental-calc-note-title">補助怎麼算</h3>
             <p>卡片上的「預估補助」以長照<strong>第三類（一般戶）</strong>試算：月租在每月補助上限內的部分，政府補助 70%、自付 30%；超過上限的部分自付。
@@ -1770,8 +1764,7 @@ def build_rental_page(products):
         {breadcrumb(bc)}
         <h1 class="visually-hidden">租賃專區</h1>
         <section class="rental-section" id="rental-items" aria-label="租賃品項與費用">
-          <div class="rental-filters" role="group" aria-label="依器材分類篩選" hidden>{filters}</div>
-          <p class="visually-hidden" id="rental-result-count" role="status" aria-live="polite"></p>
+          <nav class="rental-nav" aria-label="租賃品項分類">{filters}</nav>
           <p class="rental-image-note">圖片僅供參考，實際租賃機型與配件以門市提供為準。{stock_note}</p>
           {chr(10).join(blocks)}
           {calc_note}
