@@ -1745,7 +1745,7 @@ def build_rental_page(products):
 
     # 補助身分：預設「全額自費」（不套補助），選了身分才試算；data-pct 空白表示不套補助。
     id_opts = '<option value="0" data-pct="">全額自費（未申請長照）</option>' + "".join(
-        f'<option value="{k}" data-pct="{pct}">{who} 自付{pct}%</option>' for k, who, pct in identities)
+        f'<option value="{k}" data-pct="{pct}">{who}（自付{pct}%）</option>' for k, who, pct in identities)
     id_list = "".join(f"<li>{who}：自付 {pct}%</li>" for k, who, pct in reversed(identities))
     footnote = "圖片" + ("與庫存" if stock_is_demo else "") + "為示意，租期、配件與運送費用請洽門市確認。"
     bc = [("首頁", "/"), ("租賃專區", None)]
