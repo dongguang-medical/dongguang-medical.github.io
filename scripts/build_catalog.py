@@ -1692,6 +1692,14 @@ def build_rental_page(products):
         "個人照顧": '<path d="M3 20V7m0 10h21v-5H3m21 0v8M6 12V8h6v4m0-2h9a3 3 0 0 1 3 3"/>',
         "呼吸與量測": '<rect x="6" y="3" width="14" height="18" rx="3"/><path d="M10 8h6m-3-3v6M9 16h2l2-3 2 5 2-2h1M10 21v2m6-2v2"/>',
     }
+    # 分類錨點代稱：租賃頁分類連結為 /rental/#代稱，分享出去的連結靠它，定了就不要改；
+    # 新增分類時要在這裡補一個英文代稱（小寫英文與連字號）。
+    slugs = {
+        "行動輔具": "mobility",
+        "步行輔具": "walking",
+        "個人照顧": "personal-care",
+        "呼吸與量測": "breathing",
+    }
     def icon(category):
         return ('<svg class="rental-icon" viewBox="0 0 28 26" fill="none" '
                 'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
@@ -1709,7 +1717,9 @@ def build_rental_page(products):
     tabs, panels = [], []
     for i, category in enumerate(icons):
         cat_items = [item for item in items if item["category"] == category]
-        pid = f"rental-group-{i}"
+        if category not in slugs:
+            raise ValueError(f'租賃分類缺少英文代稱（build_rental_page 的 slugs）：{category}')
+        pid = slugs[category]
         cur = ' aria-current="true"' if i == 0 else ""
         tabs.append(f'<a class="rental-tab" href="#{pid}" data-panel="{pid}"{cur}>'
                     f'{icon(category)}<span>{esc(category)}</span></a>')
