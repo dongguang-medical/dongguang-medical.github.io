@@ -1718,6 +1718,11 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   .intro-footer-social a.intro-footer-social-desktop { display: none; }
   .intro-footer-col li.intro-footer-phone-li { display: none; }
   .intro-footer-col li.intro-footer-hours-li { display: none; }
+  /* 營業時間拿掉後聯絡欄是空的，整欄隱藏；頁尾上下留白與間距一併縮小，讓頁尾更扁 */
+  .intro-footer-col:has(.intro-footer-contact-row) { display: none; }
+  .intro-footer { padding: 16px 16px 8px; }
+  .intro-footer-inner { gap: 0; padding-bottom: 12px; }
+  .intro-footer-bottom { margin-top: 10px; }
   .intro-footer-links-col { display: none; }
   .intro-footer-map-col { display: none; }
   .intro-footer-contact-h4 { display: none; }
