@@ -31,10 +31,9 @@
 }
 
 .intro-header-inner {
-  /* 內容寬度 + 左右各 20 內距，讓內容與主畫面、頁尾對齊 */
-  max-width: calc(var(--content-max-width) + 40px);
+  /* 不限最寬寬度：頁首隨視窗延展，logo 靠左、tab 靠右 */
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 32px;
   height: 64px;
   display: flex;
   align-items: center;
@@ -91,16 +90,16 @@
 }
 
 .intro-logo img {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   object-fit: cover;
 }
 
 .intro-logo-name {
   font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.2;
   white-space: nowrap;
@@ -156,16 +155,11 @@
   display: flex;
 }
 
-.intro-nav-drop a {
-  padding: 8px 16px;
-  border-radius: 0;
-  font-size: 13px;
-}
-
 .intro-nav a {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  padding: 6px 9px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  padding: 6px 14px;
   border-radius: var(--radius-sm);
   text-decoration: none;
   white-space: nowrap;
@@ -178,14 +172,26 @@
   color: var(--color-primary);
 }
 
+/* 下拉子分類：比主 tab 小、不加粗（選擇器加上 .intro-nav 以蓋過上方 tab 樣式） */
+.intro-nav .intro-nav-drop a {
+  padding: 8px 16px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.intro-nav .intro-nav-drop a:hover {
+  color: var(--color-primary);
+}
+
 /* 租賃專區：細框藥丸低調強調，與文字式分類 tab 區隔 */
 .intro-nav a.nav-rental {
   border: 1.5px solid var(--color-primary-light);
   color: var(--color-primary);
   border-radius: 999px;
-  padding: 5px 13px;
-  font-weight: 600;
-  margin-left: 8px;
+  padding: 7px 18px;
+  margin-left: 10px;
 }
 
 .intro-nav a.nav-rental:hover,
@@ -193,6 +199,18 @@
   background: var(--color-primary-pale);
   border-color: var(--color-primary);
   color: var(--color-primary);
+}
+
+/* 視窗變窄時逐步縮小 tab 字級與間距，避免一整排塞不下 */
+@media (max-width: 1360px) and (min-width: 901px) {
+  .intro-nav a { font-size: 15px; padding: 6px 10px; }
+  .intro-nav a.nav-rental { padding: 6px 14px; margin-left: 6px; }
+}
+
+@media (max-width: 1060px) and (min-width: 901px) {
+  .intro-header-inner { padding: 0 20px; }
+  .intro-nav a { font-size: 14px; padding: 6px 6px; }
+  .intro-nav a.nav-rental { padding: 5px 11px; margin-left: 4px; }
 }
 
 /* 靠右對齊後，最末幾個 tab 的下拉選單改靠右展開，避免超出視窗 */
