@@ -24,6 +24,7 @@
   --color-text-secondary: #8A6A50;
   --color-text-muted:     #C0A98E;
   --color-footer-bg:      #301A08;
+  --color-line-brand:     #06C755;  /* LINE 官方品牌綠：僅用於「LINE 詢問」按鈕（手機選單），勿作他用 */
 
   /* Typography */
   --font-primary:  'Noto Sans TC', 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', sans-serif;

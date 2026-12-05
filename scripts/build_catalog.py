@@ -603,6 +603,12 @@ FACEBOOK_URL = ("https://www.facebook.com/p/"
                 "100063838362289/")
 
 # 蝦皮連結片段：SHOPEE_ENABLED 為 False 時整段變空字串，版面自動收合
+BUSINESS_HOURS = "每日營業 9:30–21:30（週日 10:00–17:00）"  # 資訊列與手機選單共用
+
+ICON_PHONE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>'
+# LINE 官方標誌（來源：simple-icons），僅用於手機選單的「LINE 詢問」按鈕
+ICON_LINE_BRAND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>'
+
 SHOPEE_INFOBAR_LINK = (f"""
         <a class="intro-infobar-shopee" href="{SHOPEE_SHOP_URL}" target="_blank" rel="noopener">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -665,15 +671,26 @@ def page_header(active_url=""):
         else:
             items.append(f'<div class="intro-nav-item">{link}</div>')
     desktop = "\n        ".join(items)
-    # 行動版：導覽列的電話按鈕在 900px 以下會隱藏，因此補一個撥號項目。
-    # 手機版頁尾不顯示文字連結，文章專區與關於我們改放在選單最後
-    mobile = "\n    ".join(
-        '<a href="{u}"{cls} onclick="closeMobileNav()">{t}</a>'.format(
-            u=u, t=esc(t),
-            cls=(' class="mob-home"' if u == "/"
-                 else ' class="nav-rental"' if u == "/rental/" else ""))
-        for t, u in nav_links() + [(ARTICLES_TITLE, "/articles/"),
-                                   ("關於我們", "/about/")])
+    # 行動版選單：分「商品分類」「服務與資訊」兩組（首頁靠 logo 返回，不列入），
+    # 所在頁標示 active；底部固定撥號、LINE 按鈕與營業時間。
+    # 手機版頁尾不顯示文字連結，文章專區與關於我們放在選單裡
+    def mob_link(t, u):
+        classes = []
+        if u == "/rental/":
+            classes.append("nav-rental")
+        if u == active_url:
+            classes.append("active")
+        cls = f' class="{" ".join(classes)}"' if classes else ""
+        return f'<a href="{u}"{cls} onclick="closeMobileNav()">{esc(t)}</a>'
+    links = [(t, u) for t, u in nav_links() if u != "/"]
+    cat_links = [(t, u) for t, u in links if u != "/rental/"]
+    more_links = ([(t, u) for t, u in links if u == "/rental/"]
+                  + [(ARTICLES_TITLE, "/articles/"), ("關於我們", "/about/")])
+    mobile = (
+        '<div class="mnav-group">商品分類</div>\n      '
+        + "\n      ".join(mob_link(t, u) for t, u in cat_links)
+        + '\n      <div class="mnav-group">服務與資訊</div>\n      '
+        + "\n      ".join(mob_link(t, u) for t, u in more_links))
     return f"""  <header class="intro-header">
     <div class="intro-header-inner">
       <a href="/" class="intro-logo" aria-label="{SITE_NAME_FULL} 首頁">
@@ -704,13 +721,31 @@ def page_header(active_url=""):
 {SHOPEE_INFOBAR_LINK}
         <span class="intro-infobar-hours">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          每日營業 9:30–21:30（週日 10:00–17:00）</span>
+          {BUSINESS_HOURS}</span>
       </div>
     </div>
   </header>
 
   <nav class="intro-nav-mobile" id="mobile-nav" aria-label="行動版導覽">
-    {mobile}
+    <div class="mnav-top">
+      <span class="mnav-title">選單</span>
+      <button type="button" class="mnav-close" aria-label="關閉選單" onclick="closeMobileNav()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="mnav-scroll">
+      {mobile}
+    </div>
+    <div class="mnav-contact">
+      <div class="mnav-btns">
+        <a class="mnav-btn mnav-btn-call" href="tel:{PHONE_TEL}">{ICON_PHONE}撥打電話</a>
+        <a class="mnav-btn mnav-btn-line" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">{ICON_LINE_BRAND}LINE 詢問</a>
+      </div>
+      <p class="mnav-hours">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        {BUSINESS_HOURS}
+      </p>
+    </div>
   </nav>
 """
 
