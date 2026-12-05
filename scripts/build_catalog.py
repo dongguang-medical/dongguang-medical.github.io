@@ -45,8 +45,6 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from article_title_length import TITLE_MAX, title_length   # 文章標題字數（同目錄的確定性計算）
-
 # ── 常數 ────────────────────────────────────────────────
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -515,9 +513,6 @@ def load_articles():
         if not title:
             print(f"⚠️  articles/{md_file.name}：缺少 title，略過", file=sys.stderr)
             continue
-        if title_length(title) > TITLE_MAX:
-            print(f"⚠️  articles/{md_file.name}：標題 {title_length(title)} 字，超過 {TITLE_MAX} 字，"
-                  "電腦版會折成兩行", file=sys.stderr)
         created, updated = git_dates(md_file)
         if created is None:
             # git 不能用時退回檔名開頭的日期（後台新增的文章檔名是 YYYYMMDD-亂數）
@@ -2212,7 +2207,6 @@ def build_admin_preview_constants():
         "SUBSIDIES": SUBSIDIES,
         "STORE_REGULATORY": STORE_REGULATORY.strip(),
         "PRODUCT_CTA_SUB": PRODUCT_CTA_SUB,
-        "ARTICLE_AUTHOR": ARTICLE_AUTHOR,
         "ARTICLE_COVER_MIN_RATIO": ARTICLE_COVER_MIN_RATIO,
         "ARTICLE_DISCLAIMER": ARTICLE_DISCLAIMER,
     }
@@ -2361,8 +2355,6 @@ def build_articles_page(articles):
 
 ARTICLE_OTHERS_COUNT = 5   # 右欄「其他文章」最多列幾篇
 
-ARTICLE_AUTHOR = "東光醫療器材 編輯部"   # 文章頁標題下方的署名
-
 # 每篇文章文末固定的衛教免責聲明（後台預覽經 admin/preview-constants.js 共用同一份）
 ARTICLE_DISCLAIMER = ("本文內容僅供一般衛教與選購參考，不能取代醫師、護理師或治療師的專業評估。"
                       "若有傷口、疼痛或身體狀況變化，請先諮詢醫療專業人員。")
@@ -2439,9 +2431,10 @@ def article_cover(article, credit_md):
 
 
 def article_byline(article):
-    """標題下方：發布日期與署名，靠左排。"""
-    return (f'<div class="art-byline art-date">{article_date_html(article, "created")}'
-            f'<span>撰文：{esc(ARTICLE_AUTHOR)}</span></div>')
+    """標題下方：發布日期靠左、更新日期靠右（窄螢幕放不下時換行）。"""
+    return (f'<div class="art-byline art-date">'
+            f'<span>發布日期：{article_date_html(article, "created")}</span>'
+            f'<span>更新日期：{article_date_html(article)}</span></div>')
 
 
 def article_disclaimer():

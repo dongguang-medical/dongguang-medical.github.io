@@ -1029,14 +1029,15 @@
   margin-bottom: 8px;
 }
 
-/* 標題下方：發布日期與署名，靠左排 */
+/* 標題下方：發布日期靠左、更新日期靠右 */
 .art-byline {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 4px 14px;
 }
 
-/* 文章頁標題上方的封面大圖：固定 16:9 置中裁切、不加圓角；照片來源縮成圖下小字。
+/* 文章頁標題上方的封面大圖：固定 16:9 置中裁切、小圓角；照片來源縮成圖下小字。
    只有夠橫的封面才會出現（產生器的 ARTICLE_COVER_MIN_RATIO） */
 .art-cover {
   margin: 0 0 24px;
@@ -1048,6 +1049,7 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  border-radius: var(--radius-md);
   background: var(--color-border-light);
 }
 
