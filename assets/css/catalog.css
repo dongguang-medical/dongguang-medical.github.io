@@ -1029,14 +1029,7 @@
   margin-bottom: 8px;
 }
 
-/* 標題下方：發布日期與署名，靠左排 */
-.art-byline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-}
-
-/* 文章頁標題上方的封面大圖：固定 16:9 置中裁切、不加圓角；照片來源縮成圖下小字。
+/* 文章頁標題上方的封面大圖：固定 16:9 置中裁切、小圓角；照片來源縮成圖下小字。
    只有夠橫的封面才會出現（產生器的 ARTICLE_COVER_MIN_RATIO） */
 .art-cover {
   margin: 0 0 24px;
@@ -1048,6 +1041,7 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  border-radius: var(--radius-md);
   background: var(--color-border-light);
 }
 
@@ -1097,22 +1091,9 @@
   text-decoration: underline;
 }
 
-/* 文末免責聲明：淺底小字，與內文區隔 */
-.art-note {
+/* 文章最底部的最後更新日期 */
+.art-updated {
   margin-top: 40px;
-  padding: 14px 18px;
-  background: var(--color-bg-subtle);
-  border-left: 3px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--color-text-secondary);
-}
-
-.art-note strong {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--color-text-primary);
 }
 
 .art-back {
