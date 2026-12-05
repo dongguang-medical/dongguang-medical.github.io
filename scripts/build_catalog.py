@@ -1737,13 +1737,13 @@ def build_rental_page(products):
             cards.append(f'''<article class="rental-card{'' if stock else ' is-out'}"{attrs}>
                 <div class="rental-card-title">
                   <h3>{esc(item["name"])}</h3>
-                  <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問<span aria-hidden="true">↗</span></a>
                 </div>
                 {figure}
                 <div class="rental-card-body">
                   <p class="rental-price"><strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}</small></p>
                   <p class="rental-calc">{calc}</p>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
+                  <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問</a>
                 </div>
               </article>''')
         panels.append(f'''<section class="rental-panel" id="{pid}" aria-labelledby="{pid}-title">
