@@ -156,7 +156,7 @@
     <div class="cat-section">
       <div class="cat-container">
         <nav class="cat-breadcrumb" aria-label="麵包屑"><a href="/category/">商品分類</a><span class="cat-bc-sep">›</span><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/">照護耗材</a><span class="cat-bc-sep">›</span><span class="cat-bc-current">消毒與清潔</span></nav>
-        <div class="cat-grid"><a class="cat-card" href="/product/supplies-103/">
+        <div class="cat-grid"><a class="cat-card" href="/product/supplies-103/" data-item-id="supplies-103" data-item-name="派頓 潔康75%酒精液 500ml（乙類成藥）" data-item-brand="" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-103-1.webp" type="image/webp"><img src="/assets/uploads/supplies-103-1.jpg" alt="派頓 潔康75%酒精液 500ml（乙類成藥）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -167,7 +167,7 @@
     <div class="cat-card-price">NT$69</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-49/">
+<a class="cat-card" href="/product/supplies-49/" data-item-id="supplies-49" data-item-name="中化 CCPC 綠的 乾洗手潔手凝露 75% 500ml" data-item-brand="中化 CCPC" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-49-1.webp" type="image/webp"><img src="/assets/uploads/supplies-49-1.jpg" alt="中化 CCPC 綠的 乾洗手潔手凝露 75% 500ml" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -178,7 +178,7 @@
     <div class="cat-card-price">NT$199</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-51/">
+<a class="cat-card" href="/product/supplies-51/" data-item-id="supplies-51" data-item-name="中衛 CSD 酒精棉片 100片入" data-item-brand="中衛 CSD" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-51-1.webp" type="image/webp"><img src="/assets/uploads/supplies-51-1.jpg" alt="中衛 CSD 酒精棉片 100片入" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -189,7 +189,7 @@
     <div class="cat-card-price">NT$54</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-52/">
+<a class="cat-card" href="/product/supplies-52/" data-item-id="supplies-52" data-item-name="恆安 潔淨寧 乾洗手劑(花草香) 500ml" data-item-brand="恆安" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-52-1.webp" type="image/webp"><img src="/assets/uploads/supplies-52-1.jpg" alt="恆安 潔淨寧 乾洗手劑(花草香) 500ml" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -200,7 +200,7 @@
     <div class="cat-card-price">NT$50～250</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-53/">
+<a class="cat-card" href="/product/supplies-53/" data-item-id="supplies-53" data-item-name="康乃馨 Carnation 純水濕紙巾 80抽/包" data-item-brand="康乃馨 Carnation" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-53-1.webp" type="image/webp"><img src="/assets/uploads/supplies-53-1.jpg" alt="康乃馨 Carnation 純水濕紙巾 80抽/包" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -211,7 +211,7 @@
     <div class="cat-card-price">NT$40</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-54/">
+<a class="cat-card" href="/product/supplies-54/" data-item-id="supplies-54" data-item-name="醫強 75%酒精液 500ml（乙類成藥）" data-item-brand="醫強" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-54-1.webp" type="image/webp"><img src="/assets/uploads/supplies-54-1.jpg" alt="醫強 75%酒精液 500ml（乙類成藥）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -334,31 +334,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script src="/assets/js/rag-widget.js?v=072157b677" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>

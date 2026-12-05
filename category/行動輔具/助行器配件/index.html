@@ -156,7 +156,7 @@
     <div class="cat-section">
       <div class="cat-container">
         <nav class="cat-breadcrumb" aria-label="麵包屑"><a href="/category/">商品分類</a><span class="cat-bc-sep">›</span><a href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">行動輔具</a><span class="cat-bc-sep">›</span><span class="cat-bc-current">助行器配件</span></nav>
-        <div class="cat-grid"><a class="cat-card" href="/product/mobility-49/">
+        <div class="cat-grid"><a class="cat-card" href="/product/mobility-49/" data-item-id="mobility-49" data-item-name="四爪拐杖防滑腳墊" data-item-brand="" data-item-category="行動輔具">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/mobility-49-1.webp" type="image/webp"><img src="/assets/uploads/mobility-49-1.jpg" alt="四爪拐杖防滑腳墊" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -167,7 +167,7 @@
     <div class="cat-card-price">NT$245</div>
   </div>
 </a>
-<a class="cat-card" href="/product/mobility-50/">
+<a class="cat-card" href="/product/mobility-50/" data-item-id="mobility-50" data-item-name="拐杖腳墊腳套 通用型" data-item-brand="" data-item-category="行動輔具">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/mobility-50-1.webp" type="image/webp"><img src="/assets/uploads/mobility-50-1.jpg" alt="拐杖腳墊腳套 通用型" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -290,31 +290,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script src="/assets/js/rag-widget.js?v=072157b677" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>

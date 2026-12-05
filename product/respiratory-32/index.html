@@ -199,7 +199,7 @@
             
             <p class="cat-photo-note">圖片僅供參考，實品請依門市現場為主</p>
           </div>
-          <div class="cat-product-info">
+          <div class="cat-product-info" data-item-id="respiratory-32" data-item-name="三花 華新 抽痰包 50入（滅菌）附無菌手套" data-item-brand="三花 華新" data-item-category="呼吸照護">
             <h1>三花 華新 抽痰包 50入（滅菌）附無菌手套</h1>
             <p class="cat-product-brand">品牌：<a href="/brand/%E4%B8%89%E8%8A%B1/"><strong>三花 華新</strong></a></p>
             <div class="cat-product-price">NT$239～250</div>
@@ -241,7 +241,7 @@
         <section class="cat-related">
           <h2>呼吸照護・其他商品</h2>
           <div class="cat-grid">
-<a class="cat-card" href="/product/respiratory-22/">
+<a class="cat-card" href="/product/respiratory-22/" data-item-id="respiratory-22" data-item-name="邁康 手動洗鼻器 附大小鼻頭" data-item-brand="邁康" data-item-category="呼吸照護">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/respiratory-22-1.webp" type="image/webp"><img src="/assets/uploads/respiratory-22-1.jpg" alt="邁康 手動洗鼻器 附大小鼻頭" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -252,7 +252,7 @@
     <div class="cat-card-price">NT$350</div>
   </div>
 </a>
-<a class="cat-card" href="/product/respiratory-33/">
+<a class="cat-card" href="/product/respiratory-33/" data-item-id="respiratory-33" data-item-name="三樂事 Sunlus 熊貝比電動吸鼻器" data-item-brand="三樂事 Sunlus" data-item-category="呼吸照護">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/respiratory-33-1.webp" type="image/webp"><img src="/assets/uploads/respiratory-33-1.jpg" alt="三樂事 Sunlus 熊貝比電動吸鼻器" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -263,7 +263,7 @@
     <div class="cat-card-price">NT$2,380</div>
   </div>
 </a>
-<a class="cat-card" href="/product/respiratory-34/">
+<a class="cat-card" href="/product/respiratory-34/" data-item-id="respiratory-34" data-item-name="新豐 醫友 抽痰包 100條/包" data-item-brand="新豐" data-item-category="呼吸照護">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/respiratory-34-1.webp" type="image/webp"><img src="/assets/uploads/respiratory-34-1.jpg" alt="新豐 醫友 抽痰包 100條/包" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -274,7 +274,7 @@
     <div class="cat-card-price">NT$490～520</div>
   </div>
 </a>
-<a class="cat-card" href="/product/respiratory-35/">
+<a class="cat-card" href="/product/respiratory-35/" data-item-id="respiratory-35" data-item-name="雃博 APEX 抽痰杯 800cc" data-item-brand="雃博 APEX" data-item-category="呼吸照護">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/respiratory-35-1.webp" type="image/webp"><img src="/assets/uploads/respiratory-35-1.jpg" alt="雃博 APEX 抽痰杯 800cc" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -400,31 +400,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script>
     (function () {
       var main = document.getElementById('cat-gallery-img');

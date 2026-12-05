@@ -156,7 +156,7 @@
     <div class="cat-section">
       <div class="cat-container">
         <nav class="cat-breadcrumb" aria-label="麵包屑"><a href="/category/">商品分類</a><span class="cat-bc-sep">›</span><a href="/category/%E5%85%B6%E4%BB%96/">其他</a><span class="cat-bc-sep">›</span><span class="cat-bc-current">居家生活用品</span></nav>
-        <div class="cat-grid"><a class="cat-card" href="/product/misc-24/">
+        <div class="cat-grid"><a class="cat-card" href="/product/misc-24/" data-item-id="misc-24" data-item-name="芬蒂思 舒眠不透光眼罩" data-item-brand="芬蒂思" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-24-1.webp" type="image/webp"><img src="/assets/uploads/misc-24-1.jpg" alt="芬蒂思 舒眠不透光眼罩" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -167,7 +167,7 @@
     <div class="cat-card-price">NT$59</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-25/">
+<a class="cat-card" href="/product/misc-25/" data-item-id="misc-25" data-item-name="養根命 艾條溫灸棒" data-item-brand="" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-25-1.webp" type="image/webp"><img src="/assets/uploads/misc-25-1.jpg" alt="養根命 艾條溫灸棒" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -178,7 +178,7 @@
     <div class="cat-card-price">NT$150～200</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-34/">
+<a class="cat-card" href="/product/misc-34/" data-item-id="misc-34" data-item-name="瑞豐 白凡士林400g" data-item-brand="瑞豐" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-34-1.webp" type="image/webp"><img src="/assets/uploads/misc-34-1.jpg" alt="瑞豐 白凡士林400g" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -189,7 +189,7 @@
     <div class="cat-card-price">NT$119</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-35/">
+<a class="cat-card" href="/product/misc-35/" data-item-id="misc-35" data-item-name="芬蒂思 舒眠空氣壓縮枕" data-item-brand="芬蒂思" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-35-1.webp" type="image/webp"><img src="/assets/uploads/misc-35-1.jpg" alt="芬蒂思 舒眠空氣壓縮枕" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -200,7 +200,7 @@
     <div class="cat-card-price">NT$69</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-36/">
+<a class="cat-card" href="/product/misc-36/" data-item-id="misc-36" data-item-name="Yasco 生理沖洗瓶 陰道灌洗器 (未滅菌)" data-item-brand="Yasco" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-36-1.webp" type="image/webp"><img src="/assets/uploads/misc-36-1.jpg" alt="Yasco 生理沖洗瓶 陰道灌洗器 (未滅菌)" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -211,7 +211,7 @@
     <div class="cat-card-price">NT$49</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-8/">
+<a class="cat-card" href="/product/misc-8/" data-item-id="misc-8" data-item-name="SOHO BACK 舒活透氣雙背墊" data-item-brand="SOHO BACK" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-8-1.webp" type="image/webp"><img src="/assets/uploads/misc-8-1.jpg" alt="SOHO BACK 舒活透氣雙背墊" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -222,7 +222,7 @@
     <div class="cat-card-price">NT$275～1,250</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-nrr33/">
+<a class="cat-card" href="/product/misc-nrr33/" data-item-id="misc-nrr33" data-item-name="邁康 KATO NRR33 防音耳塞" data-item-brand="邁康" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-nrr33-1.webp" type="image/webp"><img src="/assets/uploads/misc-nrr33-1.jpg" alt="邁康 KATO NRR33 防音耳塞" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -345,31 +345,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script src="/assets/js/rag-widget.js?v=072157b677" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>

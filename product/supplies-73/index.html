@@ -207,7 +207,7 @@
             
             <p class="cat-photo-note">圖片僅供參考，實品請依門市現場為主</p>
           </div>
-          <div class="cat-product-info">
+          <div class="cat-product-info" data-item-id="supplies-73" data-item-name="佑合 不織布紗布墊 200片 2x2／3x3／4x4" data-item-brand="佑合" data-item-category="照護耗材">
             <h1>佑合 不織布紗布墊 200片 2x2／3x3／4x4</h1>
             <p class="cat-product-brand">品牌：<a href="/brand/%E4%BD%91%E5%90%88/"><strong>佑合</strong></a></p>
             <div class="cat-product-price">NT$45～125</div>
@@ -249,7 +249,7 @@
         <section class="cat-related">
           <h2>照護耗材・其他商品</h2>
           <div class="cat-grid">
-<a class="cat-card" href="/product/supplies-100/">
+<a class="cat-card" href="/product/supplies-100/" data-item-id="supplies-100" data-item-name="大王 attento 透氣舒適復健褲 M／L" data-item-brand="大王 attento" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-100-1.webp" type="image/webp"><img src="/assets/uploads/supplies-100-1.jpg" alt="大王 attento 透氣舒適復健褲 M／L" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -260,7 +260,7 @@
     <div class="cat-card-price">NT$239</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-101/">
+<a class="cat-card" href="/product/supplies-101/" data-item-id="supplies-101" data-item-name="安適康 AnsCare 皙佳疤痕護理矽凝膠 7g／15g" data-item-brand="安適康 AnsCare" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-101-1.webp" type="image/webp"><img src="/assets/uploads/supplies-101-1.jpg" alt="安適康 AnsCare 皙佳疤痕護理矽凝膠 7g／15g" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -271,7 +271,7 @@
     <div class="cat-card-price">NT$960～1,760</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-102/">
+<a class="cat-card" href="/product/supplies-102/" data-item-id="supplies-102" data-item-name="明傑 採血針 200入/盒（滅菌）" data-item-brand="" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-102-1.webp" type="image/webp"><img src="/assets/uploads/supplies-102-1.jpg" alt="明傑 採血針 200入/盒（滅菌）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -282,7 +282,7 @@
     <div class="cat-card-price">NT$175</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-103/">
+<a class="cat-card" href="/product/supplies-103/" data-item-id="supplies-103" data-item-name="派頓 潔康75%酒精液 500ml（乙類成藥）" data-item-brand="" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-103-1.webp" type="image/webp"><img src="/assets/uploads/supplies-103-1.jpg" alt="派頓 潔康75%酒精液 500ml（乙類成藥）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -408,31 +408,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script>
     (function () {
       var main = document.getElementById('cat-gallery-img');

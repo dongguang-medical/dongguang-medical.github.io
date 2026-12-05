@@ -179,7 +179,7 @@
             
             <p class="cat-photo-note">圖片僅供參考，實品請依門市現場為主</p>
           </div>
-          <div class="cat-product-info">
+          <div class="cat-product-info" data-item-id="rehab-eb-501" data-item-name="愛民 I-M EB-501 產後束腹帶（寬版）" data-item-brand="愛民 I-M" data-item-category="復健理療">
             <h1>愛民 I-M EB-501 產後束腹帶（寬版）</h1>
             <p class="cat-product-brand">品牌：<a href="/brand/%E6%84%9B%E6%B0%91/"><strong>愛民 I-M</strong></a></p>
             <div class="cat-product-price">NT$300</div>
@@ -217,7 +217,7 @@
         <section class="cat-related">
           <h2>復健理療・其他商品</h2>
           <div class="cat-grid">
-<a class="cat-card" href="/product/rehab-12/">
+<a class="cat-card" href="/product/rehab-12/" data-item-id="rehab-12" data-item-name="達摩 易筋伸展拉筋板" data-item-brand="達摩" data-item-category="復健理療">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/rehab-12-1.webp" type="image/webp"><img src="/assets/uploads/rehab-12-1.jpg" alt="達摩 易筋伸展拉筋板" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -228,7 +228,7 @@
     <div class="cat-card-price">NT$1,790</div>
   </div>
 </a>
-<a class="cat-card" href="/product/rehab-22/">
+<a class="cat-card" href="/product/rehab-22/" data-item-id="rehab-22" data-item-name="舒摩 SUMO 濕熱敷墊" data-item-brand="舒摩 SUMO" data-item-category="復健理療">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/rehab-22-1.webp" type="image/webp"><img src="/assets/uploads/rehab-22-1.jpg" alt="舒摩 SUMO 濕熱敷墊" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -239,7 +239,7 @@
     <div class="cat-card-price">NT$1,100～1,350</div>
   </div>
 </a>
-<a class="cat-card" href="/product/rehab-28/">
+<a class="cat-card" href="/product/rehab-28/" data-item-id="rehab-28" data-item-name="護多樂 FUTURO 拉繩式拇指支撐護腕" data-item-brand="護多樂 FUTURO" data-item-category="復健理療">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/rehab-28-1.webp" type="image/webp"><img src="/assets/uploads/rehab-28-1.jpg" alt="護多樂 FUTURO 拉繩式拇指支撐護腕" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -250,7 +250,7 @@
     <div class="cat-card-price">NT$925</div>
   </div>
 </a>
-<a class="cat-card" href="/product/rehab-29/">
+<a class="cat-card" href="/product/rehab-29/" data-item-id="rehab-29" data-item-name="水煮式熱敷墊 背部／頸部／腰部" data-item-brand="" data-item-category="復健理療">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/rehab-29-1.webp" type="image/webp"><img src="/assets/uploads/rehab-29-1.jpg" alt="水煮式熱敷墊 背部／頸部／腰部" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -376,31 +376,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script>
     (function () {
       var main = document.getElementById('cat-gallery-img');

@@ -870,32 +870,11 @@ RAG_WIDGET_TAG = (
 )
 
 
-GA_EVENTS_JS = """  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\\.me|lin\\.ee)/i, 'line_click'],
-        [/shopee\\./i, 'shopee_click'],
-        [/(maps\\.app\\.goo\\.gl|google\\.[a-z.]+\\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
-"""
+GA_EVENTS_JS = (
+    '  <script src="/assets/js/analytics.js?v='
+    + _content_hash(["assets/js/analytics.js"])
+    + '" defer></script>\n'
+)
 
 
 def render_page(*, title, description, path, og_type, og_image, jsonld,
@@ -1042,6 +1021,14 @@ def thumb_path(img_path):
     return f"/assets/thumbs/{name}" if (ROOT / "assets" / "thumbs" / name).is_file() else None
 
 
+def analytics_item_attrs(product):
+    """Stable product metadata shared by cards and product detail tracking."""
+    return " ".join(f'data-item-{key}="{esc(str(value))}"' for key, value in (
+        ("id", product["slug"]), ("name", product["name"]),
+        ("brand", product["brand"]), ("category", product["category"]),
+    ))
+
+
 def product_card(product):
     pills = badge_spans(product)
     badges = f'<div class="cat-tags">{"".join(pills)}</div>' if pills else ""
@@ -1055,7 +1042,7 @@ def product_card(product):
            f'loading="lazy" decoding="async" width="400" height="300">')
     photo = (f'<picture><source srcset="{thumb}" type="image/webp">{img}</picture>'
              if thumb else img)
-    return f"""<a class="cat-card" href="{product['url']}">
+    return f"""<a class="cat-card" href="{product['url']}" {analytics_item_attrs(product)}>
   <div class="cat-card-photo">
     {photo}
   </div>
@@ -1098,7 +1085,9 @@ CATALOG_SEARCH_JS = """  <script>
         if ((p.subsidy || []).length) {
           badges += '<span class="cat-badge cat-badge-subsidy">可申請補助</span>';
         }
-        return '<a class="cat-card" href="' + esc(p.url) + '">'
+        return '<a class="cat-card" href="' + esc(p.url) + '" data-item-id="' + esc(decodeURIComponent(p.url.split('/')[2]))
+          + '" data-item-name="' + esc(p.name) + '" data-item-brand="' + esc(p.brand || '')
+          + '" data-item-category="' + esc(p.category || '') + '">'
           + '<div class="cat-card-photo"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" width="400" height="300"></div>'
           + '<div class="cat-card-body"><h3>' + esc(p.name) + '</h3>'
           + (p.brand ? '<div class="cat-card-brand">' + esc(p.brand) + '</div>' : '')
@@ -2247,7 +2236,7 @@ def build_product_pages(products):
             {thumbs}
             <p class="cat-photo-note">圖片僅供參考，實品請依門市現場為主</p>
           </div>
-          <div class="cat-product-info">
+          <div class="cat-product-info" {analytics_item_attrs(product)}>
             <h1>{esc(product['name'])}</h1>
             {brand_html}
             {price_html(product, big=True)}
@@ -2989,8 +2978,10 @@ def sync_about_chrome():
     else:
         text = text.replace("<title>", GA_TAG.strip() + "\n  <title>", 1)
 
-    if "PATTERNS[i][0].test(href)" not in text:
-        text = text.replace("</body>", GA_EVENTS_JS.rstrip() + "\n</body>", 1)
+    # Replace the legacy inline tracker and any previous shared script exactly once.
+    text = re.sub(r'<script>\s*// GA4.*?</script>\s*', "", text, flags=re.S)
+    text = re.sub(r'  <script src="/assets/js/analytics\.js[^>]*></script>\n', "", text)
+    text = text.replace("</body>", GA_EVENTS_JS + "</body>", 1)
 
     # 問答懸浮球：已存在就換成最新版本號，沒有就加在 </body> 前
     text = re.sub(r'  <script src="/assets/js/rag-widget\.js[^>]*></script>\n', "", text)

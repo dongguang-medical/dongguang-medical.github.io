@@ -156,7 +156,7 @@
     <div class="cat-section">
       <div class="cat-container">
         <nav class="cat-breadcrumb" aria-label="麵包屑"><a href="/category/">商品分類</a><span class="cat-bc-sep">›</span><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/">照護耗材</a><span class="cat-bc-sep">›</span><span class="cat-bc-current">血糖試紙與採血針</span></nav>
-        <div class="cat-grid"><a class="cat-card" href="/product/supplies-102/">
+        <div class="cat-grid"><a class="cat-card" href="/product/supplies-102/" data-item-id="supplies-102" data-item-name="明傑 採血針 200入/盒（滅菌）" data-item-brand="" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-102-1.webp" type="image/webp"><img src="/assets/uploads/supplies-102-1.jpg" alt="明傑 採血針 200入/盒（滅菌）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -167,7 +167,7 @@
     <div class="cat-card-price">NT$175</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-45/">
+<a class="cat-card" href="/product/supplies-45/" data-item-id="supplies-45" data-item-name="優美 UMED 採血針 200入/盒（滅菌）" data-item-brand="優美" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-45-1.webp" type="image/webp"><img src="/assets/uploads/supplies-45-1.jpg" alt="優美 UMED 採血針 200入/盒（滅菌）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -178,7 +178,7 @@
     <div class="cat-card-price">NT$164</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-89/">
+<a class="cat-card" href="/product/supplies-89/" data-item-id="supplies-89" data-item-name="瑞特 採血筆（血糖機通用型）" data-item-brand="瑞特" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-89-1.webp" type="image/webp"><img src="/assets/uploads/supplies-89-1.jpg" alt="瑞特 採血筆（血糖機通用型）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -189,7 +189,7 @@
     <div class="cat-card-price">NT$245～850</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-90/">
+<a class="cat-card" href="/product/supplies-90/" data-item-id="supplies-90" data-item-name="富廣 無痛採血針 30G 50支/盒" data-item-brand="富廣" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-90-1.webp" type="image/webp"><img src="/assets/uploads/supplies-90-1.jpg" alt="富廣 無痛採血針 30G 50支/盒" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -200,7 +200,7 @@
     <div class="cat-card-price">NT$219</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-91/">
+<a class="cat-card" href="/product/supplies-91/" data-item-id="supplies-91" data-item-name="宜瑪氏 EasyMax 專業型採血筆" data-item-brand="宜瑪氏 EasyMax" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-91-1.webp" type="image/webp"><img src="/assets/uploads/supplies-91-1.jpg" alt="宜瑪氏 EasyMax 專業型採血筆" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -211,7 +211,7 @@
     <div class="cat-card-price">NT$199～990</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-92/">
+<a class="cat-card" href="/product/supplies-92/" data-item-id="supplies-92" data-item-name="瑞特 採血針(50支/盒)" data-item-brand="瑞特" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-92-1.webp" type="image/webp"><img src="/assets/uploads/supplies-92-1.jpg" alt="瑞特 採血針(50支/盒)" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -222,7 +222,7 @@
     <div class="cat-card-price">NT$59</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-93/">
+<a class="cat-card" href="/product/supplies-93/" data-item-id="supplies-93" data-item-name="富廣 採血針 (滅菌)" data-item-brand="富廣" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-93-1.webp" type="image/webp"><img src="/assets/uploads/supplies-93-1.jpg" alt="富廣 採血針 (滅菌)" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -345,31 +345,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script src="/assets/js/rag-widget.js?v=072157b677" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>

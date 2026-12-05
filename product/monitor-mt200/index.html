@@ -179,7 +179,7 @@
             
             <p class="cat-photo-note">圖片僅供參考，實品請依門市現場為主</p>
           </div>
-          <div class="cat-product-info">
+          <div class="cat-product-info" data-item-id="monitor-mt200" data-item-name="百略 microlife MT200 電子體溫計" data-item-brand="百略 microlife" data-item-category="健康量測">
             <h1>百略 microlife MT200 電子體溫計</h1>
             <p class="cat-product-brand">品牌：<a href="/brand/%E7%99%BE%E7%95%A5/"><strong>百略 microlife</strong></a></p>
             <div class="cat-product-price">NT$280</div>
@@ -225,7 +225,7 @@
         <section class="cat-related">
           <h2>健康量測・其他商品</h2>
           <div class="cat-grid">
-<a class="cat-card" href="/product/monitor-20/">
+<a class="cat-card" href="/product/monitor-20/" data-item-id="monitor-20" data-item-name="日本精密 NISSEI 血壓計變壓器" data-item-brand="日本精密 NISSEI" data-item-category="健康量測">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/monitor-20-1.webp" type="image/webp"><img src="/assets/uploads/monitor-20-1.jpg" alt="日本精密 NISSEI 血壓計變壓器" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -236,7 +236,7 @@
     <div class="cat-card-price">NT$250</div>
   </div>
 </a>
-<a class="cat-card" href="/product/monitor-21/">
+<a class="cat-card" href="/product/monitor-21/" data-item-id="monitor-21" data-item-name="血壓計壓脈帶專用接頭 歐姆龍／日本精密適用" data-item-brand="" data-item-category="健康量測">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/monitor-21-1.webp" type="image/webp"><img src="/assets/uploads/monitor-21-1.jpg" alt="血壓計壓脈帶專用接頭 歐姆龍／日本精密適用" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -247,7 +247,7 @@
     <div class="cat-card-price">NT$80～180</div>
   </div>
 </a>
-<a class="cat-card" href="/product/monitor-3/">
+<a class="cat-card" href="/product/monitor-3/" data-item-id="monitor-3" data-item-name="歐姆龍 OMRON 血壓計交流變壓器" data-item-brand="歐姆龍 OMRON" data-item-category="健康量測">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/monitor-3-1.webp" type="image/webp"><img src="/assets/uploads/monitor-3-1.jpg" alt="歐姆龍 OMRON 血壓計交流變壓器" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -258,7 +258,7 @@
     <div class="cat-card-price">NT$480</div>
   </div>
 </a>
-<a class="cat-card" href="/product/monitor-hbf-217/">
+<a class="cat-card" href="/product/monitor-hbf-217/" data-item-id="monitor-hbf-217" data-item-name="歐姆龍 OMRON HBF-217 體脂計" data-item-brand="歐姆龍 OMRON" data-item-category="健康量測">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/monitor-hbf-217-1.webp" type="image/webp"><img src="/assets/uploads/monitor-hbf-217-1.jpg" alt="歐姆龍 OMRON HBF-217 體脂計" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -384,31 +384,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script>
     (function () {
       var main = document.getElementById('cat-gallery-img');

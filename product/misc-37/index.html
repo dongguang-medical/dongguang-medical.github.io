@@ -175,7 +175,7 @@
             
             <p class="cat-photo-note">圖片僅供參考，實品請依門市現場為主</p>
           </div>
-          <div class="cat-product-info">
+          <div class="cat-product-info" data-item-id="misc-37" data-item-name="瑞玉 木製壓舌板（未滅菌）" data-item-brand="" data-item-category="其他">
             <h1>瑞玉 木製壓舌板（未滅菌）</h1>
             
             <div class="cat-product-price">NT$35</div>
@@ -213,7 +213,7 @@
         <section class="cat-related">
           <h2>其他・其他商品</h2>
           <div class="cat-grid">
-<a class="cat-card" href="/product/misc-23/">
+<a class="cat-card" href="/product/misc-23/" data-item-id="misc-23" data-item-name="斯巴 洗眼器" data-item-brand="" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-23-1.webp" type="image/webp"><img src="/assets/uploads/misc-23-1.jpg" alt="斯巴 洗眼器" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -224,7 +224,7 @@
     <div class="cat-card-price">NT$123</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-24/">
+<a class="cat-card" href="/product/misc-24/" data-item-id="misc-24" data-item-name="芬蒂思 舒眠不透光眼罩" data-item-brand="芬蒂思" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-24-1.webp" type="image/webp"><img src="/assets/uploads/misc-24-1.jpg" alt="芬蒂思 舒眠不透光眼罩" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -235,7 +235,7 @@
     <div class="cat-card-price">NT$59</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-25/">
+<a class="cat-card" href="/product/misc-25/" data-item-id="misc-25" data-item-name="養根命 艾條溫灸棒" data-item-brand="" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-25-1.webp" type="image/webp"><img src="/assets/uploads/misc-25-1.jpg" alt="養根命 艾條溫灸棒" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -246,7 +246,7 @@
     <div class="cat-card-price">NT$150～200</div>
   </div>
 </a>
-<a class="cat-card" href="/product/misc-26/">
+<a class="cat-card" href="/product/misc-26/" data-item-id="misc-26" data-item-name="精國 Spirit 雙面聽診器（未滅菌）" data-item-brand="精國" data-item-category="其他">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/misc-26-1.webp" type="image/webp"><img src="/assets/uploads/misc-26-1.jpg" alt="精國 Spirit 雙面聽診器（未滅菌）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -372,31 +372,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script>
     (function () {
       var main = document.getElementById('cat-gallery-img');

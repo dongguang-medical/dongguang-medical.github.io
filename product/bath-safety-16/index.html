@@ -175,7 +175,7 @@
             
             <p class="cat-photo-note">圖片僅供參考，實品請依門市現場為主</p>
           </div>
-          <div class="cat-product-info">
+          <div class="cat-product-info" data-item-id="bath-safety-16" data-item-name="不鏽鋼洗澡便器椅 四輪固定式" data-item-brand="" data-item-category="衛浴與居家安全">
             <h1>不鏽鋼洗澡便器椅 四輪固定式</h1>
             
             <div class="cat-product-price">NT$5,500</div>
@@ -220,7 +220,7 @@ C：可直接移至家用馬桶上方使用</p>
         <section class="cat-related">
           <h2>衛浴與居家安全・其他商品</h2>
           <div class="cat-grid">
-<a class="cat-card" href="/product/bath-safety-10/">
+<a class="cat-card" href="/product/bath-safety-10/" data-item-id="bath-safety-10" data-item-name="均佳 便盆椅坐墊" data-item-brand="均佳" data-item-category="衛浴與居家安全">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/bath-safety-10-1.webp" type="image/webp"><img src="/assets/uploads/bath-safety-10-1.jpg" alt="均佳 便盆椅坐墊" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -231,7 +231,7 @@ C：可直接移至家用馬桶上方使用</p>
     <div class="cat-card-price">NT$450～630</div>
   </div>
 </a>
-<a class="cat-card" href="/product/bath-safety-17/">
+<a class="cat-card" href="/product/bath-safety-17/" data-item-id="bath-safety-17" data-item-name="萊潔 舒適坐浴盆組（未滅菌）" data-item-brand="萊潔" data-item-category="衛浴與居家安全">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/bath-safety-17-1.webp" type="image/webp"><img src="/assets/uploads/bath-safety-17-1.jpg" alt="萊潔 舒適坐浴盆組（未滅菌）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -242,7 +242,7 @@ C：可直接移至家用馬桶上方使用</p>
     <div class="cat-card-price">NT$479</div>
   </div>
 </a>
-<a class="cat-card" href="/product/bath-safety-18/">
+<a class="cat-card" href="/product/bath-safety-18/" data-item-id="bath-safety-18" data-item-name="充氣式洗頭槽" data-item-brand="" data-item-category="衛浴與居家安全">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/bath-safety-18-1.webp" type="image/webp"><img src="/assets/uploads/bath-safety-18-1.jpg" alt="充氣式洗頭槽" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -253,7 +253,7 @@ C：可直接移至家用馬桶上方使用</p>
     <div class="cat-card-price">NT$950</div>
   </div>
 </a>
-<a class="cat-card" href="/product/bath-safety-4/">
+<a class="cat-card" href="/product/bath-safety-4/" data-item-id="bath-safety-4" data-item-name="富士康 FZK 加大防水洗頭帽" data-item-brand="富士康" data-item-category="衛浴與居家安全">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/bath-safety-4-1.webp" type="image/webp"><img src="/assets/uploads/bath-safety-4-1.jpg" alt="富士康 FZK 加大防水洗頭帽" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -379,31 +379,7 @@ C：可直接移至家用馬桶上方使用</p>
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script>
     (function () {
       var main = document.getElementById('cat-gallery-img');

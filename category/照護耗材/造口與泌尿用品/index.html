@@ -156,7 +156,7 @@
     <div class="cat-section">
       <div class="cat-container">
         <nav class="cat-breadcrumb" aria-label="麵包屑"><a href="/category/">商品分類</a><span class="cat-bc-sep">›</span><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/">照護耗材</a><span class="cat-bc-sep">›</span><span class="cat-bc-current">造口與泌尿用品</span></nav>
-        <div class="cat-grid"><a class="cat-card" href="/product/supplies-94/">
+        <div class="cat-grid"><a class="cat-card" href="/product/supplies-94/" data-item-id="supplies-94" data-item-name="愛樂康 ALCARE C100 造口袋（封口／未滅菌）" data-item-brand="愛樂康 ALCARE" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-94-1.webp" type="image/webp"><img src="/assets/uploads/supplies-94-1.jpg" alt="愛樂康 ALCARE C100 造口袋（封口／未滅菌）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -167,7 +167,7 @@
     <div class="cat-card-price">NT$499</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-95/">
+<a class="cat-card" href="/product/supplies-95/" data-item-id="supplies-95" data-item-name="愛樂康 ALCARE G100 造口袋（開口／未滅菌）" data-item-brand="愛樂康 ALCARE" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-95-1.webp" type="image/webp"><img src="/assets/uploads/supplies-95-1.jpg" alt="愛樂康 ALCARE G100 造口袋（開口／未滅菌）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -178,7 +178,7 @@
     <div class="cat-card-price">NT$499</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-96/">
+<a class="cat-card" href="/product/supplies-96/" data-item-id="supplies-96" data-item-name="愛樂康 ALCARE Pospack 萬用造口袋 10入/盒" data-item-brand="愛樂康 ALCARE" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-96-1.webp" type="image/webp"><img src="/assets/uploads/supplies-96-1.jpg" alt="愛樂康 ALCARE Pospack 萬用造口袋 10入/盒" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -189,7 +189,7 @@
     <div class="cat-card-price">NT$420～1,049</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-97/">
+<a class="cat-card" href="/product/supplies-97/" data-item-id="supplies-97" data-item-name="車用應急尿袋 無臭密封" data-item-brand="" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-97-1.webp" type="image/webp"><img src="/assets/uploads/supplies-97-1.jpg" alt="車用應急尿袋 無臭密封" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -200,7 +200,7 @@
     <div class="cat-card-price">NT$55</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-98/">
+<a class="cat-card" href="/product/supplies-98/" data-item-id="supplies-98" data-item-name="綠十字 男用泌尿套（未滅菌）" data-item-brand="綠十字" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-98-1.webp" type="image/webp"><img src="/assets/uploads/supplies-98-1.jpg" alt="綠十字 男用泌尿套（未滅菌）" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -211,7 +211,7 @@
     <div class="cat-card-price">NT$40</div>
   </div>
 </a>
-<a class="cat-card" href="/product/supplies-99/">
+<a class="cat-card" href="/product/supplies-99/" data-item-id="supplies-99" data-item-name="尿袋束套固定帶 12入/包" data-item-brand="" data-item-category="照護耗材">
   <div class="cat-card-photo">
     <picture><source srcset="/assets/thumbs/supplies-99-1.webp" type="image/webp"><img src="/assets/uploads/supplies-99-1.jpg" alt="尿袋束套固定帶 12入/包" loading="lazy" decoding="async" width="400" height="300"></picture>
   </div>
@@ -334,31 +334,7 @@
       lastScrollY = y;
     }, { passive: true });
   </script>
-  <script>
-    // GA4 的加強型評估會自動記錄外部連結點擊，但 tel: 不算外部連結、不會被
-    // 記錄——而撥電話正是本站最主要的成交動作，所以在這裡自己送。
-    (function () {
-      var PATTERNS = [
-        [/^tel:/i, 'phone_call'],
-        [/(line\.me|lin\.ee)/i, 'line_click'],
-        [/shopee\./i, 'shopee_click'],
-        [/(maps\.app\.goo\.gl|google\.[a-z.]+\/maps)/i, 'map_click']
-      ];
-      var h1 = document.querySelector('h1');
-      var pageName = (h1 ? h1.textContent : document.title).trim();
-      document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof gtag !== 'function') return;
-        var href = a.getAttribute('href') || '';
-        for (var i = 0; i < PATTERNS.length; i++) {
-          if (PATTERNS[i][0].test(href)) {
-            gtag('event', PATTERNS[i][1], { page_name: pageName });
-            return;
-          }
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
   <script src="/assets/js/rag-widget.js?v=072157b677" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>
