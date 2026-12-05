@@ -1777,7 +1777,6 @@ def build_rental_page(products):
     """獨立租賃價目表，不混用販售商品的價格與 rentable 標記。"""
     rental_data = json.loads((ROOT / "content/rental.json").read_text(encoding="utf-8"))
     items = rental_data["items"]
-    stock_is_demo = bool(rental_data.get("stock_is_demo"))
     icons = {
         "行動輔具": '<circle cx="14" cy="4" r="2"/><path d="M13 8v7h7l3 6M13 10h6M10 12a7 7 0 1 0 7 8"/>',
         "步行輔具": '<path d="M7 21 9 4h8l2 17M8 12h10M6 21h3m9 0h3M9 7h8"/>',
@@ -1861,7 +1860,7 @@ def build_rental_page(products):
     id_opts = '<option value="0" data-pct="">全額自費（未申請長照）</option>' + "".join(
         f'<option value="{k}" data-pct="{pct}">{who}（補助{100 - pct}%）</option>' for k, who, pct in identities)
     id_list = "".join(f"<li>{who}：補助 {100 - pct}%（自付 {pct}%）</li>" for k, who, pct in reversed(identities))
-    footnote = "圖片" + ("與庫存" if stock_is_demo else "") + "為示意，租期、配件與運送費用請洽門市確認。"
+    footnote = "圖片為示意，租期、配件與運送費用請洽門市確認。"
     bc = [("首頁", "/"), ("租賃專區", None)]
     main = f"""    <div class="cat-section rental-page">
       <div class="cat-container">
