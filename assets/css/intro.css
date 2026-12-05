@@ -78,7 +78,7 @@
 }
 
 .intro-infobar-hours {
-  color: rgba(255,255,255,0.78);
+  color: #fff; /* 與資訊列其他項目（連結）同色 */
 }
 
 .intro-logo {
