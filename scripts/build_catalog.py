@@ -2342,7 +2342,6 @@ def build_articles_page(articles):
         og_type="website",
         og_image=f"{BASE_URL}/{LOGO}",
         jsonld=jsonld,
-        body_class="page-bg-warm",
         main_html=main,
     )
     out = ROOT / "articles" / "index.html"
@@ -2522,7 +2521,6 @@ def build_article_pages(articles, products):
             og_type="article",
             og_image=og_image,
             jsonld=jsonld,
-            body_class="page-bg-warm",
             main_html=main,
             extra_js=ARTICLE_JS,
         )
