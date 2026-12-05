@@ -354,8 +354,9 @@ collections:
         name: cover
         widget: image
         required: false
-        # 列表卡片的封面固定 4:3 置中裁切（catalog.css 的 .art-card-cover），尺寸建議照這個比例
-        hint: 建議尺寸 1200 × 900（橫式 4:3），500KB 以內。
+        # 列表卡片的封面固定 4:3 置中裁切（catalog.css 的 .art-card-cover），尺寸建議照這個比例；
+        # 夠橫的封面（產生器的 ARTICLE_COVER_MIN_RATIO）也會放在文章頁標題上方
+        hint: 建議尺寸 1200 × 900（橫式 4:3），500KB 以內。橫式照片才會顯示在文章頁標題上方，正方形或直式只用在列表。
 
       - label: 摘要
         name: summary
@@ -377,19 +378,6 @@ collections:
         value_field: "{{slug}}"
         multiple: true
         required: false
-
-      # 文章頁標題下方的署名。撰文空白時顯示「東光醫療器材 編輯部」；審閱空白時不顯示
-      - label: 撰文
-        name: author
-        widget: string
-        required: false
-        hint: 空白時顯示「東光醫療器材 編輯部」。
-
-      - label: 審閱
-        name: reviewer
-        widget: string
-        required: false
-        hint: 有請醫護或治療師看過才填，照實寫姓名與資格，例如「王小明 物理治療師」；沒有就留空。
 
       - label: 發布
         name: published

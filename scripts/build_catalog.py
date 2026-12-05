@@ -28,10 +28,9 @@ frontmatter 欄位契約（與內容編輯流程共用，勿任意更改）：
 文章 frontmatter（content/articles/<slug>.md，內文為 Markdown）：
   title(必填)、cover(封面圖路徑：列表卡片、分享縮圖與文章頁標題下方的大圖)、
   summary(列表與搜尋結果的摘要，空白時取內文開頭)、
-  related_products(相關商品的代碼清單，即 content/products/ 的檔名)、
-  author(撰文者，空白時為 ARTICLE_AUTHOR_DEFAULT)、reviewer(審閱者與資格，空白時不顯示)、
-  published(預設 true)。
-  內文最後一段若是「封面照片來源：…」，文章頁會在標題下方放封面大圖，並把這行移到圖下當圖說（原稿不用改）。
+  related_products(相關商品的代碼清單，即 content/products/ 的檔名)、published(預設 true)。
+  封面夠橫（ARTICLE_COVER_MIN_RATIO）時文章頁標題上方會放封面大圖；內文最後一段若是
+  「封面照片來源：…」，會一併移到圖下當圖說（原稿不用改）。
   沒有日期欄位：建立日期（排序）與最後更新日期（顯示）都由 git 紀錄算出，見 git_dates()
 """
 
@@ -536,8 +535,6 @@ def load_articles():
             "cover": cover,
             "summary": summary,
             "related": related,   # 右欄「相關商品」，存商品代碼（檔名）
-            "author": str(fm.get("author", "") or "").strip() or ARTICLE_AUTHOR_DEFAULT,
-            "reviewer": str(fm.get("reviewer", "") or "").strip(),
             "body": body,
             "url": f"/articles/{quote(md_file.stem)}/",
         })
@@ -2210,7 +2207,8 @@ def build_admin_preview_constants():
         "SUBSIDIES": SUBSIDIES,
         "STORE_REGULATORY": STORE_REGULATORY.strip(),
         "PRODUCT_CTA_SUB": PRODUCT_CTA_SUB,
-        "ARTICLE_AUTHOR_DEFAULT": ARTICLE_AUTHOR_DEFAULT,
+        "ARTICLE_AUTHOR": ARTICLE_AUTHOR,
+        "ARTICLE_COVER_MIN_RATIO": ARTICLE_COVER_MIN_RATIO,
         "ARTICLE_DISCLAIMER": ARTICLE_DISCLAIMER,
     }
     lines = ["// 由 scripts/build_catalog.py 產生，請勿手改。", ""]
@@ -2358,15 +2356,64 @@ def build_articles_page(articles):
 
 ARTICLE_OTHERS_COUNT = 5   # 右欄「其他文章」最多列幾篇
 
-# 文章署名：frontmatter 沒寫 author 時用這個
-ARTICLE_AUTHOR_DEFAULT = "東光醫療器材 編輯部"
+ARTICLE_AUTHOR = "東光醫療器材 編輯部"   # 文章頁標題下方的署名
 
 # 每篇文章文末固定的衛教免責聲明（後台預覽經 admin/preview-constants.js 共用同一份）
 ARTICLE_DISCLAIMER = ("本文內容僅供一般衛教與選購參考，不能取代醫師、護理師或治療師的專業評估。"
                       "若有傷口、疼痛或身體狀況變化，請先諮詢醫療專業人員。")
 
-# 內文最後一段的封面照片來源（文章撰寫規則要求的固定格式），移到封面圖下方當圖說
+# 封面寬高比（寬 ÷ 高）至少這麼橫，才放到文章頁標題上方（固定 16:9 置中裁切）。
+# 4:3 約 1.33；正方形、直式的商品照會被切掉太多，不放。後台預覽 admin/preview.js 用同一個值
+ARTICLE_COVER_MIN_RATIO = 1.3
+
+# 內文最後一段的封面照片來源（文章撰寫規則要求的固定格式），封面有放出來時移到圖下當圖說
 _COVER_CREDIT_RE = re.compile(r"\n\s*\n\s*((?:封面)?照片來源[:：][^\n]*)\s*$")
+
+
+def image_size(path):
+    """讀 JPEG／PNG／WebP 檔頭取得 (寬, 高)；讀不出來回傳 None。"""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8 ":
+            return (int.from_bytes(data[26:28], "little") & 0x3FFF,
+                    int.from_bytes(data[28:30], "little") & 0x3FFF)
+        if kind == b"VP8L":
+            b = int.from_bytes(data[21:25], "little")
+            return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+        if kind == b"VP8X":
+            return (int.from_bytes(data[24:27], "little") + 1,
+                    int.from_bytes(data[27:30], "little") + 1)
+        return None
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            seg = int.from_bytes(data[i + 2:i + 4], "big")
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                return (int.from_bytes(data[i + 7:i + 9], "big"),
+                        int.from_bytes(data[i + 5:i + 7], "big"))
+            i += 2 + seg
+    return None
+
+
+def cover_is_wide(article):
+    """封面夠橫（見 ARTICLE_COVER_MIN_RATIO）才放在文章頁標題上方。"""
+    if not article["cover"]:
+        return False
+    size = image_size(ROOT / article["cover"])
+    return bool(size and size[1] and size[0] / size[1] >= ARTICLE_COVER_MIN_RATIO)
 
 
 def split_cover_credit(body):
@@ -2378,51 +2425,25 @@ def split_cover_credit(body):
 
 
 def article_cover(article, credit_md):
-    """標題下方的封面大圖；照片來源縮成圖下的小字。
-    只有文末附照片來源的文章才放：那是照撰寫規則找的橫式封面照；
-    早期拿商品照當封面的文章（多半是正方形、內文也已經放了）裁成 16:9 會被切掉，維持不放。"""
-    if not article["cover"] or not credit_md:
-        return ""
-    caption = f'<figcaption>{_inline(re.sub(r"^封面", "", credit_md))}</figcaption>'
+    """標題上方的封面大圖；照片來源縮成圖下的小字。"""
+    caption = (f'<figcaption>{_inline(re.sub(r"^封面", "", credit_md))}</figcaption>'
+               if credit_md else "")
     return (f'<figure class="art-cover"><img src="{url_path(article["cover"])}" '
             f'alt="{esc(article["title"])}" width="1200" height="675" '
             f'fetchpriority="high" decoding="async">{caption}</figure>')
 
 
 def article_byline(article):
-    """標題下方：撰文／審閱、發布與更新日期。"""
-    who = f'<span>撰文：{esc(article["author"])}</span>'
-    if article["reviewer"]:
-        who += f'<span>審閱：{esc(article["reviewer"])}</span>'
-    dates = f'<span>發布：{article_date_html(article, "created")}</span>'
-    if article["updated"] != article["created"]:
-        dates += f'<span>更新：{article_date_html(article)}</span>'
-    return (f'<div class="art-byline"><div class="art-byline-who">{who}</div>'
-            f'<div class="art-byline-dates art-date">{dates}</div></div>')
+    """標題下方：發布日期與署名，靠左排。"""
+    return (f'<div class="art-byline art-date">{article_date_html(article, "created")}'
+            f'<span>撰文：{esc(ARTICLE_AUTHOR)}</span></div>')
 
 
-ARTICLE_ICON_PHONE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>'
-ARTICLE_ICON_PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
-
-
-def article_footer():
-    """文末：免責聲明＋門市諮詢卡。"""
+def article_disclaimer():
     return f"""<aside class="art-note" role="note">
             <strong>溫馨提醒</strong>
             <p>{esc(ARTICLE_DISCLAIMER)}</p>
-          </aside>
-          <section class="art-cta">
-            <div class="art-cta-text">
-              <h2>不確定哪一款適合？</h2>
-              <p>歡迎帶著使用者的身高、體重與身體狀況來門市，我們陪您一起挑選；也可以先打電話或傳 LINE 詢問。</p>
-              <p class="art-cta-sub">{esc(PRODUCT_CTA_SUB)}</p>
-            </div>
-            <div class="art-cta-actions">
-              <a class="art-cta-btn art-cta-call" href="tel:{PHONE_TEL}">{ARTICLE_ICON_PHONE}電話 {PHONE_DISPLAY}</a>
-              <a class="art-cta-btn art-cta-line" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">{SHARE_ICON_LINE}LINE 諮詢</a>
-              <a class="art-cta-btn art-cta-map" href="{MAPS_URL}" target="_blank" rel="noopener">{ARTICLE_ICON_PIN}門市位置</a>
-            </div>
-          </section>"""
+          </aside>"""
 
 ARTICLE_JS = """  <script>
     (function () {
@@ -2537,11 +2558,12 @@ def build_article_pages(articles, products):
     """文章頁：中間是閱讀寬度的文章，電腦上左欄放目錄與分享、右欄放相關商品與其他文章；
     螢幕不夠寬時左欄收起，右欄移到文章下方。"""
     # ⚠️ 後台的文章預覽（admin/preview.js 的 ArticlePreview）照這裡的文章版面用 JS 再畫一次，
-    #    這裡改了文章本身的版面，那邊要跟著改（左右欄與文末門市諮詢卡不畫）
+    #    這裡改了文章本身的版面，那邊要跟著改（左右欄不畫）
     products_by_slug = {p["slug"]: p for p in products}
     for a in articles:
         bc = [("首頁", "/"), (ARTICLES_TITLE, "/articles/"), (a["title"], None)]
-        body_md, credit_md = split_cover_credit(a["body"])
+        wide = cover_is_wide(a)
+        body_md, credit_md = split_cover_credit(a["body"]) if wide else (a["body"], "")
         body_html, toc = article_toc(md_to_html(body_md, min_heading=2))
         main = f"""    <div class="cat-section">
       <div class="cat-container">
@@ -2553,15 +2575,15 @@ def build_article_pages(articles, products):
         </aside>
         <div class="art-main">
         <article class="art-article">
+          {article_cover(a, credit_md) if wide else ""}
           <header class="art-head">
             <h1>{esc(a['title'])}</h1>
             {article_byline(a)}
           </header>
-          {article_cover(a, credit_md)}
           <div class="cat-desc art-body">
 {body_html}
           </div>
-          {article_footer()}
+          {article_disclaimer()}
         </article>
         <div class="art-back"><a href="/articles/">← 回{ARTICLES_TITLE}</a></div>
         </div>
@@ -2585,9 +2607,7 @@ def build_article_pages(articles, products):
                     "dateModified": a["updated"].isoformat(),
                     "image": og_image,
                     "url": BASE_URL + a["url"],
-                    "author": {"@type": "Organization", "name": SITE_NAME_FULL}
-                              if a["author"] == ARTICLE_AUTHOR_DEFAULT
-                              else {"@type": "Person", "name": a["author"]},
+                    "author": {"@type": "Organization", "name": SITE_NAME_FULL},
                     "publisher": {"@type": "Organization", "name": SITE_NAME_FULL},
                 },
                 breadcrumb_jsonld(bc),

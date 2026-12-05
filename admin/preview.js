@@ -14,7 +14,7 @@
 // 店家資料與顯示開關由產生器輸出，跟網站用的是同一份。
 // 沿用本檔網址上的版本號（?v=…，產生器加的），常數檔更新時才不會拿到快取的舊版
 const {
-  ARTICLE_AUTHOR_DEFAULT, ARTICLE_DISCLAIMER,
+  ARTICLE_AUTHOR, ARTICLE_COVER_MIN_RATIO, ARTICLE_DISCLAIMER,
   OFFERINGS, PLACEHOLDER, PRODUCT_CTA_SUB, SHOPEE_ENABLED, STORE_REGULATORY, SUBSIDIES,
 } = await import(`./preview-constants.js${new URL(import.meta.url).search}`);
 
@@ -353,27 +353,26 @@ function ArticlePreview({ entry, getAsset }) {
   const draft = truthy(data.published ?? true)
     ? ''
     : '<p class="cat-rental-note" style="margin-bottom:16px">「發布」目前關著，存檔後網站上不會出現這篇。</p>';
-  const [bodyMd, credit] = splitCoverCredit(data.body);
-  const author = str(data.author) || ARTICLE_AUTHOR_DEFAULT;
-  const reviewer = str(data.reviewer);
-  const who = `<span>撰文：${esc(author)}</span>`
-    + (reviewer ? `<span>審閱：${esc(reviewer)}</span>` : '');
-  // 只有附照片來源的文章才在標題下方放封面大圖（對應 article_cover）
-  const cover = str(data.cover) && credit
-    ? `<figure class="art-cover"><img src="${esc(imageUrl(str(data.cover)))}" alt="">`
-      + `<figcaption>${inline(credit.replace(/^封面/, ''), imageUrl)}</figcaption></figure>`
+  // 標題上方的封面大圖（對應 article_cover）：圖片載入後量寬高比，不夠橫就收起來，
+  // 跟網站上一樣不放（產生器的 ARTICLE_COVER_MIN_RATIO）。
+  // 預覽時照片來源留在圖下；網站上封面沒放出來時，這行會留在內文最後
+  const [bodyMd, credit] = str(data.cover) ? splitCoverCredit(data.body) : [String(data.body || ''), ''];
+  const cover = str(data.cover)
+    ? `<figure class="art-cover"><img src="${esc(imageUrl(str(data.cover)))}" alt=""`
+      + ` onload="if (this.naturalWidth / this.naturalHeight < ${ARTICLE_COVER_MIN_RATIO}) this.parentNode.hidden = true">`
+      + (credit ? `<figcaption>${inline(credit.replace(/^封面/, ''), imageUrl)}</figcaption>` : '')
+      + '</figure>'
     : '';
 
   const html = `<main class="cat-main"><div class="cat-section"><div class="cat-container">
 <nav class="cat-breadcrumb"><span>首頁</span><span class="cat-bc-sep">›</span><span>文章專區</span><span class="cat-bc-sep">›</span><span class="cat-bc-current">${esc(title)}</span></nav>
 ${draft}${articleCardsHtml(data, title, imageUrl)}
 <div class="art-page"><article class="art-article">
+  ${cover}
   <header class="art-head">
     <h1>${esc(title)}</h1>
-    <div class="art-byline"><div class="art-byline-who">${who}</div>
-      <div class="art-byline-dates art-date"><span>更新：${articleDateHtml()}</span></div></div>
+    <div class="art-byline art-date">${articleDateHtml()}<span>撰文：${esc(ARTICLE_AUTHOR)}</span></div>
   </header>
-  ${cover}
   <div class="cat-desc art-body">${mdToHtml(bodyMd, 2, imageUrl)}</div>
   <aside class="art-note" role="note"><strong>溫馨提醒</strong><p>${esc(ARTICLE_DISCLAIMER)}</p></aside>
 </article></div>
