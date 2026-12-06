@@ -29,9 +29,6 @@
   .dg-hero-inner { padding: 28px 0; }
   .dg-hero h1 { font-size: var(--font-size-2xl); }
 }
-@media (max-width: 900px) {
-  .dg-hero .dg-hero-search { max-width: none; }
-}
 @media (max-width: 600px) {
   .dg-hero .dg-hero-search { max-width: none; margin-top: 20px; }
   .dg-hero-search input { min-height: 50px; padding-left: 38px; padding-right: 76px; }
@@ -47,6 +44,22 @@
 }
 @media (max-width: 360px) {
   .dg-hero h1 { font-size: var(--font-size-xl); max-width: 228px; }
+}
+/* Keep the copy and search to the left of the wheelchair on medium screens. */
+@media (min-width: 601px) and (max-width: 1200px) {
+  .dg-hero-eyebrow, .dg-hero h1, .dg-hero-sub { max-width: 48%; }
+  .dg-hero .dg-hero-search { max-width: min(400px, 48%); }
+}
+/* The same photo fits a narrow screen with copy above the wheelchair and
+   a full-width search below it. Give each part its own vertical space. */
+@media (max-width: 600px) {
+  .dg-hero { --hero-focus-x: 70%; }
+  .dg-hero-photo img { height: 100%; top: 0; }
+  .dg-hero-inner { min-height: 420px; padding: 16px 0 90px; }
+  .dg-hero-eyebrow { max-width: 100%; font-size: 14px; line-height: 24px; margin-bottom: 10px; }
+  .dg-hero h1 { max-width: 100%; font-size: 24px; line-height: 1.35; margin-bottom: 8px; }
+  .dg-hero-sub { max-width: 100%; font-size: 14px; line-height: 24px; }
+  .dg-hero .dg-hero-search { position: absolute; left: 16px; right: 16px; bottom: 20px; width: auto; max-width: none; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dg-hero * { transition: none !important; }
