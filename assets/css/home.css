@@ -110,8 +110,8 @@
    顏色全沿用 design-system.css 的品牌橘與暖色中性。依店家要求不顯示任何件數。 */
 .home-browse { margin-bottom: 28px; }
 .hb-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; }
-/* 目錄連結 .hb-tab 的樣式與手機選單共用，寫在 intro.css「目錄連結（共用）」 */
-.hb-side { position: sticky; top: calc(var(--header-total) + 16px); display: flex; flex-direction: column; gap: 2px; padding-right: 14px; border-right: 1px solid var(--color-border-light); transition: top .28s ease; }
+/* 目錄連結 .hb-tab 的樣式與租賃專區共用，寫在 intro.css「側邊目錄連結（共用）」 */
+.hb-side { position: sticky; top: calc(var(--header-total) + 16px); display: flex; flex-direction: column; gap: 0; padding-right: 14px; border-right: 1px solid var(--color-border-light); transition: top .28s ease; }
 .intro-header.header-hidden ~ .cat-main .hb-side { top: 16px; }
 .hb-panels { scroll-margin-top: calc(var(--header-total) + 16px); }
 .hb-panel[hidden], .hb-panel .cat-card[hidden], .hb-more[hidden] { display: none !important; }
@@ -130,7 +130,7 @@
   .hb-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hb-side { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0; border-right: 0; margin-bottom: 22px; }
   .hb-tab { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: var(--font-size-base); }
-  .hb-tab[aria-current="true"]::before { display: none; }
+  .hb-tab::after { display: none; }
   /* 白字壓在 --color-primary 上對比只有約 3.3:1，選中的標籤改用深一階的橘 */
   .hb-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
   .hb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

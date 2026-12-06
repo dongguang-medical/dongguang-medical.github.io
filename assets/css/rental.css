@@ -6,16 +6,16 @@
 .rental-layout { margin-top: 8px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
 .rental-side { position: sticky; z-index: 7; top: calc(var(--header-total) + 16px); padding-right: 14px; border-right: 1px solid var(--color-border-light); transition: top .28s ease; }
 .intro-header.header-hidden ~ .cat-main .rental-side { top: 16px; }
-.rental-side h2 { margin: 0 0 8px 12px; font-size: var(--font-size-md); }
-.rental-tabs { display: flex; flex-direction: column; gap: 2px; }
-/* 目錄連結 .rental-tab 的樣式與手機選單共用，寫在 intro.css「目錄連結（共用）」 */
-.rental-help { margin: 20px 0 0; padding: 16px 12px 0; border-top: 1px solid var(--color-border-light); font-size: var(--font-size-base); }
+.rental-side h2 { margin: 0 0 8px 4px; font-size: var(--font-size-md); }
+.rental-tabs { display: flex; flex-direction: column; gap: 0; }
+/* 目錄連結 .rental-tab 的樣式與首頁共用，寫在 intro.css「側邊目錄連結（共用）」 */
+.rental-help { margin: 20px 0 0; padding: 16px 4px 0; border-top: 1px solid var(--color-border-light); font-size: var(--font-size-base); }
 .rental-help b { display: block; margin-bottom: 2px; }
 .rental-help a { color: var(--color-primary-dark); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 補助身分：放在左側目錄、分類下方 */
 .rental-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--color-border-light); }
-.rental-identity label { margin-left: 12px; font-weight: 700; font-size: var(--font-size-md); }
+.rental-identity label { margin-left: 4px; font-weight: 700; font-size: var(--font-size-md); }
 .rental-identity select { width: 100%; min-height: 44px; padding: 0 34px 0 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A6A50' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--color-text-primary); font: inherit; font-size: var(--font-size-base); appearance: none; cursor: pointer; }
 .rental-identity select:hover { border-color: var(--color-primary-light); }
 .rental-identity select:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
@@ -83,7 +83,7 @@
   .rental-explain > div { left: auto; right: 0; }
   .rental-tabs { flex-direction: row; flex-wrap: wrap; gap: 8px; }
   .rental-tab { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: var(--font-size-base); }
-  .rental-tab[aria-current="true"]::before { display: none; }
+  .rental-tab::after { display: none; }
   /* 白字壓在 --color-primary 上對比不足，選中的標籤改用深一階的橘（同首頁） */
   .rental-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
 }
