@@ -296,12 +296,11 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), filter var(--transition-fast);
 }
 
 .intro-header-phone:hover {
-  background: var(--bg-button-hover);
-  color: var(--text-on-color);
+  filter: var(--hover-darken);
 }
 
 .intro-hamburger {
@@ -538,7 +537,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 @media (hover: hover) {
   .mnav-btn:hover {
-    filter: brightness(0.94);
+    filter: var(--hover-darken);
   }
 }
 
@@ -653,13 +652,12 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   font-size: var(--font-size-base);
   font-weight: 600;
   text-decoration: none;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), filter var(--transition-fast);
   box-shadow: 0 2px 6px rgba(var(--accent-rgb), 0.30);
 }
 
 .btn-hero-primary:hover {
-  background: var(--bg-button-hover);
-  color: var(--text-on-color);
+  filter: var(--hover-darken);
 }
 
 .btn-hero-outline {
@@ -672,7 +670,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   border-radius: var(--radius-md);
   font-size: var(--font-size-base);
   text-decoration: none;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), filter var(--transition-fast);
 }
 
 .btn-hero-outline:hover {
@@ -1162,7 +1160,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   border-radius: 50%;
   background: var(--footer-line);
   color: var(--text-on-color);
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), filter var(--transition-fast);
 }
 
 /* hover：底色轉各服務的品牌色，圖示維持白色 */
@@ -1929,7 +1927,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   font-size: var(--font-size-base);
   font-weight: 700;
   text-decoration: none;
-  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+  transition: background var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
 }
 
 .ab-btn-primary {
@@ -1938,7 +1936,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   box-shadow: var(--shadow-sm);
 }
 
-.ab-btn-primary:hover { background: var(--bg-button-hover); }
+.ab-btn-primary:hover { filter: var(--hover-darken); }
 
 .ab-btn-line {
   background: var(--bg-card);

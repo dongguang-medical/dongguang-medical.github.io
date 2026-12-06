@@ -280,7 +280,7 @@
   font-weight: var(--font-weight-bold);
   flex: 1 1 190px;
 }
-.sub-btn-main:hover { background: var(--bg-button-hover); }
+.sub-btn-main:hover { filter: var(--hover-darken); }
 .sub-btn-ghost {
   background: var(--bg-card);
   color: var(--text-accent);
