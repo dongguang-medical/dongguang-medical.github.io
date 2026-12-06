@@ -18,30 +18,22 @@
 .dg-hero-eyebrow { color: var(--text-accent); font-size: var(--font-size-base); font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--accent); padding-left: 12px; }
 .dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--text-main); font-size: var(--font-size-3xl); line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
 .dg-hero-sub { color: var(--text-sub); font-size: var(--font-size-base); line-height: 1.85; }
-/* Homepage search lives in the fixed header; keep navigation on its own row
-   when the full category list and input cannot comfortably share one line. */
-.dg-header-search { flex: 1 1 320px; min-width: 240px; max-width: 400px; margin: 0; }
-.dg-header-search input { min-height: 44px; font-size: 16px; padding-right: 76px; }
-.dg-header-search button { position: absolute; right: 4px; top: 4px; bottom: 4px; min-width: 64px; padding: 0 12px; border: 0; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: 700; cursor: pointer; }
-.dg-header-search button:hover { filter: var(--hover-darken); }
-.dg-header-search button:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
-@media (min-width: 1601px) {
-  .intro-header-inner { gap: 24px; }
-  .intro-nav { flex: 0 0 auto; margin-left: auto; }
-}
-@media (min-width: 901px) and (max-width: 1600px) {
-  :root { --header-total: 144px; }
-  .intro-header-inner { display: grid; grid-template-columns: 1fr minmax(240px, 480px); grid-template-rows: 64px 44px; gap: 0 24px; height: 108px; }
-  .intro-logo-name { display: block; }
-  .dg-header-search { width: 100%; max-width: none; }
-  .intro-nav { grid-column: 1 / -1; justify-content: center; }
-  .intro-nav-item { height: 44px; }
-}
-@media (max-width: 900px) {
-  :root { --header-total: 156px; }
-  .intro-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 64px 56px; gap: 0 12px; height: 120px; }
-  .dg-header-search { grid-column: 1 / -1; grid-row: 2; align-self: start; width: 100%; min-width: 0; max-width: none; }
-  .intro-hamburger { grid-column: 2; grid-row: 1; }
+/* A white search panel bridges the photograph and the product section. */
+.cat-search.dg-image-search { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; width: calc(100% - 32px); max-width: 960px; min-height: 80px; margin: -40px auto 0; padding: 14px 16px; border: 1px solid var(--line-border); border-radius: 12px; background: var(--bg-card); box-shadow: var(--shadow-card); }
+.dg-image-search input { flex: 1; min-width: 0; width: 0; min-height: 48px; padding: 10px 12px 10px 36px; border: 0; border-radius: 0; background: transparent; font-size: 16px; }
+.dg-image-search input:focus { box-shadow: none; outline: none; }
+.dg-image-search:focus-within { outline: 2px solid var(--line-focus); outline-offset: 3px; }
+.dg-image-search svg { left: 26px; color: var(--text-sub); }
+.dg-image-search button { flex: none; min-width: 112px; min-height: 48px; padding: 0 24px; border: 0; border-radius: var(--radius-lg); background: var(--bg-button); color: var(--text-on-color); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: 700; cursor: pointer; }
+.dg-image-search button:hover { filter: var(--hover-darken); }
+.dg-image-search button:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 3px; }
+/* Keep the search available at the top after the photo hides for results. */
+.dg-hero[hidden] + .dg-image-search { margin-top: 24px; }
+@media (max-width: 600px) {
+  .cat-search.dg-image-search { min-height: 64px; margin-top: -32px; padding: 9px 10px; gap: 8px; border-radius: 10px; }
+  .dg-image-search input { min-height: 44px; padding-left: 30px; padding-right: 0; }
+  .dg-image-search svg { left: 20px; width: 18px; height: 18px; }
+  .dg-image-search button { min-width: 68px; min-height: 44px; padding: 0 14px; }
 }
 @media (max-width: 1000px) {
   .dg-hero-inner { padding: 36px 0; }

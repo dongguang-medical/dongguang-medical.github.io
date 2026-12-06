@@ -653,7 +653,7 @@ def compute_nav_subs(products):
     return subs
 
 
-def page_header(active_url="", *, home_search=False):
+def page_header(active_url=""):
     items = []
     for t, u in nav_links():
         classes = []
@@ -692,20 +692,13 @@ def page_header(active_url="", *, home_search=False):
         + "\n      ".join(mob_link(t, u) for t, u in cat_links)
         + '\n      <div class="mnav-group">服務與資訊</div>\n      '
         + "\n      ".join(mob_link(t, u) for t, u in more_links))
-    search = """
-          <form class="cat-search dg-header-search" role="search" onsubmit="event.preventDefault(); document.getElementById('cat-search-input').dispatchEvent(new Event('input'))">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品" aria-controls="cat-search-results">
-            <button type="submit">搜尋</button>
-          </form>
-""" if home_search else ""
     return f"""  <header class="intro-header">
     <div class="intro-header-inner">
       <a href="/" class="intro-logo" aria-label="{SITE_NAME_FULL} 首頁">
         <img src="/{LOGO}" alt="{SITE_NAME_FULL}" width="40" height="40">
         <div class="intro-logo-name">{SITE_NAME_FULL}</div>
       </a>
-{search}      <nav class="intro-nav" aria-label="主要導覽">
+      <nav class="intro-nav" aria-label="主要導覽">
         {desktop}
       </nav>
       <button class="intro-hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false">
@@ -929,7 +922,7 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
 
-{page_header(active_url, home_search=path == "")}
+{page_header(active_url)}
   <main class="cat-main">
 {main_html}
   </main>
@@ -1512,6 +1505,11 @@ def build_home_page(products):
         </div>
       </div>
     </section>
+    <form class="cat-search dg-image-search" role="search" onsubmit="event.preventDefault(); document.getElementById('cat-search-input').dispatchEvent(new Event('input'))">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品" aria-controls="cat-search-results">
+      <button type="submit">搜尋</button>
+    </form>
     <div class="cat-section home-screen1">
       <div class="cat-container">
         <div id="cat-search-results" hidden aria-live="polite">
