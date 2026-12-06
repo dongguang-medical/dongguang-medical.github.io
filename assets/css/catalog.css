@@ -156,7 +156,7 @@
   gap: 12px;
   margin-bottom: 16px;
   padding-bottom: 10px;
-  border-bottom: 2px solid var(--line-heading);
+  border-bottom: 2px solid var(--line-divider);
 }
 
 .cat-cat-head h2 {
@@ -280,7 +280,7 @@
 /* Gallery */
 .cat-gallery-main {
   aspect-ratio: 4 / 3;
-  background: var(--bg-photo);
+  background: var(--bg-card);
   border: 1px solid var(--line-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -306,7 +306,7 @@
 
 .cat-gallery-thumbs button {
   aspect-ratio: 1 / 1;
-  background: var(--bg-photo);
+  background: var(--bg-card);
   border: 1.5px solid var(--line-border);
   border-radius: var(--radius-sm);
   padding: 4px;
@@ -458,7 +458,7 @@
   color: var(--text-main);
   padding-bottom: 10px;
   margin-bottom: 16px;
-  border-bottom: 2px solid var(--line-heading);
+  border-bottom: 2px solid var(--line-divider);
 }
 
 .cat-desc {
@@ -677,7 +677,7 @@
   color: var(--text-main);
   margin-bottom: 16px;
   padding-bottom: 10px;
-  border-bottom: 2px solid var(--line-heading);
+  border-bottom: 2px solid var(--line-divider);
 }
 
 /* ── Desktop enhancements ── */
@@ -720,7 +720,7 @@
   width: 190px;
   height: 190px;
   border: 2px solid var(--accent);
-  background-color: var(--bg-photo);
+  background-color: var(--bg-card);
   background-repeat: no-repeat;
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
   pointer-events: none;
@@ -736,7 +736,7 @@
   align-items: center;
   justify-content: center;
   padding: 32px;
-  background: var(--bg-scrim-strong);
+  background: var(--bg-dark);
   cursor: zoom-out;
 }
 
@@ -749,7 +749,7 @@
   height: auto;
   max-height: 90vh;
   object-fit: contain;
-  background: var(--bg-photo);
+  background: var(--bg-card);
   padding: 8px;
 }
 
@@ -885,7 +885,7 @@
 
 .art-share-line { background: var(--brand-line); }
 .art-share-fb { background: var(--brand-facebook); }
-.art-share-copy { background: var(--bg-footer); }  /* 與頁尾的 Email 圓鈕同色 */
+.art-share-copy { background: var(--bg-dark); }  /* 與頁尾的 Email 圓鈕同色 */
 
 .art-share-copy.is-copied::after {
   content: "已複製";
@@ -923,7 +923,7 @@
 
 .art-prod-photo {
   aspect-ratio: 4 / 3;
-  background: var(--bg-photo);
+  background: var(--bg-card);
   padding: 6px;
   border-bottom: 1px solid var(--line-divider);
 }
@@ -1076,7 +1076,7 @@
 .art-head {
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 2px solid var(--line-heading);
+  border-bottom: 2px solid var(--line-divider);
 }
 
 .art-head h1 {

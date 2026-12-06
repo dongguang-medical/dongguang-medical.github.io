@@ -1118,7 +1118,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   --footer-text:  rgba(255,255,255,0.72);
   --footer-dim:   rgba(255,255,255,0.45);
   --footer-line:  rgba(255,255,255,0.14);
-  background: var(--bg-footer);
+  background: var(--bg-dark);
   color: var(--footer-text);
   padding: 30px 24px 14px;
 }

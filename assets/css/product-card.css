@@ -45,7 +45,7 @@
   justify-content: center;
   aspect-ratio: var(--card-photo-ratio);
   padding: var(--card-photo-padding);
-  background: var(--bg-photo);
+  background: var(--bg-card);
   overflow: hidden;              /* 滑過放大時不外溢 */
 }
 

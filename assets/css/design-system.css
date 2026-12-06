@@ -16,8 +16,7 @@
   /* ① 色票 */
   --palette-orange:        #E8681A;      /* 品牌橘 */
   --palette-orange-rgb:    232, 104, 26; /* 同上，供 rgba() 調透明度 */
-  --palette-orange-dark:   #C25007;      /* 深橘：白底上當文字對比 4.7；壓白字對比 4.7 */
-  --palette-orange-darker: #A34306;      /* 更深的橘：實心按鈕滑過時 */
+  --palette-orange-dark:   #C25007;      /* 深橘：橘色文字（白底上對比 4.7）、實心按鈕滑過 */
   --palette-orange-pale:   #FEF0E4;      /* 淡橘 */
   --palette-white:         #FFFFFF;
   --palette-cream:         #FCF8F2;      /* 米白 */
@@ -35,20 +34,17 @@
 
   /* ② 用途 ─ 底色 */
   --bg-page:         var(--palette-white);         /* 頁面、大區塊的底 */
-  --bg-card:         var(--palette-white);         /* 卡片、頁首、選單、輸入框等元件的底 */
+  --bg-card:         var(--palette-white);         /* 卡片、頁首、選單、輸入框等元件的底；商品照片框也用它（照片本身是白底） */
   --bg-soft:         var(--palette-cream);         /* 白底上要區隔的淺底：規格表表頭、交錯段落、對話區；補助試算頁的頁面底 */
-  --bg-photo:        var(--palette-white);         /* 商品照片框：照片本身是白底，不跟頁面底色變 */
   --bg-highlight:    var(--palette-orange-pale);   /* 淡橘底：滑過、標籤、選中項目、提示框；也用於火焰圖示內焰 */
-  --bg-button:       var(--palette-orange-dark);   /* 實心按鈕與選中狀態的底，上面壓白字 */
-  --bg-button-hover: var(--palette-orange-darker); /* 實心按鈕滑過 */
-  --bg-footer:       var(--palette-brown);         /* 頁尾；文章分享列「複製連結」圓鈕也用它 */
+  --bg-button:       var(--palette-orange);        /* 實心按鈕與選中狀態的底，上面壓白字（白字對比約 3.3） */
+  --bg-button-hover: var(--palette-orange-dark);   /* 實心按鈕滑過 */
+  --bg-dark:         var(--palette-brown);         /* 深色底：頁尾、看大圖的背景、文章分享列「複製連結」圓鈕 */
   --bg-scrim:        rgba(var(--palette-brown-rgb), 0.35);  /* 手機選單、問答面板打開時蓋住網頁的半透明遮罩 */
-  --bg-scrim-strong: rgba(var(--palette-brown-rgb), 0.92);  /* 看大圖時的背景：同一種咖啡，幾乎不透明 */
 
   /* ② 用途 ─ 線條 */
   --line-border:   var(--palette-sand);         /* 卡片、輸入框、按鈕的外框 */
-  --line-divider:  var(--palette-sand-light);   /* 清單項目之間的細分隔線 */
-  --line-heading:  var(--palette-orange-pale);  /* 區塊標題下方的淡橘底線 */
+  --line-divider:  var(--palette-sand-light);   /* 很淡的細線：清單項目之間的分隔線、區塊標題下方的底線 */
   --line-focus:    var(--palette-orange-dark);  /* 鍵盤操作時的焦點框 */
 
   /* ② 用途 ─ 裝飾（不承載文字） */
