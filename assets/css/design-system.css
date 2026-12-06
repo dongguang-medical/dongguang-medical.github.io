@@ -16,7 +16,6 @@
   /* ① 色票 */
   --palette-orange:        #E8681A;      /* 品牌橘 */
   --palette-orange-rgb:    232, 104, 26; /* 同上，供 rgba() 調透明度 */
-  --palette-orange-dark:   #C25007;      /* 深橘：橘色文字（白底上對比 4.7）、焦點框 */
   --palette-orange-pale:   #FEF0E4;      /* 淡橘 */
   --palette-white:         #FFFFFF;
   --palette-cream:         #FCF8F2;      /* 米白 */
@@ -29,7 +28,7 @@
   /* ② 用途 ─ 文字 */
   --text-main:      var(--palette-brown);        /* 標題、內文 */
   --text-sub:       var(--palette-brown-light);  /* 說明、日期、件數、品牌名、輸入框提示字 */
-  --text-accent:    var(--palette-orange-dark);  /* 要讀的橘色字：連結、價格、所在頁、橘色小標 */
+  --text-accent:    var(--palette-orange);       /* 橘色字：連結、價格、所在頁、橘色小標（白底上對比約 3.3） */
   --text-on-color:  var(--palette-white);        /* 壓在深橘、深咖啡等深色底上的字與圖示 */
 
   /* ② 用途 ─ 底色 */
@@ -44,7 +43,7 @@
   /* ② 用途 ─ 線條 */
   --line-border:   var(--palette-sand);         /* 卡片、輸入框、按鈕的外框 */
   --line-divider:  var(--palette-sand-light);   /* 很淡的細線：清單項目之間的分隔線、區塊標題下方的底線 */
-  --line-focus:    var(--palette-orange-dark);  /* 鍵盤操作時的焦點框 */
+  --line-focus:    var(--palette-orange);       /* 鍵盤操作時的焦點框 */
 
   /* ② 用途 ─ 裝飾（不承載文字） */
   --accent:      var(--palette-orange);      /* 品牌橘：裝飾線、圖示、項目符號、強調框線、滑過時的框線 */
