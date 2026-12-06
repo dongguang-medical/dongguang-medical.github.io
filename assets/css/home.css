@@ -16,7 +16,7 @@
 .dg-hero-eyebrow, .dg-hero h1, .dg-hero-sub { max-width: 54%; }
 .dg-hero-sub span { display: inline-block; }
 .dg-hero-eyebrow { color: var(--color-primary-dark); font-size: var(--font-size-base); font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--color-primary); padding-left: 12px; }
-.dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--color-text-primary); font-size: var(--font-size-display); line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
+.dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--color-text-primary); font-size: var(--font-size-3xl); line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
 .dg-hero-sub { color: var(--color-text-secondary); font-size: var(--font-size-base); line-height: 1.85; }
 .dg-hero .dg-hero-search { width: 100%; max-width: 480px; margin: 26px 0 0; }
 .dg-hero-search input { min-height: 52px; font-size: var(--font-size-base); padding-right: 88px; }
@@ -25,7 +25,7 @@
 .dg-hero-search button:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 3px; }
 @media (max-width: 1000px) {
   .dg-hero-inner { padding: 36px 0; }
-  .dg-hero h1 { font-size: var(--font-size-display-sm); }
+  .dg-hero h1 { font-size: var(--font-size-2xl); }
   .dg-hero .dg-hero-search { max-width: 400px; margin-top: 22px; }
 }
 @media (max-width: 600px) {
@@ -91,12 +91,12 @@
   .dg-product-batch .cat-card:first-child { padding-top: 0; }
   .dg-product-batch .cat-card:hover { transform: none; box-shadow: none; }
   .dg-product-batch .cat-card-photo { aspect-ratio: 1; padding: 2px; }
-  .dg-product-batch .cat-card-photo::before { padding: 1px 7px; font-size: var(--font-size-xs); }
+  .dg-product-batch .cat-card-photo::before { padding: 1px 7px; font-size: var(--font-size-sm); }
   .dg-product-batch .cat-card-body { padding: 0; gap: 4px; }
   .dg-product-batch .cat-card-body h3 { min-height: 0; font-size: var(--font-size-md); }
   .dg-product-batch .cat-card-price { font-size: var(--font-size-lg); margin-top: 0; padding-top: 4px; border-top: 0; }
   .dg-product-batch .cat-tags { margin-top: 2px; }
-  .dg-product-batch .cat-badge { font-size: var(--font-size-xs); padding: 1px 6px; }
+  .dg-product-batch .cat-badge { font-size: var(--font-size-sm); padding: 1px 6px; }
   .dg-batch-pages { gap: 4px; margin-top: 4px; }
 }
 @media (max-width: 360px) {

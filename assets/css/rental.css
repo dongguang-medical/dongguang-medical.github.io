@@ -51,12 +51,12 @@
 .rental-card-image { position: relative; aspect-ratio: 4 / 3; margin: 8px 0; padding: 0 12px; overflow: hidden; }
 .rental-card-image img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
 .rental-card:hover .rental-card-image img { transform: scale(1.04); }
-.rental-card-image figcaption { position: absolute; right: 12px; bottom: 4px; color: var(--color-text-secondary); font-size: var(--font-size-xs); }
-.rental-stock { position: absolute; left: 12px; top: 0; z-index: 1; padding: 1px 10px; border-radius: var(--radius-full); background: var(--color-primary-dark); color: var(--color-surface); font-size: var(--font-size-xs); font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
+.rental-card-image figcaption { position: absolute; right: 12px; bottom: 4px; color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.rental-stock { position: absolute; left: 12px; top: 0; z-index: 1; padding: 1px 10px; border-radius: var(--radius-full); background: var(--color-primary-dark); color: var(--color-surface); font-size: var(--font-size-sm); font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
 .rental-card.is-out .rental-stock { background: var(--color-bg-subtle); color: var(--color-text-secondary); }
 .rental-card-body { display: flex; flex-direction: column; align-items: center; padding: 0 16px 16px; }
 .rental-price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 4px; color: var(--color-primary); }
-.rental-price strong { font-size: var(--font-size-display-sm); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.rental-price strong { font-size: var(--font-size-2xl); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .rental-price small { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .rental-dollar { margin-right: 2px; font-size: .7em; font-weight: 700; }
 .rental-calc, .rental-deposit { color: var(--color-text-secondary); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
@@ -104,10 +104,10 @@
   .rental-card { border-radius: 12px; }
   .rental-card-title { padding: 12px 10px 0; }
   .rental-card-image { padding: 0 8px; }
-  .rental-stock { left: 8px; padding: 0 8px; font-size: var(--font-size-xs); }
+  .rental-stock { left: 8px; padding: 0 8px; font-size: var(--font-size-sm); }
   .rental-card-body { padding: 0 10px 12px; }
   .rental-card h3 { font-size: var(--font-size-md); }
   .rental-card-link { min-height: 40px; margin-top: 10px; font-size: var(--font-size-sm); }
   .rental-price strong { font-size: var(--font-size-xl); }
-  .rental-price small, .rental-calc, .rental-deposit { font-size: var(--font-size-xs); }
+  .rental-price small, .rental-calc, .rental-deposit { font-size: var(--font-size-sm); }
 }
