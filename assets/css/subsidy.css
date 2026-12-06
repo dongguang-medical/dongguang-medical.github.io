@@ -376,3 +376,7 @@
 @media (prefers-reduced-motion: reduce) {
   .sub-wrap * { animation: none !important; transition: none !important; }
 }
+
+/* 民眾指南與試算互相連結。 */
+.sub-intro .sub-guide-entry { margin: 12px 0; }
+.sub-guide-entry a { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }

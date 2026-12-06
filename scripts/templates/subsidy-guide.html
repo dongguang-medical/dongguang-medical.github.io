@@ -1,0 +1,139 @@
+    <div class="aid-guide">
+      <section class="aid-hero">
+        <div class="aid-container">
+          {{breadcrumb}}
+          <div class="aid-hero-grid">
+            <div class="aid-hero-copy">
+              <p class="aid-eyebrow">補助申請・台南市民眾版</p>
+              <h1>輔具補助怎麼申請？<br>先看懂，再準備。</h1>
+              <p class="aid-lead">從申請評估到購買、租賃與居家改善，<br class="aid-desktop-break">陪您一步一步了解。</p>
+              <div class="aid-actions">
+                <a class="aid-button aid-button-primary" href="#aid-process">查看申請流程 {{icon:arrow-down}}</a>
+                <a class="aid-button aid-button-outline" href="#aid-contact">已核定？聯絡東光</a>
+              </div>
+            </div>
+            <figure class="aid-hero-photo">
+              <img src="/assets/images/home-care.webp" alt="溫暖居家空間中的輪椅、拐杖與照護用品情境" width="2172" height="724" fetchpriority="high">
+            </figure>
+          </div>
+          <aside class="aid-warning" aria-label="申請前重要提醒">
+            {{icon:alert}}
+            <strong>先核定，再購買、租賃或施工</strong>
+            <p>核定前已購置或施作，原則上不予補助。</p>
+          </aside>
+          <section class="aid-stages" aria-labelledby="aid-stage-title">
+            <h2 class="aid-title" id="aid-stage-title">您目前在哪一步？</h2>
+            <div class="aid-stage-grid">
+              <article class="aid-stage">
+                <div class="aid-stage-heading">{{icon:phone}}<h3>尚未申請長照</h3></div>
+                <p>先撥1966，申請長照需求評估。</p>
+                <a href="#aid-eligibility">了解申請資格 <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="aid-stage">
+                <div class="aid-stage-heading">{{icon:clipboard}}<h3>已有長照服務</h3></div>
+                <p>聯絡原個管員，提出輔具或環改需求。</p>
+                <a href="#aid-process">查看申請流程 <span aria-hidden="true">→</span></a>
+              </article>
+              <article class="aid-stage">
+                <div class="aid-stage-heading">{{icon:check-circle}}<h3>已取得核定通知</h3></div>
+                <p>攜核定資料，確認適用品項與費用。</p>
+                <a href="#aid-contact">聯絡東光 <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="aid-section aid-basics" aria-labelledby="aid-basics-title">
+        <div class="aid-container">
+          <h2 class="aid-title" id="aid-basics-title">申請前，先了解這些重點</h2>
+          <div class="aid-basics-grid">
+            <section id="aid-eligibility" aria-labelledby="aid-eligibility-title">
+              <h3 id="aid-eligibility-title">誰可以申請？</h3>
+              <p>實際住台南、未入住機構，經長照評估達<strong>第2級以上</strong>，且符合下列任一身分：</p>
+              <ul class="aid-checklist">
+                <li>65歲以上長者／55歲以上原住民</li>
+                <li>領有身障證明／失智症者（不限年齡）</li>
+                <li>符合急性後期整合照護計畫（PAC）收案資格者</li>
+              </ul>
+              <p class="aid-note">不一定要有身障證明；仍須經照管中心評估資格及照顧需求。</p>
+            </section>
+            <section aria-labelledby="aid-funding-title">
+              <h3 id="aid-funding-title">補助額度與自付費用</h3>
+              <table class="aid-funding-table">
+                <caption class="aid-sr-only">輔具及居家無障礙環境改善兩組給付方案</caption>
+                <tbody>
+                  <tr><th scope="row">傳統方案</th><td>每3年最高<strong>4萬元</strong></td></tr>
+                  <tr><th scope="row">智慧科技方案</th><td>每3年最高<strong>6萬元</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="aid-note">兩組擇一，輔具與環改共用額度；智慧方案以智慧輔具租賃為主，環改上限2萬元。已使用傳統方案者，轉換新方案須符合補助週期規定。</p>
+              <ul class="aid-copay" aria-label="自付比例"><li>第一類 <strong>0%</strong></li><li>第二類 <strong>10%</strong></li><li>一般戶 <strong>30%</strong></li></ul>
+              <p class="aid-note">依長照身分及核定計算；超過給付上限、剩餘額度或非給付項目的費用另計。這是服務額度，不是直接領取的現金。</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="aid-section aid-process" id="aid-process" aria-labelledby="aid-process-title">
+        <div class="aid-container">
+          <div class="aid-section-heading"><h2 class="aid-title" id="aid-process-title">申請流程</h2><p>由政府評估核定，再由特約店家提供服務。</p></div>
+          <ol class="aid-timeline">
+            <li><span class="aid-step-number">01</span>{{icon:phone}}<div><h3>提出需求</h3><p>撥1966，或聯絡原個管員；住院中可洽出院準備服務小組。</p></div></li>
+            <li><span class="aid-step-number">02</span>{{icon:people}}<div><h3>長照評估</h3><p>由照管專員確認資格、失能等級及服務需求。</p></div></li>
+            <li><span class="aid-step-number">03</span>{{icon:home}}<div><h3>輔具／環境評估</h3><p>依品項安排合格人員評估，確認適用規格與改善方式。</p></div></li>
+            <li><span class="aid-step-number">04</span>{{icon:clipboard}}<div><h3>取得政府核定</h3><p>確認核定品項、數量、金額與使用期限。</p></div></li>
+            <li><span class="aid-step-number">05</span>{{icon:cart}}<div><h3>購買、租賃或施工</h3><p>洽該服務類別的特約店家，支付自付額及超額差價。</p></div></li>
+            <li><span class="aid-step-number">06</span>{{icon:check-circle}}<div><h3>確認服務與核銷</h3><p>確認交貨或完工並簽署服務文件，由店家申報補助款。</p></div></li>
+          </ol>
+          <div class="aid-preparation-grid">
+            <section class="aid-documents" aria-labelledby="aid-documents-title">
+              <h3 id="aid-documents-title">需要準備的資料</h3>
+              <ul class="aid-checklist">
+                <li>本人身分資料、實際住址及主要聯絡人。</li>
+                <li>身障、失智或其他相關資格證明（依申請身分準備）。</li>
+                <li>環改另依規定備房屋證明與屋主同意書；租屋或借住者另附相關契約。</li>
+              </ul>
+              <a class="aid-text-link" href="https://ltc.tainan.gov.tw/mode03_02.asp?num=20211229221631" target="_blank" rel="noopener">查看台南市相關表單 <span aria-hidden="true">↗</span></a>
+            </section>
+            <aside class="aid-deadline" aria-labelledby="aid-deadline-title">
+              {{icon:calendar}}
+              <div><h3 id="aid-deadline-title">核定後，留意6個月期限</h3><p>台南原則上須於核定日起6個月內辦理：購買、環改須完成；租賃須首次承租。</p><p class="aid-note">實際期限與文件以承辦單位核定為準。需要變更品項或施工內容，請先聯絡個管員或承辦單位確認。</p></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="aid-section aid-faq-section" aria-labelledby="aid-faq-title">
+        <div class="aid-container">
+          <h2 class="aid-title" id="aid-faq-title">常見問題</h2>
+          <div class="aid-faq">
+            <details><summary>一定要有身障證明才能申請嗎？</summary><p>不一定。65歲以上長者、55歲以上原住民、失智症者或符合PAC收案條件者，也可能符合申請身分；仍須由照管中心評估達長照需要等級第2級以上。</p></details>
+            <details><summary>可以先買，再申請補助嗎？</summary><p>請先申請並取得核定通知，再購買、租賃或施工。台南規定核定前已購置、租賃或施作的項目不予補助；有急迫需求，請先聯絡照管中心確認可行安排。</p></details>
+            <details><summary>有外籍看護，也能申請嗎？</summary><p>可以提出申請。聘僱外籍家庭看護不會直接排除輔具及居家無障礙改善給付；是否符合資格、可用項目及額度，仍依長照評估與核定結果辦理，申請時請主動告知。</p></details>
+            <details><summary>滿3年就能重新買同一種輔具嗎？</summary><p>不一定。3年是這包給付額度的週期，各輔具另有最低使用年限；同一項目尚未達年限，或已由其他制度補助而不得重複給付者，不能直接再次申請。</p></details>
+          </div>
+          <aside class="aid-calculator">
+            <div><h3>想先了解可能的自付費用？</h3><p>查看品項，依身分與可用額度試算。現有工具適用傳統方案的購買與修繕。</p></div>
+            <a class="aid-button aid-button-outline" href="/subsidy/">前往補助試算 <span aria-hidden="true">→</span></a>
+          </aside>
+          <div class="aid-sources">
+            <p>資料查核：<time datetime="2026-12-06">2026.12.06</time>｜依衛福部及臺南市衛生局公告整理。</p>
+            <p>官方資訊：<a href="https://1966.gov.tw/LTC/cp-6453-69940-207.html" target="_blank" rel="noopener">衛福部輔具服務</a>・<a href="https://www.tainan.gov.tw/news_content.aspx?n=4977&amp;s=8842730&amp;sms=9774" target="_blank" rel="noopener">台南市實施計畫</a>・<a href="https://www.gov.tw/News_Content_37_901955" target="_blank" rel="noopener">智慧輔具新制</a>・<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0070059" target="_blank" rel="noopener">申請及給付辦法</a></p>
+            <p>實際資格、項目、金額與文件，以政府最新規定及個案核定為準；外縣市民眾請洽實際居住地照管中心。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="aid-contact" id="aid-contact" aria-labelledby="aid-contact-title">
+        <div class="aid-container">
+          <h2 id="aid-contact-title">申請評估找1966，<br class="aid-mobile-break">核定後歡迎洽詢東光。</h2>
+          <p>尚未申請，先由照管中心協助；已取得核定通知，歡迎詢問適用品項與費用。</p>
+          <div class="aid-actions">
+            <a class="aid-button" href="tel:1966">{{icon:phone}} 撥打1966</a>
+            <a class="aid-button" href="tel:{{phone}}">{{icon:phone}} 電話洽詢 {{phone-display}}</a>
+            <a class="aid-button" href="https://line.me/ti/p/~{{phone}}" target="_blank" rel="noopener">{{icon:chat}} LINE 詢問</a>
+          </div>
+        </div>
+      </section>
+    </div>
