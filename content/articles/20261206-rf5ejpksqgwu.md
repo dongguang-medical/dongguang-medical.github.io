@@ -79,4 +79,4 @@ published: true
 
 更多行動輔具，可參考[行動輔具分類](/category/行動輔具/)；剛開始需要輔助行走的長輩，也可以看看〈[拐杖高度怎麼調？單點拐、四腳拐選法與上下樓梯走法](/articles/20261205-cfb21884088e/)〉。
 
-封面照片來源：[Pixabay](https://pixabay.com/photos/wheelchair-disability-lame-handicap-2489427/)（攝影：Counselling）
+封面照片來源：[Pixabay](https://pixabay.com/photos/wheelchair-disability-injured-749985/)（攝影：stevepb）
