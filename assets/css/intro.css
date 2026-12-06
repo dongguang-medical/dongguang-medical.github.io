@@ -859,6 +859,32 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   width: 100%;
 }
 
+/* ── Google 評論區（關於我們 #reviews）專用色 ──
+   這區刻意模仿 Google 評論的樣子，讓人一眼認出是 Google 的評分，
+   所以用 Google 自己的顏色，不用本站的橘色系；只在這一區有效。 */
+#reviews {
+  --google-blue:        #4285F4;  /* Google 標誌：藍 */
+  --google-green:       #34A853;  /* Google 標誌：綠 */
+  --google-yellow:      #FBBC04;  /* Google 標誌：黃，也是評分星星與比例條的顏色 */
+  --google-red:         #EA4335;  /* Google 標誌：紅 */
+  --google-link:        #1A73E8;  /* 評論卡的「顯示更多」連結 */
+  --google-text:        #5F6368;  /* 評分分布的文字 */
+  --google-star-empty:  #DADCE0;  /* 沒亮的星星 */
+  --google-track:       #E8EAED;  /* 評分比例條的底 */
+  /* 沒有大頭貼時 Google 給的彩色圓底（姓名首字是白字，換色要留意對比） */
+  --avatar-blue:   #5C6BC0;
+  --avatar-teal:   #00897B;
+  --avatar-purple: #8E24AA;
+  --avatar-orange: #EF6C00;
+  --avatar-brown:  #6D4C41;
+  --avatar-pink:   #D81B60;
+}
+
+.intro-g-logo .g-blue   { fill: var(--google-blue); }
+.intro-g-logo .g-green  { fill: var(--google-green); }
+.intro-g-logo .g-yellow { fill: var(--google-yellow); }
+.intro-g-logo .g-red    { fill: var(--google-red); }
+
 /* 沒有大頭貼時，Google 用彩色圓底加姓名首字；這裡照那個樣式給每人不同顏色 */
 .intro-review-avatar {
   width: 40px;
@@ -872,12 +898,12 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   justify-content: center;
   flex-shrink: 0;
 }
-.intro-avatar-blue   { background: #5C6BC0; }
-.intro-avatar-teal   { background: #00897B; }
-.intro-avatar-purple { background: #8E24AA; }
-.intro-avatar-orange { background: #EF6C00; }
-.intro-avatar-brown  { background: #6D4C41; }
-.intro-avatar-pink   { background: #D81B60; }
+.intro-avatar-blue   { background: var(--avatar-blue); }
+.intro-avatar-teal   { background: var(--avatar-teal); }
+.intro-avatar-purple { background: var(--avatar-purple); }
+.intro-avatar-orange { background: var(--avatar-orange); }
+.intro-avatar-brown  { background: var(--avatar-brown); }
+.intro-avatar-pink   { background: var(--avatar-pink); }
 
 .intro-review-name {
   font-size: var(--font-size-sm);
@@ -908,7 +934,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 /* 評論星星用 Google 的黃色，讓人一眼認出是 Google 評分 */
 .intro-review-stars,
 .intro-rating-stars-fill {
-  color: #FBBC04;
+  color: var(--google-yellow);
 }
 
 .intro-review-stars {
@@ -941,7 +967,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   font: inherit;
   font-size: var(--font-size-sm);
   font-weight: 600;
-  color: #1A73E8;
+  color: var(--google-link);
   cursor: pointer;
 }
 
@@ -978,7 +1004,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   letter-spacing: 1px;
   line-height: 1;
   margin: 8px 0 6px;
-  color: #DADCE0;
+  color: var(--google-star-empty);
 }
 
 .intro-rating-stars-fill {
@@ -1026,20 +1052,20 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   gap: 10px;
   align-items: center;
   font-size: var(--font-size-sm);
-  color: #5F6368;
+  color: var(--google-text);
 }
 
 .intro-rating-track {
   height: 10px;
   border-radius: 5px;
-  background: #E8EAED;
+  background: var(--google-track);
   overflow: hidden;
 }
 
 .intro-rating-fill {
   height: 100%;
   border-radius: 5px;
-  background: #FBBC04;
+  background: var(--google-yellow);
 }
 
 @media (max-width: 600px) {
