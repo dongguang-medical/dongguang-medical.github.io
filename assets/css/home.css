@@ -10,7 +10,7 @@
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 /* Preserve the reference's vertical crop at every width. The image scales with
    hero height; narrower viewports reveal less of the same horizontal canvas. */
-.dg-hero-photo img { position: absolute; width: auto; max-width: none; height: calc(100% * var(--hero-image-scale)); top: calc((1 - var(--hero-image-scale)) * 67%); left: var(--hero-focus-x); transform: translateX(calc(-1 * var(--hero-focus-x))); }
+.dg-hero-photo img { position: absolute; width: auto; max-width: none; height: calc(100% * var(--hero-image-scale)); top: calc((1 - var(--hero-image-scale)) * 67% - clamp(24px, 3vw, 48px)); left: var(--hero-focus-x); transform: translateX(calc(-1 * var(--hero-focus-x))); }
 .dg-hero-inner { width: calc(100% - 32px); max-width: var(--content-max-width); margin: auto; min-height: max(328px, calc(100vw / var(--hero-frame-ratio))); display: flex; align-items: flex-start; padding: 25px 0; }
 .dg-hero-copy { width: 100%; }
 .dg-hero-eyebrow, .dg-hero h1, .dg-hero-sub { max-width: 54%; }
