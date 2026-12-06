@@ -17,7 +17,7 @@
 .rental-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--color-border-light); }
 .rental-identity label { margin-left: 4px; font-weight: 700; font-size: var(--font-size-md); }
 .rental-identity select { width: 100%; min-height: 44px; padding: 0 34px 0 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A6A50' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--color-text-primary); font: inherit; font-size: var(--font-size-base); appearance: none; cursor: pointer; }
-.rental-identity select:hover { border-color: var(--color-primary-light); }
+.rental-identity select:hover { border-color: var(--color-primary); }
 .rental-identity select:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
 .rental-explain { position: relative; order: 1; }
 .rental-identity select { order: 2; }
@@ -48,7 +48,7 @@
 .rental-card-image img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
 .rental-card:hover .rental-card-image img { transform: scale(1.04); }
 .rental-card-image figcaption { position: absolute; right: 12px; bottom: 4px; color: var(--color-text-secondary); font-size: var(--font-size-sm); }
-.rental-stock { position: absolute; left: 12px; top: 0; z-index: 1; padding: 1px 10px; border-radius: var(--radius-full); background: var(--color-primary-dark); color: var(--color-surface); font-size: var(--font-size-sm); font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
+.rental-stock { position: absolute; left: 12px; top: 0; z-index: 1; padding: 1px 10px; border-radius: var(--radius-full); background: var(--color-primary-dark); color: var(--color-text-inverse); font-size: var(--font-size-sm); font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
 .rental-card.is-out .rental-stock { background: var(--color-bg-subtle); color: var(--color-text-secondary); }
 .rental-card-body { display: flex; flex-direction: column; align-items: center; padding: 0 16px 16px; }
 .rental-price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 4px; color: var(--color-primary); }
@@ -59,7 +59,7 @@
 .rental-calc span { color: var(--color-text-primary); }
 /* 預約詢問：整條外框按鈕；滑過時白字配深橘底（白字壓 --color-primary 對比不足） */
 .rental-card-link { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border: 1px solid var(--color-primary); border-radius: var(--radius-lg); color: var(--color-primary-dark); font-size: var(--font-size-base); font-weight: 700; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-.rental-card-link:hover, .rental-card-link:focus-visible { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
+.rental-card-link:hover, .rental-card-link:focus-visible { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-text-inverse); }
 .rental-footnote { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--color-border-light); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -85,7 +85,7 @@
   .rental-tab { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: var(--font-size-base); }
   .rental-tab::after { display: none; }
   /* 白字壓在 --color-primary 上對比不足，選中的標籤改用深一階的橘（同首頁） */
-  .rental-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
+  .rental-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-text-inverse); }
 }
 /* 手機：不分類切換，所有分類由上往下全部列出（rental.js 同一斷點不藏面板），
    拿掉分類標籤，改在每類上方顯示分類名稱；照片靠 loading="lazy" 滑到才載入 */

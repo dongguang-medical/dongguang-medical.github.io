@@ -26,7 +26,7 @@
   align-items: center;
   gap: 6px;
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-bottom: 20px;
 }
 
@@ -106,7 +106,7 @@
   left: 15px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   pointer-events: none;
 }
 
@@ -141,7 +141,7 @@
 .cat-chip.active {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 
 /* ── Category block on overview ── */
@@ -177,7 +177,7 @@
 
 .cat-cat-head .cat-cat-sub {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-left: 8px;
   font-weight: 400;
 }
@@ -228,7 +228,7 @@
   flex-shrink: 0;
   min-width: 4em;
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 /* ── 租賃專區說明 ── */
@@ -280,7 +280,7 @@
 /* Gallery */
 .cat-gallery-main {
   aspect-ratio: 4 / 3;
-  background: #fff;
+  background: var(--color-photo-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -306,7 +306,7 @@
 
 .cat-gallery-thumbs button {
   aspect-ratio: 1 / 1;
-  background: #fff;
+  background: var(--color-photo-bg);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: 4px;
@@ -328,7 +328,7 @@
 
 .cat-photo-note {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-top: 8px;
   text-align: center;
 }
@@ -369,7 +369,7 @@
 
 .cat-price-note {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-bottom: 16px;
 }
 
@@ -397,7 +397,7 @@
   justify-content: center;
   gap: 8px;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-md);
   font-family: var(--font-heading);
@@ -410,7 +410,7 @@
 
 .cat-cta-call:hover {
   background: var(--color-primary-dark);
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 
 /* 蝦皮下單：次要動作，用外框樣式讓電話仍是主要 CTA */
@@ -432,13 +432,13 @@
 
 .cat-cta-shopee:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 
 .cat-cta-sub {
   margin-top: 10px;
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 /* Description & specs */
@@ -627,7 +627,7 @@
   width: auto;
   background: none;
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-weight: 600;
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 6px;
@@ -720,7 +720,7 @@
   width: 190px;
   height: 190px;
   border: 2px solid var(--color-primary);
-  background-color: #fff;
+  background-color: var(--color-photo-bg);
   background-repeat: no-repeat;
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
   pointer-events: none;
@@ -736,7 +736,7 @@
   align-items: center;
   justify-content: center;
   padding: 32px;
-  background: rgba(20, 10, 4, 0.92);
+  background: rgba(var(--color-scrim-rgb), 0.92); /* 看大圖：同一種遮罩色，幾乎不透明 */
   cursor: zoom-out;
 }
 
@@ -749,7 +749,7 @@
   height: auto;
   max-height: 90vh;
   object-fit: contain;
-  background: #fff;
+  background: var(--color-photo-bg);
   padding: 8px;
 }
 
@@ -759,7 +759,7 @@
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: #fff;
+  color: var(--color-text-inverse);
   font-size: 3.75rem;
   line-height: 1;
   padding: 12px 20px;
@@ -779,7 +779,7 @@
 
 .cat-lightbox-nav:focus-visible,
 .cat-lightbox-close:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--color-text-inverse);
   outline-offset: 4px;
 }
 
@@ -794,7 +794,7 @@
   line-height: 1;
   background: none;
   border: none;
-  color: #fff;
+  color: var(--color-text-inverse);
   cursor: pointer;
 }
 
@@ -873,7 +873,7 @@
   height: 34px;
   border: none;
   border-radius: 50%;
-  color: #fff;
+  color: var(--color-text-inverse);
   cursor: pointer;
   transition: opacity var(--transition-fast);
 }
@@ -883,8 +883,8 @@
   opacity: 0.85;
 }
 
-.art-share-line { background: #06C755; }
-.art-share-fb { background: #1877F2; }
+.art-share-line { background: var(--color-line-brand); }
+.art-share-fb { background: var(--color-facebook-brand); }
 .art-share-copy { background: var(--color-text-secondary); }
 
 .art-share-copy.is-copied::after {
@@ -923,7 +923,7 @@
 
 .art-prod-photo {
   aspect-ratio: 4 / 3;
-  background: #fff;
+  background: var(--color-photo-bg);
   padding: 6px;
   border-bottom: 1px solid var(--color-border-light);
 }
@@ -1070,7 +1070,7 @@
 
 .art-date {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .art-head {

@@ -57,7 +57,7 @@
   justify-content: center;
   gap: 30px;
   font-size: var(--font-size-sm);
-  color: rgba(255,255,255,0.92);
+  color: var(--color-text-inverse);
   white-space: nowrap;
 }
 
@@ -65,7 +65,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #fff;
+  color: var(--color-text-inverse);
   text-decoration: none;
 }
 
@@ -81,7 +81,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #fff; /* 與資訊列其他項目（連結）同色 */
+  color: var(--color-text-inverse); /* 與資訊列其他項目（連結）同色 */
 }
 
 .intro-logo {
@@ -116,7 +116,7 @@
 
 .intro-logo-sub {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .intro-nav {
@@ -184,7 +184,7 @@
   bottom: -3px;
   height: 3px;
   border-radius: 3px;
-  background: var(--color-primary-light);
+  background: var(--color-primary);
   transform: scaleX(0);
   transition: transform 0.22s ease, background var(--transition-fast);
 }
@@ -219,7 +219,7 @@
 
 /* 租賃專區：細框藥丸低調強調，與文字式分類 tab 區隔 */
 .intro-nav a.nav-rental {
-  border: 1.5px solid var(--color-primary-light);
+  border: 1.5px solid var(--color-primary);
   color: var(--color-primary);
   border-radius: 999px;
   padding: 7px 18px;
@@ -237,7 +237,7 @@
 .intro-nav a.nav-rental:hover {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 
 /* 視窗變窄時逐步縮小 tab 字級與間距，避免一整排塞不下 */
@@ -278,7 +278,7 @@
   align-items: center;
   gap: 6px;
   background: var(--color-primary);
-  color: white;
+  color: var(--color-text-inverse);
   padding: 8px 16px;
   border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
@@ -290,7 +290,7 @@
 
 .intro-header-phone:hover {
   background: var(--color-primary-dark);
-  color: white;
+  color: var(--color-text-inverse);
 }
 
 .intro-hamburger {
@@ -337,7 +337,7 @@
   bottom: 0;
   left: 0;
   right: min(80vw, 300px); /* 只蓋抽屜以外的區域 */
-  background: rgba(30, 15, 6, 0.38);
+  background: var(--color-scrim);
   z-index: -1;
   opacity: 0;
   transition: opacity 0.28s ease;
@@ -401,7 +401,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .mnav-group {
   font-size: var(--font-size-sm);
   letter-spacing: 0.08em;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   padding: 12px 0 2px;
 }
 
@@ -461,7 +461,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   content: "›";
   font-size: var(--font-size-lg);
   line-height: 1;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   transition: transform 0.18s ease, color 0.18s ease;
 }
 
@@ -520,7 +520,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   border-radius: 999px;
   font-size: var(--font-size-base);
   font-weight: 600;
-  color: #fff;
+  color: var(--color-text-inverse);
   text-decoration: none;
   transition: filter var(--transition-fast);
 }
@@ -636,7 +636,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   align-items: center;
   gap: 8px;
   background: var(--color-primary);
-  color: white;
+  color: var(--color-text-inverse);
   padding: 12px 28px;
   border-radius: var(--radius-md);
   font-size: var(--font-size-base);
@@ -648,7 +648,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .btn-hero-primary:hover {
   background: var(--color-primary-dark);
-  color: white;
+  color: var(--color-text-inverse);
 }
 
 .btn-hero-outline {
@@ -828,7 +828,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .intro-equipment-card p {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   line-height: 1.65;
 }
 
@@ -864,7 +864,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: white;
+  color: var(--color-text-inverse);
   font-size: var(--font-size-base);
   font-weight: 500;
   display: flex;
@@ -887,7 +887,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .intro-review-meta {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-top: 1px;
 }
 
@@ -918,7 +918,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .intro-review-time {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .intro-review-text {
@@ -1072,13 +1072,17 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .intro-reviews-link:hover {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-text-inverse);
 }
 
 /* ── Footer ── */
 .intro-footer {
+  /* 頁尾只用三種透明度的白：內文、淡字（欄位標題、版權列）、細線 */
+  --footer-text:  rgba(255,255,255,0.72);
+  --footer-dim:   rgba(255,255,255,0.45);
+  --footer-line:  rgba(255,255,255,0.14);
   background: var(--color-footer-bg);
-  color: rgba(255,255,255,0.62);
+  color: var(--footer-text);
   padding: 30px 24px 14px;
 }
 
@@ -1091,7 +1095,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   gap: 32px;
   flex-wrap: wrap;
   padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255,255,255,0.10);
+  border-bottom: 1px solid var(--footer-line);
 }
 
 .intro-footer-brand {
@@ -1119,20 +1123,20 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.12);
-  color: #fff;
+  background: var(--footer-line);
+  color: var(--color-text-inverse);
   transition: background var(--transition-fast);
 }
 
 /* hover：底色轉各服務的品牌色，圖示維持白色 */
 .intro-footer .intro-footer-social a:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 
-.intro-footer .intro-footer-social a[aria-label="LINE"]:hover { background: #06C755; }
-.intro-footer .intro-footer-social a[aria-label="蝦皮商城"]:hover { background: #EE4D2D; }
-.intro-footer .intro-footer-social a[aria-label="Facebook"]:hover { background: #1877F2; }
+.intro-footer .intro-footer-social a[aria-label="LINE"]:hover { background: var(--color-line-brand); }
+.intro-footer .intro-footer-social a[aria-label="蝦皮商城"]:hover { background: var(--color-shopee-brand); }
+.intro-footer .intro-footer-social a[aria-label="Facebook"]:hover { background: var(--color-facebook-brand); }
 
 /* 電話與位置圖示僅在手機版顯示（桌面已有文字欄位） */
 .intro-footer-social a.intro-footer-social-mobile {
@@ -1142,13 +1146,13 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 /* 關於我們連結：桌面在社群圖示下方；手機版移至營業時間右側 */
 .intro-footer-about {
   font-size: var(--font-size-sm);
-  color: rgba(255,255,255,0.58);
+  color: var(--footer-text);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 .intro-footer-about:hover {
-  color: var(--color-primary-light);
+  color: var(--color-primary);
   text-decoration: underline;
 }
 
@@ -1181,7 +1185,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   font-family: var(--font-heading);
   font-size: var(--font-size-sm);
   font-weight: 600;
-  color: white;
+  color: var(--color-text-inverse);
   line-height: 1.3;
 }
 
@@ -1189,7 +1193,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   font-family: var(--font-heading);
   font-size: var(--font-size-sm);
   font-weight: 500;
-  color: rgba(255,255,255,0.45);
+  color: var(--footer-dim);
   margin-bottom: 12px;
 }
 
@@ -1204,7 +1208,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   align-items: flex-start;
   gap: 8px;
   font-size: var(--font-size-sm);
-  color: rgba(255,255,255,0.58);
+  color: var(--footer-text);
 }
 
 .intro-footer-col li svg {
@@ -1214,13 +1218,13 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 .intro-footer-col a {
-  color: rgba(255,255,255,0.58);
+  color: var(--footer-text);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 .intro-footer-col a:hover {
-  color: var(--color-primary-light);
+  color: var(--color-primary);
   text-decoration: underline;
 }
 
@@ -1249,24 +1253,24 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   flex-wrap: wrap;
   gap: 8px;
   font-size: var(--font-size-sm);
-  color: rgba(255,255,255,0.25);
+  color: var(--footer-dim);
 }
 
 /* 員工登入（商品管理後台）：低調放在版權列旁，顧客不會誤點，
    店裡要改商品時在任何一頁的頁尾都找得到。實際權限由 GitHub 登入把關 */
 .intro-footer-staff {
-  color: rgba(255,255,255,0.32);
+  color: var(--footer-dim);
   text-decoration: none;
   padding: 2px 9px;
-  border: 1px solid rgba(255,255,255,0.16);
+  border: 1px solid var(--footer-line);
   border-radius: var(--radius-full);
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .intro-footer-staff:hover,
 .intro-footer-staff:focus-visible {
-  color: rgba(255,255,255,0.72);
-  border-color: rgba(255,255,255,0.42);
+  color: var(--footer-text);
+  border-color: var(--footer-dim);
 }
 
 /* ── Equipment card clickable ── */
@@ -1304,7 +1308,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .intro-equipment-cat-link:hover {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 
 /* ── Equipment slide-up transition ── */
@@ -1360,7 +1364,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   font-family: var(--font-heading);
   font-size: clamp(var(--font-size-md), 2.8vw, var(--font-size-xl));
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   cursor: pointer;
   transition: color var(--transition-fast);
 }
@@ -1384,7 +1388,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .intro-equip-note {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 /* ── Slim hero（首頁：重點讓給聯絡資訊與商品目錄）── */
@@ -1471,7 +1475,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 .intro-cat-chip-more {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .intro-cat-card h3 {
@@ -1673,7 +1677,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-cat-count {
   font-size: var(--font-size-sm);
   font-weight: 400;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-left: 8px;
 }
 
@@ -1694,7 +1698,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-cat-note {
   text-align: center;
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-top: 18px;
 }
 
@@ -1706,13 +1710,13 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 .intro-footer-links a {
-  color: rgba(255,255,255,0.72);
+  color: var(--footer-text);
   font-size: var(--font-size-sm);
   text-decoration: none;
 }
 
 .intro-footer-links a:hover {
-  color: #fff;
+  color: var(--color-text-inverse);
 }
 
 /* ── /about/ 頁尾 CTA ── */
@@ -1893,7 +1897,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .ab-btn-primary {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-text-inverse);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1905,7 +1909,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   border: 1.5px solid var(--color-primary);
 }
 
-.ab-btn-line svg { color: #06C755; } /* LINE 官方綠 */
+.ab-btn-line svg { color: var(--color-line-brand); } /* LINE 官方綠 */
 .ab-btn-line:hover { box-shadow: var(--shadow-hover); }
 
 .ab-hero-photo img {
@@ -2095,7 +2099,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   height: 28px;
   border-radius: 50%;
   background: var(--color-primary);
-  color: white;
+  color: var(--color-text-inverse);
   font-size: var(--font-size-base);
 }
 
