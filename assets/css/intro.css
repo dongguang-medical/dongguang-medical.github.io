@@ -487,9 +487,9 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   outline-offset: 2px;
 }
 
+/* 選中：只換成橘色字，不加粗 */
 .hb-tab[aria-current="true"],
 .rental-tab[aria-current="true"] {
-  font-weight: 700;
   color: var(--text-accent);
 }
 
