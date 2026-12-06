@@ -25,8 +25,10 @@
 .aid-button-primary:hover { filter: var(--hover-darken); }
 .aid-button-outline { color: var(--text-accent); border-color: var(--text-accent); background: var(--bg-card); }
 .aid-button-outline:hover { background: var(--bg-tint); }
-.aid-hero-photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-tint); }
-.aid-hero-photo img { width: 100%; height: 345px; object-fit: cover; object-position: right center; }
+.aid-hero-photo { width: 100%; max-width: 420px; margin: 0 auto; overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-card); }
+.aid-hero-photo a { display: block; cursor: zoom-in; }
+.aid-hero-photo img { width: 100%; height: auto; }
+.aid-hero-photo figcaption { padding: 8px 12px; text-align: center; font-size: var(--font-size-sm); color: var(--text-sub); }
 .aid-warning { margin-top: 36px; border: 1px solid var(--line-border); border-left: 5px solid var(--accent); border-radius: var(--radius-md); background: var(--bg-card); padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
 .aid-warning svg, .aid-warning strong { color: var(--text-accent); }
 .aid-warning strong { font-size: var(--font-size-md); flex-shrink: 0; }
@@ -115,7 +117,6 @@
   .aid-hero { padding: 20px 0 32px; }
   .aid-guide .cat-breadcrumb { font-size: var(--font-size-sm); margin-bottom: 22px; }
   .aid-hero-grid, .aid-stage-grid, .aid-basics-grid, .aid-preparation-grid { grid-template-columns: 1fr; gap: 22px; }
-  .aid-hero-photo img { height: 230px; }
   .aid-lead { font-size: var(--font-size-base); margin-top: 16px; }
   .aid-actions { gap: 10px; margin-top: 22px; }
   .aid-hero .aid-button { padding: 10px 14px; font-size: var(--font-size-sm); }
