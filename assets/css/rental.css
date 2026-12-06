@@ -8,11 +8,7 @@
 .intro-header.header-hidden ~ .cat-main .rental-side { top: 16px; }
 .rental-side h2 { margin: 0 0 8px 12px; font-size: var(--font-size-md); }
 .rental-tabs { display: flex; flex-direction: column; gap: 2px; }
-.rental-tab { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border-radius: var(--radius-md); color: var(--color-text-secondary); font-size: var(--font-size-base); transition: background var(--transition-fast), color var(--transition-fast); }
-.rental-tab:hover { background: var(--color-primary-pale); color: var(--color-primary-dark); }
-.rental-tab[aria-current="true"] { background: var(--color-primary-pale); color: var(--color-primary-dark); font-weight: 700; }
-.rental-tab:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
-.rental-icon { width: 18px; height: 18px; flex: none; }
+/* 目錄連結 .rental-tab 的樣式與手機選單共用，寫在 intro.css「目錄連結（共用）」 */
 .rental-help { margin: 20px 0 0; padding: 16px 12px 0; border-top: 1px solid var(--color-border-light); font-size: var(--font-size-base); }
 .rental-help b { display: block; margin-bottom: 2px; }
 .rental-help a { color: var(--color-primary-dark); text-decoration: underline; text-underline-offset: 3px; }
@@ -67,7 +63,7 @@
 .rental-footnote { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--color-border-light); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 
 @media (prefers-reduced-motion: reduce) {
-  .rental-side, .rental-tab, .rental-card, .rental-card-image img, .rental-card-link { transition: none; }
+  .rental-side, .rental-card, .rental-card-image img, .rental-card-link { transition: none; }
   .rental-card:hover, .rental-card:hover .rental-card-image img { transform: none; }
 }
 @media (max-width: 1180px) {
@@ -86,7 +82,8 @@
   .rental-explain { margin-left: auto; }
   .rental-explain > div { left: auto; right: 0; }
   .rental-tabs { flex-direction: row; flex-wrap: wrap; gap: 8px; }
-  .rental-tab { min-height: 44px; padding: 0 16px; gap: 6px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: var(--font-size-base); }
+  .rental-tab { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: var(--font-size-base); }
+  .rental-tab[aria-current="true"]::before { display: none; }
   /* 白字壓在 --color-primary 上對比不足，選中的標籤改用深一階的橘（同首頁） */
   .rental-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
 }

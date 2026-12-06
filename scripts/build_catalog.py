@@ -1436,12 +1436,9 @@ def home_category_browser(products):
             continue
         i = len(tabs)
         cat_url = url_path(f"category/{name}/")
-        icon = (f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-                f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                f'{CAT_ICONS.get(name, "")}</svg>')
         current = ' aria-current="true"' if i == 0 else ""
         tabs.append(f'<a class="hb-tab" href="{cat_url}" data-panel="hb-panel-{i}"{current}>'
-                    f'{icon}<span>{esc(name)}</span></a>')
+                    f'{esc(name)}</a>')
         subs = "・".join(esc(x) for x in NAV_SUBS.get(name, [])[:5])
         cards = "\n".join(product_card(p) for p in items)
         hidden = "" if i == 0 else " hidden"
@@ -1766,12 +1763,8 @@ def build_rental_page(products):
     """獨立租賃價目表，不混用販售商品的價格與 rentable 標記。"""
     rental_data = json.loads((ROOT / "content/rental.json").read_text(encoding="utf-8"))
     items = rental_data["items"]
-    icons = {
-        "行動輔具": '<circle cx="14" cy="4" r="2"/><path d="M13 8v7h7l3 6M13 10h6M10 12a7 7 0 1 0 7 8"/>',
-        "步行輔具": '<path d="M7 21 9 4h8l2 17M8 12h10M6 21h3m9 0h3M9 7h8"/>',
-        "個人照顧": '<path d="M3 20V7m0 10h21v-5H3m21 0v8M6 12V8h6v4m0-2h9a3 3 0 0 1 3 3"/>',
-        "呼吸與量測": '<rect x="6" y="3" width="14" height="18" rx="3"/><path d="M10 8h6m-3-3v6M9 16h2l2-3 2 5 2-2h1M10 21v2m6-2v2"/>',
-    }
+    # 租賃分類（依此順序顯示）
+    categories = ["行動輔具", "步行輔具", "個人照顧", "呼吸與量測"]
     # 分類錨點代稱：租賃頁分類連結為 /rental/#代稱，分享出去的連結靠它，定了就不要改；
     # 新增分類時要在這裡補一個英文代稱（小寫英文與連字號）。
     slugs = {
@@ -1780,10 +1773,6 @@ def build_rental_page(products):
         "個人照顧": "personal-care",
         "呼吸與量測": "breathing",
     }
-    def icon(category):
-        return ('<svg class="rental-icon" viewBox="0 0 28 26" fill="none" '
-                'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
-                f'stroke-linejoin="round" aria-hidden="true">{icons[category]}</svg>')
 
     # 預估補助依長照身分別試算，比率同補助試算頁（assets/js/subsidy.js）：
     # 長期照顧服務申請及給付辦法附表五，E、F 碼（含輔具租賃）
@@ -1795,14 +1784,14 @@ def build_rental_page(products):
     identities = [("3", "一般戶", 30), ("2", "中低收入戶", 10), ("1", "低收入戶", 0)]
 
     tabs, panels = [], []
-    for i, category in enumerate(icons):
+    for i, category in enumerate(categories):
         cat_items = [item for item in items if item["category"] == category]
         if category not in slugs:
             raise ValueError(f'租賃分類缺少英文代稱（build_rental_page 的 slugs）：{category}')
         pid = slugs[category]
         cur = ' aria-current="true"' if i == 0 else ""
         tabs.append(f'<a class="rental-tab" href="#{pid}" data-panel="{pid}"{cur}>'
-                    f'{icon(category)}<span>{esc(category)}</span></a>')
+                    f'{esc(category)}</a>')
         cards = []
         for item in cat_items:
             stock = item["stock"]

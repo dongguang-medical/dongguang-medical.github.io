@@ -405,7 +405,13 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   padding: 12px 0 2px;
 }
 
-.mnav-scroll a {
+/* ── 目錄連結（共用）──
+   手機選單、首頁「全部商品」左側目錄（.hb-tab）、租賃專區左側目錄（.rental-tab）都用這組樣式，
+   要改三處一起改這裡：深色字；滑過淡橘底；所在項目橘字＋左側橘線。
+   首頁與租賃專區在窄螢幕改成上方的圓角標籤，另寫在 home.css、rental.css 的窄螢幕區段。 */
+.mnav-scroll a,
+.hb-tab,
+.rental-tab {
   position: relative;
   display: block;
   padding: 9px 12px;
@@ -416,19 +422,31 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 @media (hover: hover) {
-  .mnav-scroll a:hover {
+  .mnav-scroll a:hover,
+  .hb-tab:hover,
+  .rental-tab:hover {
     background: var(--color-primary-pale);
     color: var(--color-primary);
   }
 }
 
-/* 所在頁：橘字＋左側橘線 */
-.mnav-scroll a.active {
+.hb-tab:focus-visible,
+.rental-tab:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+/* 所在頁／目前分類：橘字＋左側橘線 */
+.mnav-scroll a.active,
+.hb-tab[aria-current="true"],
+.rental-tab[aria-current="true"] {
   color: var(--color-primary);
   font-weight: 500;
 }
 
-.mnav-scroll a.active::before {
+.mnav-scroll a.active::before,
+.hb-tab[aria-current="true"]::before,
+.rental-tab[aria-current="true"]::before {
   content: "";
   position: absolute;
   left: 0;
