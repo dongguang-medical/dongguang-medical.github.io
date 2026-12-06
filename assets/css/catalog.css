@@ -25,7 +25,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   margin-bottom: 20px;
 }
@@ -62,7 +62,7 @@
 
 .cat-page-head h1 {
   font-family: var(--font-heading);
-  font-size: clamp(22px, 4vw, 32px);
+  font-size: clamp(1.375rem, 4vw, 2rem);
   font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.4;
@@ -70,7 +70,7 @@
 }
 
 .cat-page-head p {
-  font-size: 15px;
+  font-size: var(--font-size-base);
   color: var(--color-text-secondary);
   max-width: 560px;
   margin: 0 auto;
@@ -87,7 +87,7 @@
 .cat-search input {
   width: 100%;
   padding: 11px 16px 11px 42px;
-  font-size: 15px;
+  font-size: var(--font-size-base);
   font-family: var(--font-primary);
   color: var(--color-text-primary);
   background: var(--color-surface);
@@ -122,7 +122,7 @@
 .cat-chip {
   display: inline-block;
   padding: 6px 16px;
-  font-size: 14px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--color-text-secondary);
   background: var(--color-surface);
@@ -161,7 +161,7 @@
 
 .cat-cat-head h2 {
   font-family: var(--font-heading);
-  font-size: clamp(18px, 2.6vw, 22px);
+  font-size: clamp(1.125rem, 2.6vw, 1.375rem);
   font-weight: 700;
   color: var(--color-text-primary);
 }
@@ -176,7 +176,7 @@
 }
 
 .cat-cat-head .cat-cat-sub {
-  font-size: 13px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   margin-left: 8px;
   font-weight: 400;
@@ -184,7 +184,7 @@
 
 .cat-cat-more {
   flex-shrink: 0;
-  font-size: 13px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   color: var(--color-primary);
   text-decoration: none;
@@ -214,7 +214,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--font-size-sm);
   color: var(--color-text-primary);
 }
 
@@ -227,7 +227,7 @@
 .cat-offer-label {
   flex-shrink: 0;
   min-width: 4em;
-  font-size: 13px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
@@ -238,7 +238,7 @@
   background: rgba(var(--color-primary-rgb), 0.16);
   border-left: 4px solid var(--color-primary);
   border-radius: 0 var(--radius-md, 8px) var(--radius-md, 8px) 0;
-  font-size: 14px;
+  font-size: var(--font-size-sm);
   line-height: 1.85;
   color: var(--color-text-primary);
 }
@@ -255,7 +255,7 @@
   border-radius: var(--radius-md);
   padding: 40px 20px;
   color: var(--color-text-secondary);
-  font-size: 15px;
+  font-size: var(--font-size-base);
   line-height: 1.9;
 }
 
@@ -327,7 +327,7 @@
 }
 
 .cat-photo-note {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   margin-top: 8px;
   text-align: center;
@@ -336,7 +336,7 @@
 /* Info column */
 .cat-product-info h1 {
   font-family: var(--font-heading);
-  font-size: clamp(22px, 3.4vw, 30px);
+  font-size: clamp(1.375rem, 3.4vw, 1.875rem);
   font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.45;
@@ -344,7 +344,7 @@
 }
 
 .cat-product-brand {
-  font-size: 14px;
+  font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
   margin-bottom: 14px;
 }
@@ -355,7 +355,7 @@
 
 .cat-product-price {
   font-family: var(--font-heading);
-  font-size: 28px;
+  font-size: var(--font-size-xl);
   font-weight: 700;
   color: var(--color-primary);
   margin-bottom: 4px;
@@ -363,12 +363,12 @@
 }
 
 .cat-product-price.cat-price-ask {
-  font-size: 20px;
+  font-size: var(--font-size-lg);
   color: var(--color-text-secondary);
 }
 
 .cat-price-note {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   margin-bottom: 16px;
 }
@@ -401,7 +401,7 @@
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-md);
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: var(--font-size-base);
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 2px 6px rgba(var(--color-primary-rgb), 0.30);
@@ -424,7 +424,7 @@
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-md);
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: var(--font-size-base);
   font-weight: 700;
   text-decoration: none;
   transition: background var(--transition-fast), color var(--transition-fast);
@@ -437,7 +437,7 @@
 
 .cat-cta-sub {
   margin-top: 10px;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
@@ -453,7 +453,7 @@
 
 .cat-block > h2 {
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: var(--color-text-primary);
   padding-bottom: 10px;
@@ -464,7 +464,7 @@
 .cat-desc {
   color: var(--color-text-secondary);
   line-height: 1.95;
-  font-size: 15px;
+  font-size: var(--font-size-base);
 }
 
 .cat-desc p {
@@ -537,7 +537,7 @@
 .cat-desc .md-table table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--font-size-sm);
   line-height: 1.7;
 }
 
@@ -586,7 +586,7 @@
 .cat-spec-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--font-size-sm);
 }
 
 .cat-spec-table th,
@@ -626,7 +626,7 @@
 .cat-variant-table thead th {
   width: auto;
   background: none;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   font-weight: 600;
   border-bottom: 1px solid var(--color-border);
@@ -654,11 +654,11 @@
 
 /* 法定標示：查證用的小字，刻意不搶版面 */
 .cat-legal h2 {
-  font-size: 15px;
+  font-size: var(--font-size-base);
 }
 
 .cat-legal-body {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   line-height: 1.9;
   color: var(--color-text-secondary);
 }
@@ -672,7 +672,7 @@
 /* Related products */
 .cat-related h2 {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: var(--color-text-primary);
   margin-bottom: 16px;
@@ -760,7 +760,7 @@
   background: none;
   border: none;
   color: #fff;
-  font-size: 60px;
+  font-size: 3.75rem;
   line-height: 1;
   padding: 12px 20px;
   cursor: pointer;
@@ -790,7 +790,7 @@
   position: absolute;
   top: 12px;
   right: 20px;
-  font-size: 36px;
+  font-size: 2.25rem;
   line-height: 1;
   background: none;
   border: none;
@@ -829,11 +829,11 @@
 }
 
 .art-rail-block {
-  font-size: 13px;
+  font-size: var(--font-size-xs);
 }
 
 .art-rail-h {
-  font-size: 14px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
   color: var(--color-text-primary);
   margin-bottom: 10px;
@@ -892,7 +892,7 @@
   position: absolute;
   left: calc(100% + 6px);
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   color: var(--color-text-secondary);
 }
@@ -936,7 +936,7 @@
 
 .art-prod-name {
   padding: 8px 10px 0;
-  font-size: 13px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   line-height: 1.5;
   color: var(--color-text-primary);
@@ -944,7 +944,7 @@
 
 .art-prod-price {
   padding: 2px 10px 10px;
-  font-size: 13px;
+  font-size: var(--font-size-xs);
   font-weight: 700;
   color: var(--color-primary);
 }
@@ -970,7 +970,7 @@
 }
 
 .art-others .art-date {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }
 
 @media (min-width: 1160px) {
@@ -1055,7 +1055,7 @@
 
 .art-card-body h2 {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.5;
@@ -1063,13 +1063,13 @@
 }
 
 .art-card-body p {
-  font-size: 14px;
+  font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
   line-height: 1.8;
 }
 
 .art-date {
-  font-size: 13px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
@@ -1081,7 +1081,7 @@
 
 .art-head h1 {
   font-family: var(--font-heading);
-  font-size: clamp(22px, 4vw, 30px);
+  font-size: clamp(1.375rem, 4vw, 1.875rem);
   font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.45;
@@ -1106,7 +1106,7 @@
 
 .art-cover figcaption {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
   text-align: right;
 }
@@ -1117,7 +1117,7 @@
 }
 
 .art-body {
-  font-size: 16px;
+  font-size: var(--font-size-base);
   color: var(--color-text-primary);
 }
 
@@ -1131,9 +1131,9 @@
   margin: 28px 0 10px;
 }
 
-.art-body h2 { font-size: 21px; }
-.art-body h3 { font-size: 18px; }
-.art-body h4 { font-size: 16px; }
+.art-body h2 { font-size: var(--font-size-lg); }
+.art-body h3 { font-size: var(--font-size-md); }
+.art-body h4 { font-size: var(--font-size-base); }
 
 .art-body img {
   display: block;

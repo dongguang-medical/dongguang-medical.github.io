@@ -6,30 +6,30 @@
 .rental-layout { margin-top: 8px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
 .rental-side { position: sticky; z-index: 7; top: calc(var(--header-total) + 16px); padding-right: 14px; border-right: 1px solid var(--color-border-light); transition: top .28s ease; }
 .intro-header.header-hidden ~ .cat-main .rental-side { top: 16px; }
-.rental-side h2 { margin: 0 0 8px 12px; font-size: 18px; }
+.rental-side h2 { margin: 0 0 8px 12px; font-size: var(--font-size-md); }
 .rental-tabs { display: flex; flex-direction: column; gap: 2px; }
-.rental-tab { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border-radius: var(--radius-md); color: var(--color-text-secondary); font-size: 16px; transition: background var(--transition-fast), color var(--transition-fast); }
+.rental-tab { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border-radius: var(--radius-md); color: var(--color-text-secondary); font-size: var(--font-size-base); transition: background var(--transition-fast), color var(--transition-fast); }
 .rental-tab:hover { background: var(--color-primary-pale); color: var(--color-primary-dark); }
 .rental-tab[aria-current="true"] { background: var(--color-primary-pale); color: var(--color-primary-dark); font-weight: 700; }
 .rental-tab:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
 .rental-icon { width: 18px; height: 18px; flex: none; }
-.rental-help { margin: 20px 0 0; padding: 16px 12px 0; border-top: 1px solid var(--color-border-light); font-size: 15px; }
+.rental-help { margin: 20px 0 0; padding: 16px 12px 0; border-top: 1px solid var(--color-border-light); font-size: var(--font-size-base); }
 .rental-help b { display: block; margin-bottom: 2px; }
 .rental-help a { color: var(--color-primary-dark); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 補助身分：放在左側目錄、分類下方 */
 .rental-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--color-border-light); }
-.rental-identity label { margin-left: 12px; font-weight: 700; font-size: 17px; }
-.rental-identity select { width: 100%; min-height: 44px; padding: 0 34px 0 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A6A50' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--color-text-primary); font: inherit; font-size: 15px; appearance: none; cursor: pointer; }
+.rental-identity label { margin-left: 12px; font-weight: 700; font-size: var(--font-size-md); }
+.rental-identity select { width: 100%; min-height: 44px; padding: 0 34px 0 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238A6A50' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--color-text-primary); font: inherit; font-size: var(--font-size-base); appearance: none; cursor: pointer; }
 .rental-identity select:hover { border-color: var(--color-primary-light); }
 .rental-identity select:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
 .rental-explain { position: relative; order: 1; }
 .rental-identity select { order: 2; }
-.rental-explain summary { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; color: var(--color-text-secondary); font-size: 14px; cursor: pointer; list-style: none; }
+.rental-explain summary { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; color: var(--color-text-secondary); font-size: var(--font-size-sm); cursor: pointer; list-style: none; }
 .rental-explain summary::-webkit-details-marker { display: none; }
 .rental-explain summary svg { display: block; }
 .rental-explain summary:hover { color: var(--color-primary-dark); }
-.rental-explain > div { position: absolute; left: 0; top: 100%; z-index: 6; width: min(340px, 86vw); padding: 14px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-hover); color: var(--color-text-secondary); font-size: 14px; line-height: 1.7; }
+.rental-explain > div { position: absolute; left: 0; top: 100%; z-index: 6; width: min(340px, 86vw); padding: 14px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-hover); color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: 1.7; }
 .rental-explain > div p + p, .rental-explain > div ul + p { margin-top: 8px; }
 .rental-explain > div b { color: var(--color-text-primary); }
 .rental-explain > div ul { margin: 2px 0 0; padding-left: 1.2em; list-style: disc; }
@@ -47,24 +47,24 @@
 .rental-card { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; min-width: 0; border-radius: 14px; background: var(--color-surface); box-shadow: var(--shadow-card); overflow: hidden; text-align: center; transition: box-shadow .2s ease, transform .2s ease; }
 .rental-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
 .rental-card-title { align-self: end; padding: 16px 16px 0; }
-.rental-card h3 { font-size: 20px; font-weight: 700; line-height: 1.4; }
+.rental-card h3 { font-size: var(--font-size-lg); font-weight: 700; line-height: 1.4; }
 .rental-card-image { position: relative; aspect-ratio: 4 / 3; margin: 8px 0; padding: 0 12px; overflow: hidden; }
 .rental-card-image img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
 .rental-card:hover .rental-card-image img { transform: scale(1.04); }
-.rental-card-image figcaption { position: absolute; right: 12px; bottom: 4px; color: var(--color-text-secondary); font-size: 11px; }
-.rental-stock { position: absolute; left: 12px; top: 0; z-index: 1; padding: 1px 10px; border-radius: var(--radius-full); background: var(--color-primary-dark); color: var(--color-surface); font-size: 13px; font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
+.rental-card-image figcaption { position: absolute; right: 12px; bottom: 4px; color: var(--color-text-secondary); font-size: var(--font-size-xs); }
+.rental-stock { position: absolute; left: 12px; top: 0; z-index: 1; padding: 1px 10px; border-radius: var(--radius-full); background: var(--color-primary-dark); color: var(--color-surface); font-size: var(--font-size-xs); font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
 .rental-card.is-out .rental-stock { background: var(--color-bg-subtle); color: var(--color-text-secondary); }
 .rental-card-body { display: flex; flex-direction: column; align-items: center; padding: 0 16px 16px; }
 .rental-price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 4px; color: var(--color-primary); }
-.rental-price strong { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.rental-price small { color: var(--color-text-secondary); font-size: 14px; }
+.rental-price strong { font-size: var(--font-size-display-sm); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.rental-price small { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .rental-dollar { margin-right: 2px; font-size: .7em; font-weight: 700; }
-.rental-calc, .rental-deposit { color: var(--color-text-secondary); font-size: 14px; font-variant-numeric: tabular-nums; }
+.rental-calc, .rental-deposit { color: var(--color-text-secondary); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
 .rental-calc span { color: var(--color-text-primary); }
 /* 預約詢問：整條外框按鈕；滑過時白字配深橘底（白字壓 --color-primary 對比不足） */
-.rental-card-link { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border: 1px solid var(--color-primary); border-radius: var(--radius-lg); color: var(--color-primary-dark); font-size: 15px; font-weight: 700; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.rental-card-link { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border: 1px solid var(--color-primary); border-radius: var(--radius-lg); color: var(--color-primary-dark); font-size: var(--font-size-base); font-weight: 700; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .rental-card-link:hover, .rental-card-link:focus-visible { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
-.rental-footnote { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--color-border-light); color: var(--color-text-secondary); font-size: 14px; }
+.rental-footnote { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--color-border-light); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 
 @media (prefers-reduced-motion: reduce) {
   .rental-side, .rental-tab, .rental-card, .rental-card-image img, .rental-card-link { transition: none; }
@@ -80,13 +80,13 @@
   .rental-side { position: static; padding: 0; border-right: 0; margin-bottom: 18px; }
   .rental-side h2, .rental-help { display: none; }
   .rental-identity { flex-wrap: nowrap; justify-content: flex-start; gap: 12px; margin-top: 14px; padding-top: 0; border-top: 0; }
-  .rental-identity label { margin-left: 0; font-size: 16px; white-space: nowrap; }
+  .rental-identity label { margin-left: 0; font-size: var(--font-size-base); white-space: nowrap; }
   .rental-identity select { width: auto; flex: 1; max-width: 280px; }
   .rental-identity select, .rental-explain { order: 0; }
   .rental-explain { margin-left: auto; }
   .rental-explain > div { left: auto; right: 0; }
   .rental-tabs { flex-direction: row; flex-wrap: wrap; gap: 8px; }
-  .rental-tab { min-height: 44px; padding: 0 16px; gap: 6px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: 15px; }
+  .rental-tab { min-height: 44px; padding: 0 16px; gap: 6px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: var(--font-size-base); }
   /* 白字壓在 --color-primary 上對比不足，選中的標籤改用深一階的橘（同首頁） */
   .rental-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-surface); }
 }
@@ -97,17 +97,17 @@
   .rental-tabs { display: none; }
   .rental-identity { margin-top: 0; }
   .rental-panel + .rental-panel { margin-top: 28px; }
-  .rental-panel-title.visually-hidden { position: static; width: auto; height: auto; margin: 0 0 12px; overflow: visible; clip: auto; white-space: normal; font-size: 19px; }
+  .rental-panel-title.visually-hidden { position: static; width: auto; height: auto; margin: 0 0 12px; overflow: visible; clip: auto; white-space: normal; font-size: var(--font-size-md); }
 }
 @media (max-width: 600px) {
   .rental-identity select { min-width: 0; }
   .rental-card { border-radius: 12px; }
   .rental-card-title { padding: 12px 10px 0; }
   .rental-card-image { padding: 0 8px; }
-  .rental-stock { left: 8px; padding: 0 8px; font-size: 12px; }
+  .rental-stock { left: 8px; padding: 0 8px; font-size: var(--font-size-xs); }
   .rental-card-body { padding: 0 10px 12px; }
-  .rental-card h3 { font-size: 17px; }
-  .rental-card-link { min-height: 40px; margin-top: 10px; font-size: 14px; }
-  .rental-price strong { font-size: 26px; }
-  .rental-price small, .rental-calc, .rental-deposit { font-size: 13px; }
+  .rental-card h3 { font-size: var(--font-size-md); }
+  .rental-card-link { min-height: 40px; margin-top: 10px; font-size: var(--font-size-sm); }
+  .rental-price strong { font-size: var(--font-size-xl); }
+  .rental-price small, .rental-calc, .rental-deposit { font-size: var(--font-size-xs); }
 }

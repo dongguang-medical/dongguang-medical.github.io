@@ -10,10 +10,10 @@
 :root {
   --card-photo-ratio:   6 / 5;   /* 商品照片框的寬高比 */
   --card-photo-padding: 6px;     /* 照片與照片框邊緣的留白 */
-  --card-name-size:     18px;    /* 品名字級 */
-  --card-brand-size:    14px;    /* 品牌字級 */
-  --card-price-size:    22px;    /* 價格字級 */
-  --card-ask-size:      18px;    /* 「歡迎洽詢」字級 */
+  --card-name-size:     var(--font-size-md);    /* 品名字級 */
+  --card-brand-size:    var(--font-size-sm);    /* 品牌字級 */
+  --card-price-size:    var(--font-size-lg);    /* 價格字級 */
+  --card-ask-size:      var(--font-size-md);    /* 「歡迎洽詢」字級 */
   --card-gap-row:       22px;    /* 卡片列表的上下間距 */
   --card-gap-col:       18px;    /* 卡片列表的左右間距（輪播也用這個） */
 }
@@ -115,7 +115,7 @@
   display: inline-block;
   padding: 2px 7px;
   border-radius: 4px;
-  font-size: 13px;
+  font-size: var(--font-size-xs);
   font-weight: 500;
   white-space: nowrap;
   color: var(--color-primary-dark);

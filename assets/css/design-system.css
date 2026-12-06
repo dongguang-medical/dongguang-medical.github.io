@@ -29,13 +29,16 @@
   /* Typography */
   --font-primary:  'Noto Sans TC', 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', sans-serif;
   --font-heading:  'Noto Sans TC', 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', sans-serif;
-  --font-size-xs:   11px;
-  --font-size-sm:   13px;
-  --font-size-base: 15px;
-  --font-size-md:   16px;
-  --font-size-lg:   18px;
-  --font-size-xl:   22px;
-  --font-size-2xl:  28px;
+  /* 字級（全站統一用這幾級，單位 rem：1rem = 瀏覽器預設 16px，使用者把字放大時會跟著變大）
+     要全站放大縮小，改這裡的數值即可 */
+  --font-size-xs:   0.8125rem; /* 13px 小字：日期、圖說、麵包屑、標籤 */
+  --font-size-sm:   0.875rem;  /* 14px 次要文字：卡片摘要、說明 */
+  --font-size-base: 1rem;      /* 16px 內文、按鈕 */
+  --font-size-md:   1.125rem;  /* 18px 小標題、商品品名 */
+  --font-size-lg:   1.375rem;  /* 22px 區塊標題、價格 */
+  --font-size-xl:   1.75rem;   /* 28px 頁面大標 */
+  --font-size-display-sm: 2rem;   /* 32px 特大標題（窄螢幕） */
+  --font-size-display:    2.5rem; /* 40px 特大標題：首頁主標題 */
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-bold:   700;
@@ -86,7 +89,7 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 100%;  /* 跟著使用者的瀏覽器字級設定；預設等於 16px */
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   /* 一律預留捲軸的位置：短到不用捲動的頁面（沒有捲軸）才不會比其他頁寬一條捲軸，
@@ -177,7 +180,7 @@ tainan-aid-chat {
   --tac-line:        var(--color-border);          /* 框線 */
   --tac-user:        var(--color-primary-pale);    /* 使用者提問泡泡底色 */
   --tac-font:        var(--font-primary);
-  --tac-font-size:   15px;                         /* 對話面板內文字大小 */
+  --tac-font-size:   var(--font-size-base);                       /* 對話面板內文字大小 */
 
   /* 開啟按鈕 */
   --tac-label:            "問問AI";                 /* 電腦版按鈕上的字（要加引號） */
