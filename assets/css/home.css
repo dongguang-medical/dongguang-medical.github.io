@@ -18,15 +18,34 @@
 .dg-hero-eyebrow { color: var(--text-accent); font-size: var(--font-size-base); font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--accent); padding-left: 12px; }
 .dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--text-main); font-size: var(--font-size-3xl); line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
 .dg-hero-sub { color: var(--text-sub); font-size: var(--font-size-base); line-height: 1.85; }
-.dg-hero .dg-hero-search { width: 100%; max-width: 480px; margin: 26px 0 0; }
-.dg-hero-search input { min-height: 52px; font-size: var(--font-size-base); padding-right: 88px; }
-/* 搜尋鈕的外觀與頁首「租賃專區」共用，寫在 intro.css「細框藥丸按鈕」 */
-.dg-hero-search button { position: absolute; right: 5px; top: 4px; bottom: 4px; min-width: 72px; min-height: 44px; padding: 0 14px; font-family: var(--font-primary); font-size: var(--font-size-base); cursor: pointer; }
-.dg-hero-search button:focus-visible { outline: 3px solid var(--line-focus); outline-offset: 3px; }
+/* Homepage search lives in the fixed header; keep navigation on its own row
+   when the full category list and input cannot comfortably share one line. */
+.dg-header-search { flex: 1 1 320px; min-width: 240px; max-width: 400px; margin: 0; }
+.dg-header-search input { min-height: 44px; font-size: 16px; padding-right: 76px; }
+.dg-header-search button { position: absolute; right: 4px; top: 4px; bottom: 4px; min-width: 64px; padding: 0 12px; border: 0; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: 700; cursor: pointer; }
+.dg-header-search button:hover { filter: var(--hover-darken); }
+.dg-header-search button:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
+@media (min-width: 1601px) {
+  .intro-header-inner { gap: 24px; }
+  .intro-nav { flex: 0 0 auto; margin-left: auto; }
+}
+@media (min-width: 901px) and (max-width: 1600px) {
+  :root { --header-total: 144px; }
+  .intro-header-inner { display: grid; grid-template-columns: 1fr minmax(240px, 480px); grid-template-rows: 64px 44px; gap: 0 24px; height: 108px; }
+  .intro-logo-name { display: block; }
+  .dg-header-search { width: 100%; max-width: none; }
+  .intro-nav { grid-column: 1 / -1; justify-content: center; }
+  .intro-nav-item { height: 44px; }
+}
+@media (max-width: 900px) {
+  :root { --header-total: 156px; }
+  .intro-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 64px 56px; gap: 0 12px; height: 120px; }
+  .dg-header-search { grid-column: 1 / -1; grid-row: 2; align-self: start; width: 100%; min-width: 0; max-width: none; }
+  .intro-hamburger { grid-column: 2; grid-row: 1; }
+}
 @media (max-width: 1000px) {
   .dg-hero-inner { padding: 36px 0; }
   .dg-hero h1 { font-size: var(--font-size-2xl); }
-  .dg-hero .dg-hero-search { max-width: 400px; margin-top: 22px; }
 }
 @media (max-width: 600px) {
   /* A single photograph supplies the wall, light, and floor. No overlay or
@@ -35,10 +54,6 @@
   .dg-hero-eyebrow, .dg-hero h1 { max-width: max(48%, 244px); }
   .dg-hero h1 { font-size: var(--font-size-xl); line-height: 1.45; letter-spacing: .02em; }
   .dg-hero-sub { max-width: max(42%, 216px); }
-  .dg-hero .dg-hero-search { max-width: 300px; margin-top: 20px; }
-  .dg-hero-search input { min-height: 50px; padding-left: 38px; padding-right: 76px; }
-  .dg-hero-search button { top: 3px; bottom: 3px; right: 3px; min-width: 64px; padding: 0 10px; }
-  .dg-hero-search svg { left: 12px; }
 }
 @media (max-width: 360px) {
   .dg-hero h1 { font-size: var(--font-size-xl); max-width: 228px; }
