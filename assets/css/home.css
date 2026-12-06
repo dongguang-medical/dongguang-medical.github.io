@@ -20,8 +20,9 @@
 .dg-hero-sub { color: var(--text-sub); font-size: var(--font-size-base); line-height: 1.85; }
 .dg-hero .dg-hero-search { width: 100%; max-width: 480px; margin: 26px 0 0; }
 .dg-hero-search input { min-height: 52px; font-size: var(--font-size-base); padding-right: 88px; }
-/* 搜尋鈕的外觀與頁首「租賃專區」共用，寫在 intro.css「細框藥丸按鈕」 */
-.dg-hero-search button { position: absolute; right: 5px; top: 4px; bottom: 4px; min-width: 72px; min-height: 44px; padding: 0 14px; font-family: var(--font-primary); font-size: var(--font-size-base); cursor: pointer; }
+/* 搜尋鈕採實心橘底白字；位置沿用主圖文字下方。 */
+.dg-hero-search button { background: var(--bg-button); color: var(--text-on-color); border-color: var(--bg-button); font-weight: 700; position: absolute; right: 5px; top: 4px; bottom: 4px; min-width: 72px; min-height: 44px; padding: 0 14px; font-family: var(--font-primary); font-size: var(--font-size-base); cursor: pointer; }
+.dg-hero-search button:hover { filter: var(--hover-darken); }
 .dg-hero-search button:focus-visible { outline: 3px solid var(--line-focus); outline-offset: 3px; }
 @media (max-width: 1000px) {
   .dg-hero .dg-hero-search { max-width: 400px; margin-top: 22px; }
