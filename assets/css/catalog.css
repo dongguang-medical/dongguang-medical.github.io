@@ -62,7 +62,7 @@
 
 .cat-page-head h1 {
   font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 4vw, 2rem);
+  font-size: clamp(var(--font-size-lg), 4vw, var(--font-size-display-sm));
   font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.4;
@@ -161,7 +161,7 @@
 
 .cat-cat-head h2 {
   font-family: var(--font-heading);
-  font-size: clamp(1.125rem, 2.6vw, 1.375rem);
+  font-size: clamp(var(--font-size-md), 2.6vw, var(--font-size-lg));
   font-weight: 700;
   color: var(--color-text-primary);
 }
@@ -336,7 +336,7 @@
 /* Info column */
 .cat-product-info h1 {
   font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 3.4vw, 1.875rem);
+  font-size: clamp(var(--font-size-lg), 3.4vw, var(--font-size-xl));
   font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.45;
@@ -1081,7 +1081,7 @@
 
 .art-head h1 {
   font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 4vw, 1.875rem);
+  font-size: clamp(var(--font-size-lg), 4vw, var(--font-size-xl));
   font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.45;

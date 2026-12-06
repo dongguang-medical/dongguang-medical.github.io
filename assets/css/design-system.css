@@ -39,6 +39,7 @@
   --font-size-xl:   1.75rem;   /* 28px 頁面大標 */
   --font-size-display-sm: 2rem;   /* 32px 特大標題（窄螢幕） */
   --font-size-display:    2.5rem; /* 40px 特大標題：首頁主標題 */
+  --font-size-display-lg: 3.5rem; /* 56px 最大標題：關於我們頁首主標（寬螢幕時的上限） */
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-bold:   700;

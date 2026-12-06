@@ -8,8 +8,8 @@
   這些頁面的文字與版面要改產生器，不要直接改產出的 HTML——下次建置會被覆蓋。
 - `about/index.html`（關於我們）是手刻頁，內容直接改它；頁首頁尾由產生器的 `sync_about_chrome()` 同步。
 - 樣式在 `assets/css/`；改了樣式，產生器會自動更新版本號。
-- 字級一律用 `design-system.css` 的 `--font-size-*` 變數（rem，xs 13／sm 14／base 16／md 18／lg 22／xl 28／display 32–40px），
-  不要再寫死 px；全站放大縮小改這組變數即可。
+- 字級一律用 `design-system.css` 的 `--font-size-*` 變數（rem，xs 13／sm 14／base 16／md 18／lg 22／xl 28／display 32–56px），
+  不要再寫死 px 或 rem 數字（隨螢幕縮放的標題用 `clamp(var(--font-size-…), …vw, var(--font-size-…))`）；全站放大縮小改這組變數即可。
 - 商品展示卡（`.cat-card`，首頁、分類頁、品牌頁、商品頁相關商品共用）的樣式只寫在 `assets/css/product-card.css`，
   檔案開頭的 `--card-*` 變數控制照片比例、字級與卡片間距；要改卡片外觀改這個檔，不要在各頁另外覆寫。
 - 右下角的補助問答懸浮球：程式是 `tainan-aid-rag` 專案打包好的 `assets/js/rag-widget.js`，不要直接改；
