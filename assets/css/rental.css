@@ -49,7 +49,7 @@
 .rental-card:hover .rental-card-image img { transform: scale(1.04); }
 .rental-card-image figcaption { position: absolute; right: 12px; bottom: 4px; color: var(--text-sub); font-size: var(--font-size-sm); }
 .rental-stock { position: absolute; left: 12px; top: 0; z-index: 1; padding: 1px 10px; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-size: var(--font-size-sm); font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; pointer-events: none; }
-.rental-card.is-out .rental-stock { background: var(--bg-soft); color: var(--text-sub); }
+.rental-card.is-out .rental-stock { background: var(--bg-tint); color: var(--text-sub); }
 .rental-card-body { display: flex; flex-direction: column; align-items: center; padding: 0 16px 16px; }
 .rental-price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 4px; color: var(--text-accent); }
 .rental-price strong { font-size: var(--font-size-2xl); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }

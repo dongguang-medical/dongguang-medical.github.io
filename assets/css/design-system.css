@@ -16,9 +16,8 @@
   /* ① 色票 */
   --palette-orange:        #E8681A;      /* 品牌橘 */
   --palette-orange-rgb:    232, 104, 26; /* 同上，供 rgba() 調透明度 */
-  --palette-orange-pale:   #FEF0E4;      /* 淡橘 */
+  --palette-orange-tint:   #FDF3ED;      /* 淡橘底＝品牌橘 8%＋白 92%：瀏覽器支援時由下方 @supports 直接從品牌橘算出，換品牌色會自動跟著變 */
   --palette-white:         #FFFFFF;
-  --palette-cream:         #FCF8F2;      /* 米白 */
   --palette-sand:          #F0DCC6;      /* 沙色 */
   --palette-sand-light:    #F7EEE2;      /* 淺沙色 */
   --palette-brown:         #33200F;      /* 深咖啡 */
@@ -34,8 +33,8 @@
   /* ② 用途 ─ 底色 */
   --bg-page:         var(--palette-white);         /* 頁面、大區塊的底 */
   --bg-card:         var(--palette-white);         /* 卡片、頁首、選單、輸入框等元件的底；商品照片框也用它（照片本身是白底） */
-  --bg-soft:         var(--palette-cream);         /* 白底上要區隔的淺底：規格表表頭、交錯段落、對話區；補助試算頁的頁面底 */
-  --bg-highlight:    var(--palette-orange-pale);   /* 淡橘底：滑過、標籤、選中項目、提示框；也用於火焰圖示內焰 */
+  --bg-tint:         var(--palette-orange-tint);   /* 淡橘底：白底上要區隔的淺底（規格表表頭、交錯段落、問答對話區、補助試算頁底）、
+                                                    滑過、標籤、提示框、火焰圖示內焰。淡橘底上的東西不要再用淡橘底，改用白底 */
   --bg-button:       var(--palette-orange);        /* 實心按鈕與選中狀態的底，上面壓白字（白字對比約 3.3） */
   --bg-dark:         var(--palette-brown);         /* 深色底：頁尾、看大圖的背景、文章分享列「複製連結」圓鈕 */
   --bg-scrim:        rgba(var(--palette-brown-rgb), 0.35);  /* 手機選單、問答面板打開時蓋住網頁的半透明遮罩 */
@@ -106,6 +105,12 @@
   --transition-base: 0.25s ease;
 }
 
+/* 支援 color-mix() 的瀏覽器：淡橘底直接從品牌橘算出（8% 品牌橘＋白），換品牌色時自動跟著變；
+   不支援的舊瀏覽器用上面寫好的 #FDF3ED */
+@supports (color: color-mix(in srgb, red 8%, white)) {
+  :root { --palette-orange-tint: color-mix(in srgb, var(--palette-orange) 8%, var(--palette-white)); }
+}
+
 /* =====================================================
    RESET & BASE
    ===================================================== */
@@ -139,7 +144,7 @@ body {
 /* 保留原本米白底色的頁面：目前只有補助試算。
    產生器在這些頁面的 <body> 加上 page-bg-warm（render_page 的 body_class） */
 body.page-bg-warm {
-  background-color: var(--bg-soft);
+  background-color: var(--bg-tint);
 }
 
 a {
@@ -202,11 +207,11 @@ tainan-aid-chat {
   --tac-accent-ink:  var(--text-on-color);                 /* 上面那些地方的字與圖示 */
   --tac-accent-text: var(--text-accent);    /* 白底上的連結、建議問題按鈕文字 */
   --tac-bg:          var(--bg-card);         /* 對話面板、回答泡泡底色 */
-  --tac-surface:     var(--bg-soft);       /* 對話區底色、輸入框底色 */
+  --tac-surface:     var(--bg-tint);       /* 對話區底色、輸入框底色 */
   --tac-ink:         var(--text-main);    /* 主要文字 */
   --tac-muted:       var(--text-sub);  /* 次要文字、提示 */
   --tac-line:        var(--line-border);          /* 框線 */
-  --tac-user:        var(--bg-highlight);    /* 使用者提問泡泡底色 */
+  --tac-user:        var(--tac-bg);          /* 使用者提問泡泡底色：與回答泡泡同為白底（對話區是淡橘底） */
   --tac-font:        var(--font-primary);
   --tac-font-size:   var(--font-size-base);                       /* 對話面板內文字大小 */
 

@@ -6,7 +6,7 @@
   font-weight: 700;
   font-display: swap;
 }
-.dg-hero { --hero-focus-x: 65%; --hero-frame-ratio: 3.7; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: var(--bg-soft); /* 照片會蓋滿整個橫幅，這個底色只在照片載入前或載入失敗時看得到 */ color: var(--text-main); }
+.dg-hero { --hero-focus-x: 65%; --hero-frame-ratio: 3.7; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: var(--bg-tint); /* 照片會蓋滿整個橫幅，這個底色只在照片載入前或載入失敗時看得到 */ color: var(--text-main); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 /* Preserve the reference's vertical crop at every width. The image scales with
    hero height; narrower viewports reveal less of the same horizontal canvas. */
@@ -65,7 +65,7 @@
 /* Equal grid tracks center the words; only the left rule reserves icon space. */
 .home-screen1 .home-feat .cat-cat-head h2 { padding: 0; text-align: center; }
 .home-feat-flame { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); width: .85em; height: 1.08em; color: var(--accent); }
-.home-feat-flame-inner { fill: var(--bg-highlight); }
+.home-feat-flame-inner { fill: var(--bg-tint); }
 .home-screen1 .home-feat .cat-cat-head h2::before { display: none; }
 .dg-batch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--card-gap-col); align-content: start; touch-action: pan-y pinch-zoom; }
 .dg-batch-viewport { position: relative; overflow: hidden; padding: 3px 0; margin: -3px 0; }
@@ -123,7 +123,7 @@
 .hb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--card-gap-row) var(--card-gap-col); }
 .hb-more { display: flex; justify-content: center; margin-top: 24px; }
 .hb-more button { min-height: 44px; padding: 0 26px; border: 1.5px solid var(--accent); border-radius: var(--radius-full); background: var(--bg-card); color: var(--text-accent); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: 600; cursor: pointer; }
-.hb-more button:hover { background: var(--bg-highlight); }
+.hb-more button:hover { background: var(--bg-tint); }
 .hb-more button:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
 /* 窄螢幕：目錄改成排在上方、可換行的分類標籤 */
 @media (max-width: 1000px) {

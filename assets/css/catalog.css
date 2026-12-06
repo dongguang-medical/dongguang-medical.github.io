@@ -135,7 +135,7 @@
 .cat-chip:hover {
   border-color: var(--accent);
   color: var(--text-accent);
-  background: var(--bg-highlight);
+  background: var(--bg-tint);
 }
 
 .cat-chip.active {
@@ -235,7 +235,7 @@
 .cat-rental-note {
   margin: 0 0 28px;
   padding: 14px 18px;
-  background: var(--bg-highlight);
+  background: var(--bg-tint);
   border-left: 4px solid var(--accent);
   border-radius: 0 var(--radius-md, 8px) var(--radius-md, 8px) 0;
   font-size: var(--font-size-sm);
@@ -557,7 +557,7 @@
 }
 
 .cat-desc .md-table th {
-  background: var(--bg-soft);
+  background: var(--bg-tint);
   color: var(--text-main);
   font-weight: 700;
 }
@@ -607,7 +607,7 @@
   white-space: nowrap;
   font-weight: 600;
   color: var(--text-sub);
-  background: var(--bg-soft);
+  background: var(--bg-tint);
   border-radius: var(--radius-sm);
 }
 
