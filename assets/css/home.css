@@ -18,28 +18,22 @@
 .dg-hero-eyebrow { color: var(--text-accent); font-size: var(--font-size-base); font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--accent); padding-left: 12px; }
 .dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--text-main); font-size: var(--font-size-3xl); line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
 .dg-hero-sub { color: var(--text-sub); font-size: var(--font-size-base); line-height: 1.85; }
-/* A white search panel bridges the photograph and the product section. */
-.cat-search.dg-image-search { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; width: calc(100% - 32px); max-width: 960px; min-height: 80px; margin: -40px auto 0; padding: 14px 16px; border: 1px solid var(--line-border); border-radius: 12px; background: var(--bg-card); box-shadow: var(--shadow-card); }
-.dg-image-search input { flex: 1; min-width: 0; width: 0; min-height: 48px; padding: 10px 12px 10px 36px; border: 0; border-radius: 0; background: transparent; font-size: 16px; }
-.dg-image-search input:focus { box-shadow: none; outline: none; }
-.dg-image-search:focus-within { outline: 2px solid var(--line-focus); outline-offset: 3px; }
-.dg-image-search svg { left: 26px; color: var(--text-sub); }
-.dg-image-search button { flex: none; min-width: 112px; min-height: 48px; padding: 0 24px; border: 0; border-radius: var(--radius-lg); background: var(--bg-button); color: var(--text-on-color); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: 700; cursor: pointer; }
-.dg-image-search button:hover { filter: var(--hover-darken); }
-.dg-image-search button:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 3px; }
-/* Keep the search available at the top after the photo hides for results. */
-.dg-hero[hidden] + .dg-image-search { margin-top: 24px; }
-@media (max-width: 600px) {
-  .cat-search.dg-image-search { min-height: 64px; margin-top: -32px; padding: 9px 10px; gap: 8px; border-radius: 10px; }
-  .dg-image-search input { min-height: 44px; padding-left: 30px; padding-right: 0; }
-  .dg-image-search svg { left: 20px; width: 18px; height: 18px; }
-  .dg-image-search button { min-width: 68px; min-height: 44px; padding: 0 14px; }
-}
+.dg-hero .dg-hero-search { width: 100%; max-width: 480px; margin: 26px 0 0; }
+.dg-hero-search input { min-height: 52px; font-size: var(--font-size-base); padding-right: 88px; }
+/* 搜尋鈕的外觀與頁首「租賃專區」共用，寫在 intro.css「細框藥丸按鈕」 */
+.dg-hero-search button { position: absolute; right: 5px; top: 4px; bottom: 4px; min-width: 72px; min-height: 44px; padding: 0 14px; font-family: var(--font-primary); font-size: var(--font-size-base); cursor: pointer; }
+.dg-hero-search button:focus-visible { outline: 3px solid var(--line-focus); outline-offset: 3px; }
 @media (max-width: 1000px) {
+  .dg-hero .dg-hero-search { max-width: 400px; margin-top: 22px; }
   .dg-hero-inner { padding: 36px 0; }
   .dg-hero h1 { font-size: var(--font-size-2xl); }
 }
 @media (max-width: 600px) {
+  .dg-hero .dg-hero-search { max-width: 300px; margin-top: 20px; }
+  .dg-hero-search input { min-height: 50px; padding-left: 38px; padding-right: 76px; }
+  .dg-hero-search button { top: 3px; bottom: 3px; right: 3px; min-width: 64px; padding: 0 10px; }
+  .dg-hero-search svg { left: 12px; }
+
   /* A single photograph supplies the wall, light, and floor. No overlay or
      separate solid-color column; use its natural empty space for the copy. */
   .dg-hero-inner { padding: 28px 0; }

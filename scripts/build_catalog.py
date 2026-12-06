@@ -1493,7 +1493,7 @@ def build_home_page(products):
     # 子分類標籤，要看到東西還得再點一層。純分類目錄在 /category/。
     browse = home_category_browser(products)
 
-    main = f"""    <section class="dg-hero search-hide" aria-labelledby="home-title">
+    main = f"""    <section class="dg-hero" aria-labelledby="home-title">
       <picture class="dg-hero-photo">
         <img src="/assets/images/home-care-wide.webp" alt="居家照護情境：輪椅、拐杖與血壓計" width="2172" height="724" fetchpriority="high">
       </picture>
@@ -1502,14 +1502,14 @@ def build_home_page(products):
           <p class="dg-hero-eyebrow">台南在地・用心服務</p>
           <h1 id="home-title">照顧家人的需要，<br>東光陪您一起找。</h1>
           <p class="dg-hero-sub"><span>醫療器材</span>・<span>行動輔具</span>・<span>日常照護用品</span></p>
+          <form class="cat-search dg-hero-search" role="search" onsubmit="event.preventDefault(); document.getElementById('cat-search-input').dispatchEvent(new Event('input'))">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品" aria-controls="cat-search-results">
+            <button type="submit">搜尋</button>
+          </form>
         </div>
       </div>
     </section>
-    <form class="cat-search dg-image-search" role="search" onsubmit="event.preventDefault(); document.getElementById('cat-search-input').dispatchEvent(new Event('input'))">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品" aria-controls="cat-search-results">
-      <button type="submit">搜尋</button>
-    </form>
     <div class="cat-section home-screen1">
       <div class="cat-container">
         <div id="cat-search-results" hidden aria-live="polite">
