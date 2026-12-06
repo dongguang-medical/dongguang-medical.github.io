@@ -6,7 +6,7 @@
   font-weight: 700;
   font-display: swap;
 }
-.dg-hero { --hero-focus-x: 65%; --hero-frame-ratio: 3.7; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); --hero-bg: #f4f0e5; /* 與橫幅照片邊緣同色：寬螢幕照片蓋不滿時補兩側，換照片要一起改 */ position: relative; isolation: isolate; background: var(--hero-bg); color: var(--color-text-primary); }
+.dg-hero { --hero-focus-x: 65%; --hero-frame-ratio: 3.7; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: var(--color-bg-subtle); /* 照片會蓋滿整個橫幅，這個底色只在照片載入前或載入失敗時看得到 */ color: var(--color-text-primary); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 /* Preserve the reference's vertical crop at every width. The image scales with
    hero height; narrower viewports reveal less of the same horizontal canvas. */
