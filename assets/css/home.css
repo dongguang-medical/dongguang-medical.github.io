@@ -6,7 +6,7 @@
   font-weight: 700;
   font-display: swap;
 }
-.dg-hero { --hero-focus-x: 65%; --hero-frame-ratio: 3.7; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: var(--color-bg-subtle); /* 照片會蓋滿整個橫幅，這個底色只在照片載入前或載入失敗時看得到 */ color: var(--color-text-primary); }
+.dg-hero { --hero-focus-x: 65%; --hero-frame-ratio: 3.7; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: var(--bg-soft); /* 照片會蓋滿整個橫幅，這個底色只在照片載入前或載入失敗時看得到 */ color: var(--text-main); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 /* Preserve the reference's vertical crop at every width. The image scales with
    hero height; narrower viewports reveal less of the same horizontal canvas. */
@@ -15,14 +15,14 @@
 .dg-hero-copy { width: 100%; }
 .dg-hero-eyebrow, .dg-hero h1, .dg-hero-sub { max-width: 54%; }
 .dg-hero-sub span { display: inline-block; }
-.dg-hero-eyebrow { color: var(--color-primary-dark); font-size: var(--font-size-base); font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--color-primary); padding-left: 12px; }
-.dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--color-text-primary); font-size: var(--font-size-3xl); line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
-.dg-hero-sub { color: var(--color-text-secondary); font-size: var(--font-size-base); line-height: 1.85; }
+.dg-hero-eyebrow { color: var(--text-accent); font-size: var(--font-size-base); font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--accent); padding-left: 12px; }
+.dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--text-main); font-size: var(--font-size-3xl); line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
+.dg-hero-sub { color: var(--text-sub); font-size: var(--font-size-base); line-height: 1.85; }
 .dg-hero .dg-hero-search { width: 100%; max-width: 480px; margin: 26px 0 0; }
 .dg-hero-search input { min-height: 52px; font-size: var(--font-size-base); padding-right: 88px; }
-.dg-hero-search button { position: absolute; right: 5px; top: 4px; bottom: 4px; min-width: 72px; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-full); background: var(--color-primary-dark); color: var(--color-text-inverse); font-family: var(--font-primary); font-size: var(--font-size-base); cursor: pointer; }
-.dg-hero-search button:hover { background: var(--color-text-primary); }
-.dg-hero-search button:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 3px; }
+/* 搜尋鈕的外觀與頁首「租賃專區」共用，寫在 intro.css「細框藥丸按鈕」 */
+.dg-hero-search button { position: absolute; right: 5px; top: 4px; bottom: 4px; min-width: 72px; min-height: 44px; padding: 0 14px; font-family: var(--font-primary); font-size: var(--font-size-base); cursor: pointer; }
+.dg-hero-search button:focus-visible { outline: 3px solid var(--line-focus); outline-offset: 3px; }
 @media (max-width: 1000px) {
   .dg-hero-inner { padding: 36px 0; }
   .dg-hero h1 { font-size: var(--font-size-2xl); }
@@ -53,31 +53,31 @@
 :is(.home-screen1, .home-screen2) .cat-cat-head { gap: 18px; padding-bottom: 0; border-bottom: 0; margin-bottom: 20px; }
 /* Match the proposal: a light rule, substantial rounded marker and soft badges.
    Reuse the existing brand family rather than introducing another orange. */
-:is(.home-screen1, .home-screen2) .cat-cat-head::after { content: ''; height: 2px; flex: 1; align-self: center; background: var(--color-primary); }
+:is(.home-screen1, .home-screen2) .cat-cat-head::after { content: ''; height: 2px; flex: 1; align-self: center; background: var(--accent); }
 :is(.home-screen1, .home-screen2) .cat-cat-head h2 { position: relative; padding-left: 22px; font-size: var(--font-size-xl); }
-:is(.home-screen1, .home-screen2) .cat-cat-head h2::before { content: ''; position: absolute; left: 0; top: .3em; bottom: .3em; width: 8px; border-radius: 3px; background: var(--color-primary); }
+:is(.home-screen1, .home-screen2) .cat-cat-head h2::before { content: ''; position: absolute; left: 0; top: .3em; bottom: .3em; width: 8px; border-radius: 3px; background: var(--accent); }
 .home-screen2 .cat-cat-more { order: 2; }
 /* 商品卡本身的樣式在 product-card.css，全站共用。 */
 
 /* Bestsellers keep their existing batch navigation and hot labels. */
 .home-screen1 .home-feat .cat-cat-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
-.home-screen1 .home-feat .cat-cat-head::before { content: ''; height: 2px; margin-right: 28px; background: var(--color-primary); }
+.home-screen1 .home-feat .cat-cat-head::before { content: ''; height: 2px; margin-right: 28px; background: var(--accent); }
 /* Equal grid tracks center the words; only the left rule reserves icon space. */
 .home-screen1 .home-feat .cat-cat-head h2 { padding: 0; text-align: center; }
-.home-feat-flame { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); width: .85em; height: 1.08em; color: var(--color-primary); }
-.home-feat-flame-inner { fill: var(--color-primary-pale); }
+.home-feat-flame { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); width: .85em; height: 1.08em; color: var(--accent); }
+.home-feat-flame-inner { fill: var(--bg-highlight); }
 .home-screen1 .home-feat .cat-cat-head h2::before { display: none; }
 .dg-batch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--card-gap-col); align-content: start; touch-action: pan-y pinch-zoom; }
 .dg-batch-viewport { position: relative; overflow: hidden; padding: 3px 0; margin: -3px 0; }
 .dg-batch-viewport .dg-batch-outgoing { position: absolute; top: 3px; left: 0; width: 100%; pointer-events: none; }
 .dg-product-batch [hidden] { display: none !important; }
-.dg-product-batch .cat-card-photo::before { content: '熱銷'; position: absolute; top: 0; left: 1px; z-index: 1; padding: 2px 11px; border-radius: 4px; transform: skewX(-4deg); background: var(--color-primary); color: var(--color-text-inverse); font-size: var(--font-size-sm); font-weight: 700; line-height: 1.5; pointer-events: none; }
+.dg-product-batch .cat-card-photo::before { content: '熱銷'; position: absolute; top: 0; left: 1px; z-index: 1; padding: 2px 11px; border-radius: 4px; transform: skewX(-4deg); background: var(--bg-button); color: var(--text-on-color); font-size: var(--font-size-sm); font-weight: 700; line-height: 1.5; pointer-events: none; }
 .dg-batch-pages { display: flex; justify-content: center; gap: 4px; min-height: 44px; margin: 8px auto 0; }
 .dg-batch-page { display: flex; align-items: center; justify-content: center; flex: 0 0 52px; min-width: 0; min-height: 44px; padding: 0; background: transparent; border: 0; cursor: pointer; border-radius: 4px; }
-.dg-batch-page span { display: block; width: 44px; height: 4px; background: var(--color-border); border-radius: 3px; }
-.dg-batch-page[aria-current="page"] span { background: var(--color-primary-dark); }
-.dg-batch-page:hover span { background: var(--color-primary); }
-.dg-batch-page:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
+.dg-batch-page span { display: block; width: 44px; height: 4px; background: var(--line-border); border-radius: 3px; }
+.dg-batch-page[aria-current="page"] span { background: var(--bg-button); }
+.dg-batch-page:hover span { background: var(--accent); }
+.dg-batch-page:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
 @media (max-width: 1000px) and (min-width: 601px) {
   .dg-batch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dg-product-batch .cat-card-photo { aspect-ratio: 4 / 3; }
@@ -111,28 +111,28 @@
 .home-browse { margin-bottom: 28px; }
 .hb-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; }
 /* 目錄連結 .hb-tab 的樣式與租賃專區共用，寫在 intro.css「側邊目錄連結（共用）」 */
-.hb-side { position: sticky; top: calc(var(--header-total) + 16px); display: flex; flex-direction: column; gap: 0; padding-right: 14px; border-right: 1px solid var(--color-border-light); transition: top .28s ease; }
+.hb-side { position: sticky; top: calc(var(--header-total) + 16px); display: flex; flex-direction: column; gap: 0; padding-right: 14px; border-right: 1px solid var(--line-divider); transition: top .28s ease; }
 .intro-header.header-hidden ~ .cat-main .hb-side { top: 16px; }
 .hb-panels { scroll-margin-top: calc(var(--header-total) + 16px); }
 .hb-panel[hidden], .hb-panel .cat-card[hidden], .hb-more[hidden] { display: none !important; }
 .hb-panel-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 16px; }
-.hb-panel-head h3 { margin: 0; font-size: var(--font-size-lg); color: var(--color-text-primary); }
-.hb-subs { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
-.hb-link { margin-left: auto; color: var(--color-primary-dark); font-size: var(--font-size-base); white-space: nowrap; text-decoration: none; }
+.hb-panel-head h3 { margin: 0; font-size: var(--font-size-lg); color: var(--text-main); }
+.hb-subs { color: var(--text-sub); font-size: var(--font-size-sm); }
+.hb-link { margin-left: auto; color: var(--text-accent); font-size: var(--font-size-base); white-space: nowrap; text-decoration: none; }
 .hb-link:hover { text-decoration: underline; }
 .hb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--card-gap-row) var(--card-gap-col); }
 .hb-more { display: flex; justify-content: center; margin-top: 24px; }
-.hb-more button { min-height: 44px; padding: 0 26px; border: 1.5px solid var(--color-primary); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-primary-dark); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: 600; cursor: pointer; }
-.hb-more button:hover { background: var(--color-primary-pale); }
-.hb-more button:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 2px; }
+.hb-more button { min-height: 44px; padding: 0 26px; border: 1.5px solid var(--accent); border-radius: var(--radius-full); background: var(--bg-card); color: var(--text-accent); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: 600; cursor: pointer; }
+.hb-more button:hover { background: var(--bg-highlight); }
+.hb-more button:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
 /* 窄螢幕：目錄改成排在上方、可換行的分類標籤 */
 @media (max-width: 1000px) {
   .hb-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hb-side { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0; border-right: 0; margin-bottom: 22px; }
-  .hb-tab { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-primary); font-size: var(--font-size-base); }
+  .hb-tab { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-border); border-radius: var(--radius-full); background: var(--bg-card); color: var(--text-main); font-size: var(--font-size-base); }
   .hb-tab::after { display: none; }
-  /* 白字壓在 --color-primary 上對比只有約 3.3:1，選中的標籤改用深一階的橘 */
-  .hb-tab[aria-current="true"] { background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-text-inverse); }
+  /* 選中的標籤：實心按鈕底配白字 */
+  .hb-tab[aria-current="true"] { background: var(--bg-button); border-color: var(--bg-button); color: var(--text-on-color); }
   .hb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {

@@ -30,13 +30,13 @@ CMS.registerPreviewStyle(
 );
 // 預覽框裡沒有網站頁首，拿掉替頁首預留的空白
 CMS.registerPreviewStyle(
-  `body { background: var(--color-bg, #fff); }
+  `body { background: var(--bg-page, #fff); }
   .cat-main { padding-top: 0; }
   .cat-section { padding-top: 16px; }
   /* 預覽裡點連結會讓預覽框跳走，一律停用 */
   a { pointer-events: none; }
   /* 文章預覽上方的列表卡片：不論預覽框多寬，電腦版、手機版兩種排法都畫出來 */
-  .art-preview-label { font-size: 13px; font-weight: 700; color: var(--color-text-secondary); margin: 16px 0 8px; }
+  .art-preview-label { font-size: 13px; font-weight: 700; color: var(--text-sub); margin: 16px 0 8px; }
   .art-preview-label:first-child { margin-top: 0; }
   .art-card.art-preview-row { flex-direction: row; }
   .art-card.art-preview-row .art-card-cover { flex: 0 0 240px; aspect-ratio: 4 / 3; }

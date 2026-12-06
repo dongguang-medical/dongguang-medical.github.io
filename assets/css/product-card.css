@@ -34,7 +34,7 @@
 }
 
 .cat-card:focus-visible {
-  outline: 2px solid var(--color-primary-dark);
+  outline: 2px solid var(--line-focus);
   outline-offset: -2px;
 }
 
@@ -45,7 +45,7 @@
   justify-content: center;
   aspect-ratio: var(--card-photo-ratio);
   padding: var(--card-photo-padding);
-  background: var(--color-photo-bg);
+  background: var(--bg-photo);
   overflow: hidden;              /* 滑過放大時不外溢 */
 }
 
@@ -77,7 +77,7 @@
 .cat-card-brand {
   order: -1;                     /* 品牌排在品名上面 */
   font-size: var(--card-brand-size);
-  color: var(--color-text-secondary);
+  color: var(--text-sub);
 }
 
 .cat-card-body h3 {
@@ -85,7 +85,7 @@
   font-size: var(--card-name-size);
   font-weight: 600;
   line-height: 1.5;
-  color: var(--color-text-primary);
+  color: var(--text-main);
   overflow-wrap: anywhere;
 }
 
@@ -93,14 +93,14 @@
   font-family: var(--font-heading);
   font-size: var(--card-price-size);
   font-weight: 700;
-  color: var(--color-primary-dark);
+  color: var(--text-accent);
   padding-top: 4px;
 }
 
 .cat-card-price.cat-price-ask {
   font-size: var(--card-ask-size);
   font-weight: 600;
-  color: var(--color-text-secondary);
+  color: var(--text-sub);
 }
 
 /* ── 可租賃／線上可購／可申請補助標籤 ── */
@@ -118,8 +118,8 @@
   font-size: var(--font-size-sm);
   font-weight: 500;
   white-space: nowrap;
-  color: var(--color-primary-dark);
-  background: var(--color-primary-pale);
+  color: var(--text-accent);
+  background: var(--bg-highlight);
 }
 
 @media (prefers-reduced-motion: reduce) {

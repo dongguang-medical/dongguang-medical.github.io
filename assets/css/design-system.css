@@ -2,36 +2,63 @@
    DESIGN SYSTEM — CSS Custom Properties
    東光醫療器材 Brand: 亮橘 Vivid Orange #E8681A
    全站僅使用亮橘家族＋暖色中性，避免多色系雜亂
-   換色時只需改本檔的色彩變數（含 --color-primary-rgb）
+   換色時只需改本檔的「色票」
    ===================================================== */
 
 :root {
-  /* Brand Colors — vivid warm orange */
-  --color-primary:        #E8681A;
-  --color-primary-rgb:    232, 104, 26;  /* 供 rgba() 衍生透明色使用 */
-  --color-primary-dark:   #C25007;
-  --color-primary-pale:   #FEF0E4;
+  /* =====================================================
+     色彩：分兩層
+     ① 色票：全站實際用到的顏色，只有這幾個。要換色（例如換品牌色）改這裡。
+     ② 用途：文字／底色／線條／裝飾，各自指向某個色票。
+        寫 CSS 時一律用「用途」變數，不要直接用色票，也不要寫色碼。
+     ===================================================== */
 
-  /* Warm Neutrals */
-  --color-bg:             #FFFFFF;  /* 全站頁面底色 */
-  --color-bg-subtle:      #FCF8F2;  /* 原本的米白：白底上需要區隔的淺底（規格表表頭、補助品項方塊、關於我們交錯段落、問答對話區），
-                                       也是補助試算頁保留的頁面底色（body.page-bg-warm） */
-  --color-surface:        #FFFFFF;  /* 卡片、頁首等浮出面（原 --color-white 已併入） */
-  --color-border:         #F0DCC6;
-  --color-border-light:   #F7EEE2;
-  --color-text-primary:   #33200F;
-  --color-text-secondary: #8A6A50;
-  --color-text-inverse:   #FFFFFF;  /* 反白字：橘色底、深色底（頁尾、看大圖）上的白字與白色圖示。
-                                       跟頁面底色分開，是因為底色以後若改成米白，這些字仍要保持純白 */
-  --color-photo-bg:       #FFFFFF;  /* 商品照片框底色：照片本身是白底，框必須跟照片一樣白，不跟著頁面底色變 */
-  --color-footer-bg:      var(--color-text-primary);  /* 頁尾底色：與主要文字同一個深咖啡，要單獨換頁尾色改這裡 */
-  --color-scrim-rgb:      51, 32, 15;  /* 遮罩用的深咖啡（同主要文字色），供 rgba() 調透明度 */
-  --color-scrim:          rgba(var(--color-scrim-rgb), 0.35);  /* 手機選單、問答面板打開時蓋在網頁上的半透明遮罩 */
+  /* ① 色票 */
+  --palette-orange:        #E8681A;      /* 品牌橘 */
+  --palette-orange-rgb:    232, 104, 26; /* 同上，供 rgba() 調透明度 */
+  --palette-orange-dark:   #C25007;      /* 深橘：白底上當文字對比 4.7；壓白字對比 4.7 */
+  --palette-orange-darker: #A34306;      /* 更深的橘：實心按鈕滑過時 */
+  --palette-orange-pale:   #FEF0E4;      /* 淡橘 */
+  --palette-white:         #FFFFFF;
+  --palette-cream:         #FCF8F2;      /* 米白 */
+  --palette-sand:          #F0DCC6;      /* 沙色 */
+  --palette-sand-light:    #F7EEE2;      /* 淺沙色 */
+  --palette-brown:         #33200F;      /* 深咖啡 */
+  --palette-brown-rgb:     51, 32, 15;   /* 同上，供 rgba() 調透明度 */
+  --palette-brown-light:   #8A6A50;      /* 淺咖啡：白底上對比 4.9 */
+
+  /* ② 用途 ─ 文字 */
+  --text-main:      var(--palette-brown);        /* 標題、內文 */
+  --text-sub:       var(--palette-brown-light);  /* 說明、日期、件數、品牌名、輸入框提示字 */
+  --text-accent:    var(--palette-orange-dark);  /* 要讀的橘色字：連結、價格、所在頁、橘色小標 */
+  --text-on-color:  var(--palette-white);        /* 壓在深橘、深咖啡等深色底上的字與圖示 */
+
+  /* ② 用途 ─ 底色 */
+  --bg-page:         var(--palette-white);         /* 頁面、大區塊的底 */
+  --bg-card:         var(--palette-white);         /* 卡片、頁首、選單、輸入框等元件的底 */
+  --bg-soft:         var(--palette-cream);         /* 白底上要區隔的淺底：規格表表頭、交錯段落、對話區；補助試算頁的頁面底 */
+  --bg-photo:        var(--palette-white);         /* 商品照片框：照片本身是白底，不跟頁面底色變 */
+  --bg-highlight:    var(--palette-orange-pale);   /* 淡橘底：滑過、標籤、選中項目、提示框；也用於火焰圖示內焰 */
+  --bg-button:       var(--palette-orange-dark);   /* 實心按鈕與選中狀態的底，上面壓白字 */
+  --bg-button-hover: var(--palette-orange-darker); /* 實心按鈕滑過 */
+  --bg-footer:       var(--palette-brown);         /* 頁尾；文章分享列「複製連結」圓鈕也用它 */
+  --bg-scrim:        rgba(var(--palette-brown-rgb), 0.35);  /* 手機選單、問答面板打開時蓋住網頁的半透明遮罩 */
+  --bg-scrim-strong: rgba(var(--palette-brown-rgb), 0.92);  /* 看大圖時的背景：同一種咖啡，幾乎不透明 */
+
+  /* ② 用途 ─ 線條 */
+  --line-border:   var(--palette-sand);         /* 卡片、輸入框、按鈕的外框 */
+  --line-divider:  var(--palette-sand-light);   /* 清單項目之間的細分隔線 */
+  --line-heading:  var(--palette-orange-pale);  /* 區塊標題下方的淡橘底線 */
+  --line-focus:    var(--palette-orange-dark);  /* 鍵盤操作時的焦點框 */
+
+  /* ② 用途 ─ 裝飾（不承載文字） */
+  --accent:      var(--palette-orange);      /* 品牌橘：裝飾線、圖示、項目符號、強調框線、滑過時的框線 */
+  --accent-rgb:  var(--palette-orange-rgb);  /* 同上，供 rgba() 做淡橘光暈、陰影 */
 
   /* 外部服務的品牌色：只用在該服務的按鈕／圖示，勿作他用 */
-  --color-line-brand:     #06C755;  /* LINE 綠：LINE 詢問按鈕、文章分享、關於我們 LINE 圖示、頁尾 LINE 圖示 hover */
-  --color-facebook-brand: #1877F2;  /* Facebook 藍：文章分享、頁尾 Facebook 圖示 hover */
-  --color-shopee-brand:   #EE4D2D;  /* 蝦皮橘：頁尾蝦皮圖示 hover */
+  --brand-line:      #06C755;  /* LINE 綠：LINE 詢問按鈕、文章分享、關於我們 LINE 圖示、頁尾 LINE 圖示 hover */
+  --brand-facebook:  #1877F2;  /* Facebook 藍：文章分享、頁尾 Facebook 圖示 hover */
+  --brand-shopee:    #EE4D2D;  /* 蝦皮橘：頁尾蝦皮圖示 hover */
 
   /* Typography */
   --font-primary:  'Noto Sans TC', 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', sans-serif;
@@ -76,7 +103,7 @@
   /* Shadows — simple */
   --shadow-sm:    0 1px 3px rgba(0,0,0,0.10);
   --shadow-card:  0 2px 6px rgba(0,0,0,0.09);
-  --shadow-hover: 0 4px 12px rgba(var(--color-primary-rgb), 0.18);
+  --shadow-hover: 0 4px 12px rgba(var(--accent-rgb), 0.18);
   --shadow-header:0 2px 4px rgba(0,0,0,0.10);
 
   /* Transitions */
@@ -106,8 +133,8 @@ html {
 body {
   font-family: var(--font-primary);
   font-size: var(--font-size-base);
-  color: var(--color-text-primary);
-  background-color: var(--color-bg);
+  color: var(--text-main);
+  background-color: var(--bg-page);
   line-height: var(--line-height-base);
   min-height: 100vh;
   display: flex;
@@ -117,7 +144,7 @@ body {
 /* 保留原本米白底色的頁面：目前只有補助試算。
    產生器在這些頁面的 <body> 加上 page-bg-warm（render_page 的 body_class） */
 body.page-bg-warm {
-  background-color: var(--color-bg-subtle);
+  background-color: var(--bg-soft);
 }
 
 a {
@@ -148,7 +175,7 @@ input, button {
 input:focus-visible,
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--line-focus);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -176,15 +203,15 @@ a:focus-visible {
    ===================================================== */
 tainan-aid-chat {
   /* 顏色與字型 */
-  --tac-accent:      var(--color-primary);         /* 按鈕、標題列、送出鈕 */
-  --tac-accent-ink:  #FFFFFF;                      /* 上面那些地方的字與圖示 */
-  --tac-accent-text: var(--color-primary-dark);    /* 白底上的連結、建議問題按鈕文字 */
-  --tac-bg:          var(--color-surface);         /* 對話面板、回答泡泡底色 */
-  --tac-surface:     var(--color-bg-subtle);       /* 對話區底色、輸入框底色 */
-  --tac-ink:         var(--color-text-primary);    /* 主要文字 */
-  --tac-muted:       var(--color-text-secondary);  /* 次要文字、提示 */
-  --tac-line:        var(--color-border);          /* 框線 */
-  --tac-user:        var(--color-primary-pale);    /* 使用者提問泡泡底色 */
+  --tac-accent:      var(--bg-button);         /* 按鈕、標題列、送出鈕 */
+  --tac-accent-ink:  var(--text-on-color);                 /* 上面那些地方的字與圖示 */
+  --tac-accent-text: var(--text-accent);    /* 白底上的連結、建議問題按鈕文字 */
+  --tac-bg:          var(--bg-card);         /* 對話面板、回答泡泡底色 */
+  --tac-surface:     var(--bg-soft);       /* 對話區底色、輸入框底色 */
+  --tac-ink:         var(--text-main);    /* 主要文字 */
+  --tac-muted:       var(--text-sub);  /* 次要文字、提示 */
+  --tac-line:        var(--line-border);          /* 框線 */
+  --tac-user:        var(--bg-highlight);    /* 使用者提問泡泡底色 */
   --tac-font:        var(--font-primary);
   --tac-font-size:   var(--font-size-base);                       /* 對話面板內文字大小 */
 
@@ -199,6 +226,6 @@ tainan-aid-chat {
 
   /* 側邊對話面板 */
   --tac-drawer-width:          560px;              /* 電腦版寬度（手機上自動佔滿） */
-  --tac-panel-shadow:          0 0 40px rgba(var(--color-scrim-rgb), .25);
-  --tac-scrim:                 var(--color-scrim);       /* 面板打開時蓋在網頁上的半透明顏色 */
+  --tac-panel-shadow:          0 0 40px rgba(var(--palette-brown-rgb), .25);
+  --tac-scrim:                 var(--bg-scrim);       /* 面板打開時蓋在網頁上的半透明顏色 */
 }
