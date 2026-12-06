@@ -432,10 +432,9 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   }
 }
 
-/* 所在頁：橘字＋左側橘線 */
+/* 所在頁：橘字＋左側橘線，不加粗 */
 .mnav-scroll a.active {
   color: var(--text-accent);
-  font-weight: 500;
 }
 
 .mnav-scroll a.active::before {
