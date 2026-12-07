@@ -4,5 +4,7 @@ __pycache__/
 # 套件相依（目前沒用到，先擋著避免日後誤加）
 node_modules/
 
-# Claude Code 專案設定
-.claude/
+# Claude Code 專案設定：個人設定不進版控；共用的 settings.json 與 skills/ 要提交
+.claude/*
+!.claude/settings.json
+!.claude/skills/
