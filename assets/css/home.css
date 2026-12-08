@@ -6,17 +6,17 @@
   font-weight: 700;
   font-display: swap;
 }
-.dg-hero { --hero-focus-x: 65%; --hero-frame-ratio: 4.625; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: var(--bg-tint); /* 照片會蓋滿整個橫幅，這個底色只在照片載入前或載入失敗時看得到 */ color: var(--text-main); }
+.dg-hero { height: 340px; --hero-focus-x: 65%; --hero-frame-ratio: 4.625; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: var(--bg-tint); /* 照片會蓋滿整個橫幅，這個底色只在照片載入前或載入失敗時看得到 */ color: var(--text-main); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 /* Preserve the reference's vertical crop at every width. The image scales with
    hero height; narrower viewports reveal less of the same horizontal canvas. */
-.dg-hero-photo img { position: absolute; width: auto; max-width: none; height: calc(100% * var(--hero-image-scale)); top: calc((1 - var(--hero-image-scale)) * 67% - clamp(24px, 3vw, 48px)); left: var(--hero-focus-x); transform: translateX(calc(-1 * var(--hero-focus-x))); }
-.dg-hero-inner { width: calc(100% - 32px); max-width: var(--content-max-width); margin: auto; min-height: max(328px, calc(100vw / var(--hero-frame-ratio))); display: flex; align-items: flex-start; padding: 25px 0; }
+.dg-hero-photo img { position: absolute; width: auto; min-width: 100%; max-width: none; object-fit: cover; height: calc(100% * var(--hero-image-scale)); top: calc((1 - var(--hero-image-scale)) * 67% - clamp(24px, 3vw, 48px)); left: var(--hero-focus-x); transform: translateX(calc(-1 * var(--hero-focus-x))); }
+.dg-hero-inner { width: calc(100% - 32px); max-width: var(--content-max-width); margin: auto; height: 100%; min-height: 0; display: flex; align-items: flex-start; padding: 25px 0; }
 .dg-hero-copy { width: 100%; }
 .dg-hero-eyebrow, .dg-hero h1, .dg-hero-sub { max-width: 48%; }
 .dg-hero-sub span { display: inline-block; }
 .dg-hero-eyebrow { color: var(--text-accent); font-size: var(--font-size-base); font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--accent); padding-left: 12px; }
-.dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--text-main); font-size: clamp(28px, 3.3vw, 40px); line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
+.dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--text-main); font-size: 32px; line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
 .dg-hero-sub { color: var(--text-sub); font-size: var(--font-size-base); line-height: 1.85; }
 .dg-hero .dg-hero-search { width: 100%; max-width: min(480px, 48%); margin: 26px 0 0; }
 .dg-hero-search input { min-height: 52px; font-size: var(--font-size-base); padding-right: 88px; }
@@ -115,9 +115,9 @@
 @media (max-width: 600px) {
 .dg-hero { --hero-focus-x: 64%; }
   .dg-hero-photo img { height: 100%; top: 0; }
-  .dg-hero-inner { min-height: 340px; padding: 10px 0 90px; }
+  .dg-hero-inner { padding: 10px 0 90px; }
   .dg-hero-eyebrow { max-width: 100%; font-size: 16px; line-height: 26px; margin-bottom: 10px; }
-  .dg-hero h1 { max-width: 232px; font-size: clamp(26px, 7vw, 28px); line-height: 1.35; letter-spacing: .02em; margin-bottom: 8px; }
+  .dg-hero h1 { max-width: 232px; font-size: 28px; line-height: 1.35; letter-spacing: .02em; margin-bottom: 8px; }
   .dg-hero-sub { max-width: 180px; font-size: 16px; line-height: 26px; }
   .dg-hero .dg-hero-search { position: absolute; left: 16px; right: 16px; bottom: 20px; width: auto; max-width: none; margin: 0; }
   .dg-hero-search input { min-height: 50px; padding-left: 38px; padding-right: 76px; }
