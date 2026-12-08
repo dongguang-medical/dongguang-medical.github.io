@@ -1826,7 +1826,7 @@ def build_rental_page(products):
                   <p class="rental-price"><span class="rental-price-label js-label">原租金</span><strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}</small></p>
                   <p class="rental-calc">{calc}</p>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
-                  <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問</a>
+                  <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="填寫預約表單：{esc(item["name"])}（開啟 Google 表單，新視窗）">填寫預約表單<span aria-hidden="true">↗</span></a>
                 </div>
               </article>''')
         panels.append(f'''<section class="rental-panel" id="{pid}" aria-labelledby="{pid}-title">

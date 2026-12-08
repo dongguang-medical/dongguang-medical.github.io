@@ -60,7 +60,7 @@
 .rental-calc, .rental-deposit { color: var(--text-sub); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
 .rental-calc span { color: var(--text-main); }
 /* 預約詢問：整條外框按鈕；滑過時改實心按鈕底配白字 */
-.rental-card-link { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 12px; border: 1px solid var(--accent); border-radius: var(--radius-lg); color: var(--text-accent); font-size: var(--font-size-base); font-weight: 700; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.rental-card-link { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 44px; margin-top: 12px; border: 1px solid var(--accent); border-radius: var(--radius-lg); color: var(--text-accent); font-size: var(--font-size-base); font-weight: 700; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .rental-card-link:hover, .rental-card-link:focus-visible { background: var(--bg-button); border-color: var(--bg-button); color: var(--text-on-color); }
 .rental-footnote { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line-divider); color: var(--text-sub); font-size: var(--font-size-sm); }
 
