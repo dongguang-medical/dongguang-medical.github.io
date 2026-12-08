@@ -1841,7 +1841,8 @@ def build_rental_page(products):
     id_opts = '<option value="0" data-pct="">原租金（不做補助試算）</option>' + "".join(
         f'<option value="{k}" data-pct="{pct}">自付 {pct}%（長照第{n}類{"／一般戶" if k == "3" else ""}）</option>'
         for n, (k, who, pct) in zip("一二三", reversed(identities)))
-    id_list = "".join(f"<li>{who}：補助 {100 - pct}%（自付 {pct}%）</li>" for k, who, pct in reversed(identities))
+    id_list = ("<li>第一類：自付 0%（含列冊低收入戶、列冊中低收入戶）</li>"
+               "<li>第二類：自付 10%</li><li>第三類（一般戶）：自付 30%</li>")
     footnote = "圖片為示意，租期、配件與運送費用請洽門市確認。"
     bc = [("首頁", "/"), ("租賃專區", None)]
     main = f"""    <div class="cat-section rental-page">
@@ -1859,7 +1860,7 @@ def build_rental_page(products):
                 <summary aria-label="試算說明" title="試算說明"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg></summary>
                 <div>
                   <p><b>要先申請長照才有補助。</b>須由照管專員到府評估，核定為長照失能等級 2～8 級，才能用長照額度補助輔具租賃；還沒申請可撥長照專線 1966。</p>
-                  <p><b>核定後依身分補助：</b></p>
+                  <p><b>核定後的部分負擔</b></p>
                   <ul>{id_list}</ul>
                   <p>補助比例只算在每月補助上限內，超過上限的租金自付。部分品項（如氣墊床）免部分負擔。實際金額以核定結果為準。</p>
                 </div>
