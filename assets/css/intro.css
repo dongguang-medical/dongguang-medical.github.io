@@ -491,7 +491,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 .mnav-scroll a.nav-rental {
-  color: var(--text-accent);
+  color: var(--text-main);
   font-weight: 700;
 }
 
