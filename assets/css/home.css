@@ -115,7 +115,9 @@
 @media (max-width: 600px) {
 .dg-hero { height: auto; --hero-focus-x: 64%; }
   .dg-hero-inner { height: auto; padding-bottom: 20px; }
-  .dg-hero-photo img { width: auto; min-width: 100%; height: 100%; top: 0; transform: translateX(calc(-1 * var(--hero-focus-x))); }
+  /* Align the window-shadow axis (43% of the photo) to the right of copy.
+     Keep the wall/floor line at the same relative height as before. */
+  .dg-hero-photo img { width: max(1200px, 100%); min-width: 0; height: auto; top: 68.0939227%; left: 80%; transform: translate(-43%, -68.0939227%); }
   .dg-hero-eyebrow { max-width: 100%; }
   .dg-hero h1 { max-width: 232px; font-size: 28px; }
   .dg-hero-sub { max-width: 232px; font-size: 14px; white-space: nowrap; }
