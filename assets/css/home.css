@@ -113,12 +113,13 @@
   .hb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-.dg-hero { --hero-focus-x: 64%; }
+.dg-hero { height: auto; --hero-focus-x: 64%; }
+  .dg-hero-inner { height: auto; padding-bottom: 20px; }
   .dg-hero-photo img { width: auto; min-width: 100%; height: 100%; top: 0; transform: translateX(calc(-1 * var(--hero-focus-x))); }
   .dg-hero-eyebrow { max-width: 100%; }
   .dg-hero h1 { max-width: 232px; font-size: 28px; }
   .dg-hero-sub { max-width: 232px; font-size: 14px; white-space: nowrap; }
-  .dg-hero .dg-hero-search { position: absolute; left: 16px; right: 16px; bottom: 20px; width: auto; max-width: none; margin: 0; }
+  .dg-hero .dg-hero-search { position: relative; left: auto; right: auto; bottom: auto; width: 100%; max-width: none; margin: 26px 0 0; }
   .dg-hero-search input { min-height: 50px; padding-left: 38px; padding-right: 76px; }
   .dg-hero-search button { top: 3px; bottom: 3px; right: 3px; min-width: 64px; padding: 0 10px; }
   .dg-hero-search svg { left: 12px; }
