@@ -71,6 +71,7 @@
       var gov = pct === null ? 0 : (card.dataset.free ? base : base - Math.floor(base * pct / 100));
       card.querySelector('.js-gov').textContent = fmt(gov);
       card.querySelector('.js-after').textContent = fmt(rent - gov);
+      card.querySelector('.js-label').textContent = pct === null ? '原租金' : '每月預估自付';
     });
   }
   // 每次進頁都從「全額自費」開始（瀏覽器返回頁面時可能保留上次的選項，一併重設）
