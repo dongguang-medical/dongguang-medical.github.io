@@ -1823,7 +1823,7 @@ def build_rental_page(products):
                 </div>
                 {figure}
                 <div class="rental-card-body">
-                  <p class="rental-price"><strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}</small></p>
+                  <p class="rental-price"><span class="rental-price-label js-label">原租金</span><strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}</small></p>
                   <p class="rental-calc">{calc}</p>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
                   <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="線上預約詢問{esc(item["name"])}（開啟新視窗）">預約詢問</a>
@@ -1837,8 +1837,10 @@ def build_rental_page(products):
             </section>''')
 
     # 補助身分：預設「全額自費」（不套補助），選了身分才試算；data-pct 空白表示不套補助。
-    id_opts = '<option value="0" data-pct="">全額自費（未申請長照）</option>' + "".join(
-        f'<option value="{k}" data-pct="{pct}">{who}（補助{100 - pct}%）</option>' for k, who, pct in identities)
+    # 選單依客人最想看的自付比例排列：原租金在前，再依第一、二、三類由低到高
+    id_opts = '<option value="0" data-pct="">原租金（不做補助試算）</option>' + "".join(
+        f'<option value="{k}" data-pct="{pct}">自付 {pct}%（長照第{n}類{"／一般戶" if k == "3" else ""}）</option>'
+        for n, (k, who, pct) in zip("一二三", reversed(identities)))
     id_list = "".join(f"<li>{who}：補助 {100 - pct}%（自付 {pct}%）</li>" for k, who, pct in reversed(identities))
     footnote = "圖片為示意，租期、配件與運送費用請洽門市確認。"
     bc = [("首頁", "/"), ("租賃專區", None)]
@@ -1851,7 +1853,7 @@ def build_rental_page(products):
             <h2>器材分類</h2>
             <nav class="rental-tabs" aria-label="器材分類">{''.join(tabs)}</nav>
             <div class="rental-identity">
-              <label for="rental-identity">長照補助身分</label>
+              <label for="rental-identity">租金試算</label>
               <select id="rental-identity">{id_opts}</select>
               <details class="rental-explain">
                 <summary aria-label="試算說明" title="試算說明"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg></summary>
@@ -1863,6 +1865,7 @@ def build_rental_page(products):
                 </div>
               </details>
             </div>
+            <p class="rental-identity-note">請依核定的長照身分選擇；列冊低收入戶和列冊中低收入戶都屬第一類。不確定可問個管師。</p>
             <div class="rental-help">
               <b>不確定怎麼選？</b>
               <a href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a>
