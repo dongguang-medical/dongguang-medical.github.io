@@ -742,9 +742,9 @@ def page_header(active_url=""):
         <a class="mnav-btn mnav-btn-call" href="tel:{PHONE_TEL}">{ICON_PHONE}撥打電話</a>
         <a class="mnav-btn mnav-btn-line" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">{ICON_LINE_BRAND}LINE 詢問</a>
       </div>
-      <p class="mnav-hours">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        {BUSINESS_HOURS}
+      <p class="mnav-hours" id="mobile-business-status" role="status" aria-live="polite" hidden>
+        <span class="mnav-status-dot" aria-hidden="true"></span>
+        <span class="intro-nav-status-text"></span>
       </p>
     </div>
   </nav>
@@ -825,7 +825,29 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
 NAV_JS = """  <script>
     var hamburger = document.getElementById('hamburger');
     var mobileNav = document.getElementById('mobile-nav');
+    var businessStatus = document.getElementById('mobile-business-status');
+    var businessTime = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Taipei', weekday: 'short',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+    function updateBusinessStatus() {
+      var parts = businessTime.formatToParts(new Date());
+      var values = {};
+      parts.forEach(function (part) { values[part.type] = part.value; });
+      var minutes = Number(values.hour) * 60 + Number(values.minute);
+      var sunday = values.weekday === 'Sun';
+      var isOpen = minutes >= (sunday ? 600 : 570) && minutes < (sunday ? 1020 : 1290);
+      businessStatus.dataset.state = isOpen ? 'open' : 'closed';
+      businessStatus.querySelector('.intro-nav-status-text').textContent = isOpen ? '營業中' : '休息中';
+      businessStatus.hidden = false;
+    }
+    updateBusinessStatus();
+    window.setInterval(updateBusinessStatus, 15000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) updateBusinessStatus();
+    });
     hamburger.addEventListener('click', function () {
+      updateBusinessStatus();
       var isOpen = mobileNav.classList.toggle('open');
       hamburger.setAttribute('aria-expanded', isOpen);
     });

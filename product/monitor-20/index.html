@@ -81,10 +81,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/design-system.css?v=f9e9e0a005">
-  <link rel="stylesheet" href="/assets/css/intro.css?v=f9e9e0a005">
-  <link rel="stylesheet" href="/assets/css/catalog.css?v=f9e9e0a005">
-  <link rel="stylesheet" href="/assets/css/product-card.css?v=f9e9e0a005">
+  <link rel="stylesheet" href="/assets/css/design-system.css?v=9db21c1c75">
+  <link rel="stylesheet" href="/assets/css/intro.css?v=9db21c1c75">
+  <link rel="stylesheet" href="/assets/css/catalog.css?v=9db21c1c75">
+  <link rel="stylesheet" href="/assets/css/product-card.css?v=9db21c1c75">
 </head>
 <body>
 
@@ -162,9 +162,9 @@
         <a class="mnav-btn mnav-btn-call" href="tel:062907244"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>撥打電話</a>
         <a class="mnav-btn mnav-btn-line" href="https://line.me/ti/p/~062907244" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>LINE 詢問</a>
       </div>
-      <p class="mnav-hours">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        每日營業 9:30–21:30（週日 10:00–17:00）
+      <p class="mnav-hours" id="mobile-business-status" role="status" aria-live="polite" hidden>
+        <span class="mnav-status-dot" aria-hidden="true"></span>
+        <span class="intro-nav-status-text"></span>
       </p>
     </div>
   </nav>
@@ -332,7 +332,29 @@
   <script>
     var hamburger = document.getElementById('hamburger');
     var mobileNav = document.getElementById('mobile-nav');
+    var businessStatus = document.getElementById('mobile-business-status');
+    var businessTime = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Taipei', weekday: 'short',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+    function updateBusinessStatus() {
+      var parts = businessTime.formatToParts(new Date());
+      var values = {};
+      parts.forEach(function (part) { values[part.type] = part.value; });
+      var minutes = Number(values.hour) * 60 + Number(values.minute);
+      var sunday = values.weekday === 'Sun';
+      var isOpen = minutes >= (sunday ? 600 : 570) && minutes < (sunday ? 1020 : 1290);
+      businessStatus.dataset.state = isOpen ? 'open' : 'closed';
+      businessStatus.querySelector('.intro-nav-status-text').textContent = isOpen ? '營業中' : '休息中';
+      businessStatus.hidden = false;
+    }
+    updateBusinessStatus();
+    window.setInterval(updateBusinessStatus, 15000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) updateBusinessStatus();
+    });
     hamburger.addEventListener('click', function () {
+      updateBusinessStatus();
       var isOpen = mobileNav.classList.toggle('open');
       hamburger.setAttribute('aria-expanded', isOpen);
     });
