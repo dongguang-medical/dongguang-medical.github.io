@@ -4,12 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JYEZY3YK74');
+    (function () {
+      var staff = false;
+      try {
+        var m = /[?&]staff=([01])(?:&|$)/.exec(location.search);
+        if (m) {
+          if (m[1] === '1') localStorage.setItem('dg_staff', '1');
+          else localStorage.removeItem('dg_staff');
+          alert(m[1] === '1' ? '已標記為內部人員：這個瀏覽器之後不會計入網站流量統計。'
+                             : '已取消內部人員標記：這個瀏覽器會重新計入網站流量統計。');
+        }
+        staff = localStorage.getItem('dg_staff') === '1';
+      } catch (e) {}
+      if (staff || navigator.webdriver || ['dongguang-medical.com', 'www.dongguang-medical.com'].indexOf(location.hostname) === -1) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-JYEZY3YK74');
+    })();
   </script>
   <title>怡安 抽痰收集瓶 1750ml — 東光醫療器材</title>
   <meta name="description" content="怡安 抽痰收集瓶 1750ml，品牌 怡安，售價 NT$380。產品特色瓶身透明堅硬，容量標示清楚；方便記錄及觀察瓶蓋可打開，蓋上附有過濾器及逆止閥裝置明確標示病人連接孔及抽吸連接孔，與外科連接管密合不鬆脫｜台南東光醫療器材，電話 (06) 290-7244。">

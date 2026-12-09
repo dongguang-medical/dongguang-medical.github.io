@@ -4,12 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JYEZY3YK74');
+    (function () {
+      var staff = false;
+      try {
+        var m = /[?&]staff=([01])(?:&|$)/.exec(location.search);
+        if (m) {
+          if (m[1] === '1') localStorage.setItem('dg_staff', '1');
+          else localStorage.removeItem('dg_staff');
+          alert(m[1] === '1' ? '已標記為內部人員：這個瀏覽器之後不會計入網站流量統計。'
+                             : '已取消內部人員標記：這個瀏覽器會重新計入網站流量統計。');
+        }
+        staff = localStorage.getItem('dg_staff') === '1';
+      } catch (e) {}
+      if (staff || navigator.webdriver || ['dongguang-medical.com', 'www.dongguang-medical.com'].indexOf(location.hostname) === -1) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-JYEZY3YK74');
+    })();
   </script>
   <title>不鏽鋼洗澡便器椅 四輪固定式 — 東光醫療器材</title>
   <meta name="description" content="不鏽鋼洗澡便器椅 四輪固定式，售價 NT$5,500。全新公司貨、安心有保障！產品介紹1.不銹鋼材質，可用於浴室洗澡2.手把收合後可與靠背平行3.便桶的設計可以由座位底下往前或往後抽出清洗，使用者不需起身4.四輪使用鐵製材質有煞車4吋｜台南東光醫療器材，電話 (06) 290-7244。">

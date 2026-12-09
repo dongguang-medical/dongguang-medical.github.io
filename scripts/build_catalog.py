@@ -117,14 +117,37 @@ SHOPEE_ENABLED = False
 SHOPEE_SHOP_URL = "https://shopee.tw/shop/8642264"
 
 # Google Analytics 4。改追蹤碼只需改這裡，全站頁面與手刻的 about 頁一起生效。
+# 只有正式網域、真人瀏覽器、非內部人員才載入 GA，避免自己人灌水：
+# - 本機、pages.dev 預覽站等非正式網域不送資料
+# - 自動控制的瀏覽器（AI 工具、自動化檢查，navigator.webdriver 為 true）不送資料
+# - 內部人員：用該裝置的瀏覽器開一次 ?staff=1 就記住、不再送資料；?staff=0 取消
+# gtag() 仍照常定義，事件 JS 呼叫它不會出錯，只是資料留在本機不送出。
 GA_MEASUREMENT_ID = "G-JYEZY3YK74"
+GA_HOSTS = ["dongguang-medical.com", "www.dongguang-medical.com"]
 GA_TAG = f"""  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
-    gtag('js', new Date());
-    gtag('config', '{GA_MEASUREMENT_ID}');
+    (function () {{
+      var staff = false;
+      try {{
+        var m = /[?&]staff=([01])(?:&|$)/.exec(location.search);
+        if (m) {{
+          if (m[1] === '1') localStorage.setItem('dg_staff', '1');
+          else localStorage.removeItem('dg_staff');
+          alert(m[1] === '1' ? '已標記為內部人員：這個瀏覽器之後不會計入網站流量統計。'
+                             : '已取消內部人員標記：這個瀏覽器會重新計入網站流量統計。');
+        }}
+        staff = localStorage.getItem('dg_staff') === '1';
+      }} catch (e) {{}}
+      if (staff || navigator.webdriver || {GA_HOSTS!r}.indexOf(location.hostname) === -1) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', '{GA_MEASUREMENT_ID}');
+    }})();
   </script>"""
 
 # 九大分類（固定順序）：名稱、簡介、代表圖

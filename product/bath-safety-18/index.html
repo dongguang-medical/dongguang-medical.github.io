@@ -4,12 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JYEZY3YK74');
+    (function () {
+      var staff = false;
+      try {
+        var m = /[?&]staff=([01])(?:&|$)/.exec(location.search);
+        if (m) {
+          if (m[1] === '1') localStorage.setItem('dg_staff', '1');
+          else localStorage.removeItem('dg_staff');
+          alert(m[1] === '1' ? '已標記為內部人員：這個瀏覽器之後不會計入網站流量統計。'
+                             : '已取消內部人員標記：這個瀏覽器會重新計入網站流量統計。');
+        }
+        staff = localStorage.getItem('dg_staff') === '1';
+      } catch (e) {}
+      if (staff || navigator.webdriver || ['dongguang-medical.com', 'www.dongguang-medical.com'].indexOf(location.hostname) === -1) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-JYEZY3YK74');
+    })();
   </script>
   <title>充氣式洗頭槽 — 東光醫療器材</title>
   <meta name="description" content="充氣式洗頭槽，售價 NT$950。產品特色讓臥床者、無法起床的人也可以躺在床上洗頭，保持頭髮的乾淨舒適。為長期臥床、行動不便、或無法彎腰洗頭者提供了躺著就可以洗頭、輕鬆方便的工具。特別加高的設計可以防止水潑灑。不用｜台南東光醫療器材，電話 (06) 290-7244。">

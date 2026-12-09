@@ -4,12 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JYEZY3YK74');
+    (function () {
+      var staff = false;
+      try {
+        var m = /[?&]staff=([01])(?:&|$)/.exec(location.search);
+        if (m) {
+          if (m[1] === '1') localStorage.setItem('dg_staff', '1');
+          else localStorage.removeItem('dg_staff');
+          alert(m[1] === '1' ? '已標記為內部人員：這個瀏覽器之後不會計入網站流量統計。'
+                             : '已取消內部人員標記：這個瀏覽器會重新計入網站流量統計。');
+        }
+        staff = localStorage.getItem('dg_staff') === '1';
+      } catch (e) {}
+      if (staff || navigator.webdriver || ['dongguang-medical.com', 'www.dongguang-medical.com'].indexOf(location.hostname) === -1) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-JYEZY3YK74');
+    })();
   </script>
   <title>復健球 握力球 — 東光醫療器材</title>
   <meta name="description" content="復健球 握力球，售價 NT$40～50。復健用握力球握力訓練耐用，不易變形｜台南東光醫療器材，電話 (06) 290-7244。">
