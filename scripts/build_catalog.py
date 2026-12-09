@@ -673,7 +673,7 @@ def page_header(active_url=""):
             items.append(f'<div class="intro-nav-item">{link}</div>')
     desktop = "\n        ".join(items)
     # 行動版選單：分「商品分類」「服務與資訊」兩組（首頁靠 logo 返回，不列入），
-    # 所在頁標示 active；底部固定撥號、LINE 按鈕與營業時間。
+    # 所在頁標示 active；底部固定撥號與 LINE 按鈕。
     # 手機版頁尾不顯示文字連結，文章專區與關於我們放在選單裡
     def mob_link(t, u):
         classes = []
@@ -707,6 +707,10 @@ def page_header(active_url=""):
     </div>
     <div class="intro-infobar">
       <div class="intro-infobar-inner">
+      <span class="intro-infobar-status" id="business-status" role="status" aria-live="polite" hidden>
+        <span class="business-status-dot" aria-hidden="true"></span>
+        <span class="business-status-text"></span>
+      </span>
         <a class="intro-infobar-loc" href="{MAPS_URL}" target="_blank" rel="noopener">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           崇德路677號<span class="intro-infobar-addr">（台南市立醫院對面）</span>
@@ -714,10 +718,6 @@ def page_header(active_url=""):
         <a class="intro-infobar-tel" href="tel:{PHONE_TEL}">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>
           {PHONE_DISPLAY}
-        </a>
-        <a class="intro-infobar-line" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          LINE<span class="intro-infobar-line-text"> {PHONE_TEL}</span>
         </a>
 {SHOPEE_INFOBAR_LINK}
         <span class="intro-infobar-hours">
@@ -730,10 +730,6 @@ def page_header(active_url=""):
   <nav class="intro-nav-mobile" id="mobile-nav" aria-label="行動版導覽">
     <div class="mnav-top">
       <span class="mnav-title">選單</span>
-      <p class="mnav-hours" id="mobile-business-status" role="status" aria-live="polite" hidden>
-        <span class="mnav-status-dot" aria-hidden="true"></span>
-        <span class="intro-nav-status-text"></span>
-      </p>
       <button type="button" class="mnav-close" aria-label="關閉選單" onclick="closeMobileNav()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -825,7 +821,7 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
 NAV_JS = """  <script>
     var hamburger = document.getElementById('hamburger');
     var mobileNav = document.getElementById('mobile-nav');
-    var businessStatus = document.getElementById('mobile-business-status');
+    var businessStatus = document.getElementById('business-status');
     var businessTime = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Taipei', weekday: 'short',
       hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
@@ -838,7 +834,7 @@ NAV_JS = """  <script>
       var sunday = values.weekday === 'Sun';
       var isOpen = minutes >= (sunday ? 600 : 570) && minutes < (sunday ? 1020 : 1290);
       businessStatus.dataset.state = isOpen ? 'open' : 'closed';
-      businessStatus.querySelector('.intro-nav-status-text').textContent = isOpen ? '營業中' : '休息中';
+      businessStatus.querySelector('.business-status-text').textContent = isOpen ? '營業中' : '休息中';
       businessStatus.hidden = false;
     }
     updateBusinessStatus();

@@ -535,27 +535,29 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   background: var(--brand-line);
 }
 
-.mnav-hours {
-  --business-status-closed: #F19256; /* 手機選單：休息中的淡橘燈 */
+.intro-infobar-status {
+  --business-status-closed: #F19256; /* 資訊橫條：休息中的淡橘燈 */
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  margin: 0 auto 0 12px;
+  flex-shrink: 0;
+  margin: 0;
   white-space: nowrap;
   font-size: var(--font-size-sm);
-  color: var(--text-sub);
+  color: var(--text-on-color);
 }
 
-.mnav-status-dot {
+.business-status-dot {
   width: 10px;
   height: 10px;
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--business-status-closed);
+  box-shadow: 0 0 0 1px var(--text-on-color);
 }
 
-.mnav-hours[data-state="open"] .mnav-status-dot {
+.intro-infobar-status[data-state="open"] .business-status-dot {
   background: var(--brand-line);
 }
 
@@ -2155,10 +2157,9 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
   .home-carousel { grid-auto-columns: 200px; }
   .cat-sub-carousel { grid-auto-columns: 200px; }
-  .intro-infobar-inner { gap: 18px; font-size: var(--font-size-sm); padding: 0 12px; }
+  .intro-infobar-inner { gap: clamp(8px, 3vw, 18px); font-size: var(--font-size-sm); padding: 0 12px; }
   .intro-infobar-addr,
-  .intro-infobar-shopee .intro-infobar-shopee-text,
-  .intro-infobar-line .intro-infobar-line-text { display: none; }
+  .intro-infobar-shopee .intro-infobar-shopee-text { display: none; }
   .intro-section { padding: 52px 16px; }
   .intro-hero { padding: 90px 16px 52px; }
   .intro-hero-slim { padding: 84px 16px 40px; }
