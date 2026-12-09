@@ -554,7 +554,6 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--business-status-closed);
-  box-shadow: 0 0 0 1px var(--text-on-color);
 }
 
 .intro-infobar-status[data-state="open"] .business-status-dot {
@@ -2158,6 +2157,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   .home-carousel { grid-auto-columns: 200px; }
   .cat-sub-carousel { grid-auto-columns: 200px; }
   .intro-infobar-inner { gap: clamp(8px, 3vw, 18px); font-size: var(--font-size-sm); padding: 0 12px; }
+  .intro-infobar .intro-infobar-line { display: none; }
   .intro-infobar-addr,
   .intro-infobar-shopee .intro-infobar-shopee-text { display: none; }
   .intro-section { padding: 52px 16px; }
