@@ -1,6 +1,5 @@
-/* 首頁「全部商品」：左側目錄切換分類，一次只顯示一類。
-   每類商品都已寫在 HTML 裡；這裡先只露出前 N 項（data-step），
-   客人往下捲到該類底部才再補 N 項。換類時固定回到前 N 項。
+/* 首頁「全部商品」：手機完整展開所有分類，圖片由原生 lazy loading 按需載入。
+   平板／桌面維持目錄切換分類，先露出前 N 項（data-step），捲到底再補。
    目錄是連到分類頁的一般連結：這支程式沒跑時，點了就直接進分類頁。 */
 (function () {
   'use strict';
@@ -8,6 +7,9 @@
   if (!section) return;
   var step = parseInt(section.getAttribute('data-step'), 10) || 12;
   var tabs = Array.prototype.slice.call(section.querySelectorAll('.hb-tab'));
+  var panels = Array.prototype.slice.call(section.querySelectorAll('.hb-panel'));
+  var mobile = window.matchMedia('(max-width: 600px)');
+  var activeTab = tabs.filter(function (t) { return t.hasAttribute('aria-current'); })[0] || tabs[0];
   var panelsBox = section.querySelector('.hb-panels');
   var moreWrap = section.querySelector('.hb-more');
   var moreBtn = moreWrap.querySelector('button');
@@ -31,6 +33,7 @@
   function select(tab, scroll) {
     var next = document.getElementById(tab.getAttribute('data-panel'));
     if (!next) return;
+    activeTab = tab;
     tabs.forEach(function (t) {
       if (t === tab) t.setAttribute('aria-current', 'true');
       else t.removeAttribute('aria-current');
@@ -50,7 +53,7 @@
 
   // 該類最後一排快進到畫面時才補貨；搜尋中（整區被藏起來）不動作
   function nearEnd() {
-    if (Date.now() < hold || !panel || !section.getClientRects().length) return false;
+    if (mobile.matches || Date.now() < hold || !panel || !section.getClientRects().length) return false;
     var grid = panel.querySelector('.hb-grid');
     return grid.getBoundingClientRect().bottom < window.innerHeight + 200;
   }
@@ -89,5 +92,21 @@
   });
   moreBtn.addEventListener('click', more);
 
-  select(tabs.filter(function (t) { return t.hasAttribute('aria-current'); })[0] || tabs[0], false);
+  function syncLayout() {
+    panels.forEach(function (item) {
+      item.hidden = !mobile.matches;
+      item.querySelectorAll('.cat-card').forEach(function (card) { card.hidden = false; });
+    });
+    panel = null;
+    cards = [];
+    if (mobile.matches) {
+      moreWrap.hidden = true;
+      tabs.forEach(function (tab) { tab.removeAttribute('aria-current'); });
+    } else {
+      select(activeTab, false);
+    }
+  }
+
+  mobile.addEventListener('change', syncLayout);
+  syncLayout();
 })();

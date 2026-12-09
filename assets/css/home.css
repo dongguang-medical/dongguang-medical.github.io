@@ -142,6 +142,8 @@
   .dg-product-batch .cat-badge { font-size: var(--font-size-sm); padding: 1px 6px; }
   .dg-batch-pages { gap: 4px; margin-top: 4px; }
 .hb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hb-side { display: none; }
+  .hb-panel + .hb-panel { margin-top: 32px; }
   .hb-panel-head h3 { font-size: var(--font-size-lg); }
   .hb-subs { display: none; }
 }

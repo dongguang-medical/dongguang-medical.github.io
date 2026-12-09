@@ -1424,10 +1424,10 @@ def category_cards(products):
 
 
 def home_category_browser(products):
-    """首頁「全部商品」：左側分類目錄，右側一次只顯示一類。
+    """首頁「全部商品」：手機全部展開，平板／桌面以分類目錄切換。
 
-    每類的商品全部寫進 HTML（搜尋引擎看得到、沒有 JS 也能看第一類），
-    由 home-browse.js 先只露出 HOME_BROWSE_STEP 項，客人往下捲才逐批補上；
+    每類商品全部寫進 HTML，手機與無 JS 時完整展開；圖片原生 lazy loading。
+    平板／桌面由 home-browse.js 先露出 HOME_BROWSE_STEP 項，往下捲再補上，
     點目錄切換分類。目錄本身是連到分類頁的連結，JS 失效時照樣能逛。
     依店家要求不顯示任何件數。空分類不輸出。
     """
@@ -1443,8 +1443,7 @@ def home_category_browser(products):
                     f'{esc(name)}</a>')
         subs = "・".join(esc(x) for x in NAV_SUBS.get(name, [])[:5])
         cards = "\n".join(product_card(p) for p in items)
-        hidden = "" if i == 0 else " hidden"
-        panels.append(f"""            <div class="hb-panel" id="hb-panel-{i}"{hidden}>
+        panels.append(f"""            <div class="hb-panel" id="hb-panel-{i}">
               <div class="hb-panel-head">
                 <h3>{esc(name)}</h3>
                 {f'<span class="hb-subs">{subs}</span>' if subs else ''}
