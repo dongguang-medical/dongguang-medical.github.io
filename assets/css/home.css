@@ -116,8 +116,8 @@
 .dg-hero { height: auto; --hero-focus-x: 64%; }
   .dg-hero-inner { height: auto; padding-bottom: 20px; }
   /* Align the window-shadow axis (50% of the photo) to the right of copy.
-     Match the desktop image scale and keep the wall/floor line aligned with search. */
-  .dg-hero-photo img { width: 1572.5px; min-width: 0; height: auto; top: 252.92564px; left: 80%; transform: translate(-50%, -68.0939227%); }
+     Original mobile image scale; wall edge anchored to the mobile search center. */
+  .dg-hero-photo img { width: max(1200px, 100%); min-width: 0; height: auto; top: 237.1px; left: 80%; transform: translate(-50%, -68.0939227%); }
   .dg-hero-eyebrow { max-width: 100%; }
   .dg-hero h1 { max-width: 232px; font-size: 28px; }
   .dg-hero-sub { max-width: 232px; font-size: 14px; white-space: nowrap; }
