@@ -1577,8 +1577,13 @@ def build_home_page(products):
                  + f'<script src="/assets/js/home-products.js?v={_content_hash(["assets/js/home-products.js"])}" defer></script>\n'
                  + f'<script src="/assets/js/home-browse.js?v={_content_hash(["assets/js/home-browse.js"])}" defer></script>\n',
         extra_css=f'  <link rel="stylesheet" href="/assets/css/home.css?v={_content_hash(["assets/css/home.css"])}">',
-        extra_head='\n  <meta name="google-site-verification" '
-                   'content="c2vod6zryQNa5_kj1qKnbEpmSReGXSjPSgtubfUTuUw">',
+        extra_head=(
+            '\n  <link rel="preload" href="/assets/fonts/hero-title-bold.woff2?v='
+            + hashlib.sha256((ROOT / "assets/fonts/hero-title-bold.woff2").read_bytes()).hexdigest()[:10]
+            + '" as="font" type="font/woff2" crossorigin>'
+            + '\n  <meta name="google-site-verification" '
+              'content="c2vod6zryQNa5_kj1qKnbEpmSReGXSjPSgtubfUTuUw">'
+        ),
     )
     (ROOT / "index.html").write_text(html_out, encoding="utf-8")
 

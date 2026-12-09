@@ -4,7 +4,7 @@
   src: url('/assets/fonts/hero-title-bold.woff2?v=2a621ad055') format('woff2');
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: block; /* 首頁標題避免先顯示後備字型；head 同時預載小型字型檔。 */
 }
 .dg-hero { height: 340px; --hero-focus-x: 65%; --hero-frame-ratio: 4.625; --hero-image-ratio: 3; --hero-image-scale: calc(var(--hero-frame-ratio) / var(--hero-image-ratio)); position: relative; isolation: isolate; background: var(--bg-tint); /* 照片會蓋滿整個橫幅，這個底色只在照片載入前或載入失敗時看得到 */ color: var(--text-main); }
 .dg-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
