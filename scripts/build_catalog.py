@@ -730,6 +730,10 @@ def page_header(active_url=""):
   <nav class="intro-nav-mobile" id="mobile-nav" aria-label="行動版導覽">
     <div class="mnav-top">
       <span class="mnav-title">選單</span>
+      <p class="mnav-hours" id="mobile-business-status" role="status" aria-live="polite" hidden>
+        <span class="mnav-status-dot" aria-hidden="true"></span>
+        <span class="intro-nav-status-text"></span>
+      </p>
       <button type="button" class="mnav-close" aria-label="關閉選單" onclick="closeMobileNav()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -742,10 +746,6 @@ def page_header(active_url=""):
         <a class="mnav-btn mnav-btn-call" href="tel:{PHONE_TEL}">{ICON_PHONE}撥打電話</a>
         <a class="mnav-btn mnav-btn-line" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">{ICON_LINE_BRAND}LINE 詢問</a>
       </div>
-      <p class="mnav-hours" id="mobile-business-status" role="status" aria-live="polite" hidden>
-        <span class="mnav-status-dot" aria-hidden="true"></span>
-        <span class="intro-nav-status-text"></span>
-      </p>
     </div>
   </nav>
 """

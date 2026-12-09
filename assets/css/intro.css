@@ -536,13 +536,13 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 .mnav-hours {
-  --business-status-open: #27965A; /* 手機選單：營業中的綠燈 */
   --business-status-closed: #F19256; /* 手機選單：休息中的淡橘燈 */
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  margin: 10px 0 0;
+  margin: 0 auto 0 12px;
+  white-space: nowrap;
   font-size: var(--font-size-sm);
   color: var(--text-sub);
 }
@@ -556,7 +556,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 .mnav-hours[data-state="open"] .mnav-status-dot {
-  background: var(--business-status-open);
+  background: var(--brand-line);
 }
 
 /* ── Hero ── */
