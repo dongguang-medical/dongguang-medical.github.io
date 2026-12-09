@@ -776,6 +776,7 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
+        <a class="intro-footer-subsidy" href="/subsidy/">長照輔具補助試算</a>
       </div>
       <div class="intro-footer-col">
         <h4 class="intro-footer-contact-h4">聯絡資訊</h4>
@@ -800,7 +801,6 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
         <h4>更多資訊</h4>
         <ul>
           <li><a href="/subsidy/guide/">長照輔具補助指南</a></li>
-          <li><a href="/subsidy/">長照輔具補助試算</a></li>
           <li><a href="/articles/">{ARTICLES_TITLE}</a></li>
           <li><a href="/about/">關於我們</a></li>
         </ul>

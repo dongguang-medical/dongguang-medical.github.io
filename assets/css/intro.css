@@ -1261,6 +1261,10 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   text-decoration: underline;
 }
 
+.intro-footer-col .intro-footer-subsidy {
+  font-size: 13px;
+}
+
 .intro-footer-hours li {
   display: grid;
   grid-template-columns: 14px auto 1fr;
