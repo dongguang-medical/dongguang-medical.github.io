@@ -1001,23 +1001,24 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
 #   {{heading           頁首標題組（小標／大標／說明／備註，樣式見 design-system.css），
 #   小標: …             每行「欄位: 內容」，欄位可省略；內容可以寫 HTML（例如 <br>）。
 #   大標: …             另可加「id: …」給大標（h1）一個 id。
-#   說明: …
+#   說明: …             頁面中段的段落也想用同一套標題組時，加「層級: h2」，大標就改用 <h2>（一頁只該有一個 h1）。
 #   備註: …
 #   }}
 
 TEMPLATES_DIR = ROOT / "scripts" / "templates"
 _HEADING_RE = re.compile(r"^([ \t]*)\{\{heading[ \t]*\n(.*?)\n[ \t]*\}\}", re.S | re.M)
-_HEADING_FIELDS = {"小標": "eyebrow", "大標": "title", "說明": "lead", "備註": "note", "id": "title_id"}
+_HEADING_FIELDS = {"小標": "eyebrow", "大標": "title", "說明": "lead", "備註": "note", "id": "title_id", "層級": "level"}
 
 
-def page_heading(eyebrow="", title="", lead="", note="", title_id="", indent=""):
+def page_heading(eyebrow="", title="", lead="", note="", title_id="", indent="", level="h1"):
     """頁首標題組的 HTML。內容不跳脫（範本可寫 <br>）；從資料來的文字請先 esc()。"""
     parts = []
     if eyebrow:
         parts.append(f'<p class="page-eyebrow">{eyebrow}</p>')
     if title:
         id_attr = f' id="{title_id}"' if title_id else ""
-        parts.append(f'<h1{id_attr} class="page-title">{title}</h1>')
+        tag = level if level in ("h1", "h2") else "h1"
+        parts.append(f'<{tag}{id_attr} class="page-title">{title}</{tag}>')
     if lead:
         parts.append(f'<p class="page-lead">{lead}</p>')
     if note:
