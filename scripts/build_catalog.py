@@ -16,7 +16,7 @@ build_catalog.py
   articles/<slug>/index.html    文章頁
   subsidy/guide/index.html      民眾版長照補助指南（總覽，三張小卡連到下面兩頁與輔具挑選指南）
   subsidy/guide/apply/index.html  長照補助指南：申請資格與流程
-  subsidy/guide/calculate/index.html  長照補助指南：金額與計算（核定單、額度、自付試算）
+  subsidy/guide/calculate/index.html  長照補助指南：金額與計算（三件事、核定單、身分／額度／上限、完整範例、自付試算）
   assistive-guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
   about/index.html              關於我們
 
@@ -2998,7 +2998,7 @@ def build_subsidy_guide_page():
          False),
         ("subsidy/guide/calculate/", "subsidy-guide-calculate.html", "金額與計算",
          "長照補助金額與自付計算｜台南長照補助指南",
-         "拿到長照核定單之後：看懂核定單、4 萬或 6 萬額度、自付多少錢的試算，以及哪些情況要自己付錢，並可用代碼查補助上限。",
+         "長照輔具補助能補多少、自己付多少？看身分、給付組別、品項上限三件事，從核定單一步步算出自付金額，附完整範例與試算。",
          True),
     ]
     css = ('<link rel="stylesheet" href="/assets/css/subsidy-guide.css?v='
