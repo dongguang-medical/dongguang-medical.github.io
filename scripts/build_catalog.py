@@ -2994,7 +2994,7 @@ def build_subsidy_guide_page():
          False),
         ("subsidy/guide/apply/", "subsidy-guide-apply.html", "申請資格與流程",
          "長照補助申請資格與流程｜台南長照補助指南",
-         "台南長照輔具補助誰可以申請？住在台南、長照等級 2～8 級，加上符合身分就能申請。用圖看懂打 1966 到拿到輔具的 6 個步驟與要準備的資料。",
+         "台南長照輔具補助誰可以申請？住在台南、長照等級 2～8 級，加上符合身分就能申請。用圖看懂打 1966 到拿到輔具的 4 個步驟與要準備的資料。",
          False),
         ("subsidy/guide/calculate/", "subsidy-guide-calculate.html", "金額與計算",
          "長照補助金額與自付計算｜台南長照補助指南",
