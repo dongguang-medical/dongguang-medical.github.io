@@ -207,7 +207,9 @@
 .lt .gcards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .lt .gcard{height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:28px;background:var(--bg-card);border:1px solid var(--line-border);border-radius:var(--radius-lg);color:var(--text-main);text-decoration:none;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s,transform .2s}
 .aid-guide a.gcard:hover{text-decoration:none;border-color:var(--accent);box-shadow:var(--shadow-hover);transform:translateY(-2px)}
-.lt .gcard-icbox{width:64px;height:64px;border-radius:50%;background:var(--bg-tint);color:var(--text-accent);display:grid;place-items:center;margin-bottom:12px}
+.lt .gcard-head{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.lt .gcard-title{display:flex;flex-direction:column;gap:2px}
+.lt .gcard-icbox{flex-shrink:0;width:64px;height:64px;border-radius:50%;background:var(--bg-tint);color:var(--text-accent);display:grid;place-items:center}
 .lt .gcard .gcard-ic{width:32px;height:32px}
 .lt .gcard-q{font-size:var(--font-size-sm);font-weight:700;color:var(--text-sub);letter-spacing:.08em}
 .lt .gcard-a{font-size:var(--font-size-lg);line-height:1.4}
