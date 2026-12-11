@@ -230,3 +230,36 @@
 .lt .gcard:hover .gcard-more span{transform:translateX(4px)}
 @media(max-width:760px){.lt .gcards{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.lt .gcard,.lt .gcard-more span{transition:none}.lt .gcard:hover{transform:none}}
+
+/* 金額與計算頁：開頭接住總覽卡片（4 萬、3 成）→ 轉到核定單 */
+.lt .bridge-eg{font-size:var(--font-size-md);margin:20px 0 0}
+.lt .bridge-eg b{color:var(--text-accent)}
+.lt .bridge{margin-top:24px;background:var(--bg-card);border:1px solid var(--line-border);border-radius:var(--radius-lg);padding:clamp(18px,3vw,28px)}
+.lt .bridge-t{font-size:var(--font-size-lg);margin:0 0 16px;line-height:1.6}
+.lt .bridge-go{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lt .bridge-go a{display:flex;flex-direction:column;gap:2px;height:100%;padding:14px 18px;border-radius:var(--radius-lg);background:var(--bg-tint);color:var(--text-main);text-decoration:none;border:1px solid transparent}
+.aid-guide .bridge-go a:hover{text-decoration:none;border-color:var(--accent)}
+.lt .bridge-go b{color:var(--text-accent);font-size:var(--font-size-md)}
+.lt .bridge-go b::after{content:" →"}
+.lt .bridge-go span{color:var(--text-sub)}
+@media(max-width:760px){.lt .bridge-go{grid-template-columns:minmax(0,1fr)}}
+/* 段落標題前的編號：對應核定單上的 1、2、3 */
+.lt .sn{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--accent);color:var(--text-on-color);font-family:var(--font-heading);font-size:.8em;font-weight:700;margin-right:10px;vertical-align:.1em;line-height:1}
+.lt #rate .two{align-items:center}
+.lt .formula .fx{font-size:var(--font-size-lg);font-weight:700;margin:0 0 8px}
+.lt .formula .fx b,.lt .formula .fx-eg b{color:var(--text-accent)}
+.lt .formula .fx-eg{font-size:var(--font-size-md);margin:0}
+/* 完整算一次的表格 */
+.lt .extable-wrap{padding:0;overflow-x:auto}
+.lt .extable{width:100%;border-collapse:collapse;font-size:var(--font-size-md);font-variant-numeric:tabular-nums}
+.lt .extable th,.lt .extable td{padding:12px 16px;border-bottom:1px solid var(--line-border);text-align:right;vertical-align:top}
+.lt .extable th[scope=row]{text-align:left;font-weight:700;color:var(--text-main)}
+.lt .extable thead th{background:var(--bg-tint);font-weight:700}
+.lt .extable small{display:block;font-size:var(--font-size-sm);font-weight:400;color:var(--text-sub)}
+.lt .extable .sn{font-size:var(--font-size-sm);width:1.6em;height:1.6em;margin-right:6px}
+.lt .extable tr.hl{background:var(--bg-tint)}
+.lt .extable tr.sum th,.lt .extable tr.sum td{border-bottom:0;font-size:var(--font-size-lg);font-weight:700;color:var(--text-accent)}
+.lt .extotal{margin-top:16px}
+@media(max-width:600px){.lt .extable{font-size:var(--font-size-base)}.lt .extable th,.lt .extable td{padding:10px 8px}}
+.lt .extable-wrap,.lt .extotal,#example .note{max-width:860px}
+.lt .extotal li span:last-child{white-space:normal;text-align:right}

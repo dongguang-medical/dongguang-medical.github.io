@@ -1,4 +1,4 @@
-/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：核定單說明、額度罐、自付試算、常見自付情況、代碼查詢。
+/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：核定單說明、額度罐、代碼查詢（打字時跨分類搜尋）、自付試算、常見自付情況。
    頁面 HTML 在 scripts/templates/subsidy-guide-calculate.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
@@ -24,7 +24,7 @@ const QR={1:[['能用在','一般輔具＋居家改善'],['居家改善','可以
 const _sg=setGroup;
 setGroup=g=>{_sg(g);$('qrows').innerHTML=QR[g].map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('')};
 setGroup(1);
-const SX=[['長照身分','決定你自己付幾成：第一類不用付、第二類付 1 成、第三類（一般戶）付 3 成。','下面的試算可以直接選。'],['給付組別','第一組每 3 年 4 萬，第二組每 3 年 6 萬。','差在哪，看下一段的比較。'],['核定項目','只能買單子上寫的項目。代碼（像 EH01）就是項目編號。','把這張單子帶來店裡，我們幫你挑符合規格的款式。'],['有效期限','要在期限內買好、交貨。','過期可能不能請款，就要自己付。']];
+const SX=[['長照身分','決定你自己付幾成：第三類（一般戶）付 3 成、第二類付 1 成、第一類不用付。','怎麼算，看下面的「1 長照身分」。'],['給付組別','決定 3 年總共能補多少：第一組 4 萬，第二組 6 萬。','兩組差在哪，看下面的「2 給付組別」。'],['核定項目','只能買單子上寫的項目。每個代碼（像 EH01）都有自己的補助上限。','用代碼查上限，看下面的「3 核定項目」。'],['有效期限','要在期限內買好、交貨。','過期可能不能請款，就要自己付。']];
 const showX=k=>{$('paper').querySelectorAll('.srow').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('sexp').innerHTML=`<h3>${k+1}. ${SX[k][0]}</h3><p>${SX[k][1]}</p><p style="color:var(--text-sub)">${SX[k][2]}</p>`};
 $('paper').onclick=e=>{const b=e.target.closest('.srow');if(b)showX(+b.dataset.k)};
 showX(0);
@@ -143,7 +143,7 @@ $('cats').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;cat=b.datase
 $('q').oninput=list;
 function list(){
  const q=$('q').value.trim();
- const rs=E.filter(r=>(cat==='全部'||r[5]===cat)&&(!q||r[1].includes(q)||r[0].toLowerCase().includes(q.toLowerCase())||r[5].includes(q)));
+ const rs=E.filter(r=>(q||cat==='全部'||r[5]===cat)&&(!q||r[1].includes(q)||r[0].toLowerCase().includes(q.toLowerCase())||r[5].includes(q)));
  $('items').innerHTML=rs.length?rs.map(r=>`<div class="item">${PIC[r[0]]&&PIC[r[0]].startsWith('<img')?PIC[r[0]].replace('<img','<img class="th"'):''}<div class="c">${r[0]}</div><h3>${r[1]}</h3><div class="p">${r[2]?`<span>買 <b>${fmt(r[2])}</b></span>`:''}${r[3]?`<span>租 <b>${fmt(r[3])}</b>／${r[0]==='EH04'?'趟':'月'}</span>`:''}</div>${r[4]?`<div style="font-size:var(--font-size-base);color:var(--text-sub)">${r[4]} 年內不能再申請</div>`:''}${r[6]?'<span class="tag">免自付額</span>':''}${G2.includes(r[0])?'<span class="tag">兩組都能用</span>':''}</div>`).join(''):'<p class="empty">找不到，換個字試試，或直接問店員。</p>';
 }
 list();
