@@ -1545,9 +1545,9 @@ def build_home_page(products):
       </picture>
       <div class="dg-hero-inner">
         <div class="dg-hero-copy">
-          <p class="dg-hero-eyebrow">台南在地・用心服務</p>
-          <h1 id="home-title">照顧家人的需要，<br>東光陪您一起找。</h1>
-          <p class="dg-hero-sub"><span>醫療器材</span>・<span>行動輔具</span>・<span>日常照護用品</span></p>
+          <p class="page-eyebrow">台南在地・用心服務</p>
+          <h1 id="home-title" class="page-title">照顧家人的需要，<br>東光陪您一起找。</h1>
+          <p class="page-lead dg-hero-sub"><span>醫療器材</span>・<span>行動輔具</span>・<span>日常照護用品</span></p>
           <form class="cat-search dg-hero-search" role="search" onsubmit="event.preventDefault(); document.getElementById('cat-search-input').dispatchEvent(new Event('input'))">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品" aria-controls="cat-search-results">
@@ -2983,9 +2983,10 @@ def build_subsidy_guide_page():
 # 照片：assets/images/subsidy-guide/、products/ 是店內既有圖；
 # assets/images/assistive-guide/ 是 Pixabay 授權圖，來源見同資料夾 README.md。
 
-AID_GUIDE_TITLE = "輔具挑選指南"                    # 頁面大標、麵包屑、頁尾連結
+AID_GUIDE_NAME = "輔具挑選指南"                     # 小標、麵包屑、頁尾連結
+AID_GUIDE_TITLE = "要怎麼挑選輔具"                  # 大標
 AID_GUIDE_QUERY = "要怎麼挑選最適合的輔具"          # 民眾搜尋用的問句：放在 <title>、描述與結構化資料
-AID_GUIDE_SUBTITLE = "回答三個問題，幫你找到最適合的輔具"
+AID_GUIDE_SUBTITLE = "回答三個問題，幫你找到最適合的輔具"  # 說明
 AID_GUIDE_NOTE = "本指南整理自東光店員深耕長照領域多年的經驗；每個人的狀況不同，更詳細的需求建議直接詢問我們。"
 
 # 每個品項：(名稱, 照片, 說明, 主分類, 子分類, 可租借)
@@ -3085,7 +3086,7 @@ def aid_guide_link(cat, sub):
 
 
 def build_aid_guide_page():
-    bc = [("首頁", "/"), (AID_GUIDE_TITLE, None)]
+    bc = [("首頁", "/"), (AID_GUIDE_NAME, None)]
 
     def card(name, img, desc, link=None, rentable=False):
         badge = ('<a class="fg-card-badge" href="/rental/">可租借</a>' if rentable else "")
@@ -3099,18 +3100,6 @@ def build_aid_guide_page():
               </div>
             </li>"""
 
-    # 右欄區塊小標：前面一個橘色圓形圖示
-    sub_icons = {
-        "aid": '<circle cx="12" cy="5" r="2"/><path d="M10 9h3l1 5h4l2 5"/><path d="M10 9v5a5 5 0 1 0 5 5"/>',
-        "home": '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
-        "shield": '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
-    }
-
-    def sub(icon, text):
-        return (f'<h3 class="fg-sub"><span class="fg-sub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" '
-                f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-                f'{sub_icons[icon]}</svg></span>{esc(text)}</h3>')
-
     # 右欄：每個結果一個面板
     panels = []
     for r in AID_GUIDE_RESULTS:
@@ -3118,27 +3107,29 @@ def build_aid_guide_page():
                          for n, img, d, c, s, rent in r["aids"])
         home = "\n".join(card(n, img, d) for n, img, d in r["home"])
         panels.append(f"""        <section class="fg-panel" id="{r['id']}" data-fg-panel>
-          {sub("aid", "適合的輔具")}
+          <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards">
 {aids}
           </ul>
-          {sub("home", "居家環境改善")}
+          <h3 class="fg-sub">居家環境改善</h3>
           <ul class="fg-cards fg-cards-home">
 {home}
           </ul>
+          <p class="page-note fg-panel-note">{esc(AID_GUIDE_NOTE)}</p>
         </section>""")
     ok_items = "\n".join(f"            <li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in AID_GUIDE_OK)
     ok_aids = "\n".join(card(n, img, d, aid_guide_link(c, s), rent)
                         for n, img, d, c, s, rent in AID_GUIDE_OK_AIDS)
     panels.append(f"""        <section class="fg-panel" id="ok" data-fg-panel>
-          {sub("aid", "適合的輔具")}
+          <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards fg-cards-home">
 {ok_aids}
           </ul>
-          {sub("shield", "居家安全重點")}
+          <h3 class="fg-sub">居家安全重點</h3>
           <ul class="fg-tips">
 {ok_items}
           </ul>
+          <p class="page-note fg-panel-note">{esc(AID_GUIDE_NOTE)}</p>
         </section>""")
 
     # 左欄：人字型樹狀圖（SVG）。每一題往下分成左「不能」、右「能」，
@@ -3185,9 +3176,9 @@ def build_aid_guide_page():
   <section class="fg-hero">
     <div class="fg-container">
       {breadcrumb(bc)}
-      <h1>{esc(AID_GUIDE_TITLE)}</h1>
-      <p class="fg-hero-lead">{esc(AID_GUIDE_SUBTITLE)}</p>
-      <p class="fg-note">{esc(AID_GUIDE_NOTE)}</p>
+      <p class="page-eyebrow">{esc(AID_GUIDE_NAME)}</p>
+      <h1 class="page-title">{esc(AID_GUIDE_TITLE)}</h1>
+      <p class="page-lead">{esc(AID_GUIDE_SUBTITLE)}</p>
     </div>
   </section>
   <div class="fg-container fg-layout" data-fg>
@@ -3210,14 +3201,15 @@ def build_aid_guide_page():
 </div>"""
 
     html_out = render_page(
-        title=f"{AID_GUIDE_QUERY}？{AID_GUIDE_TITLE}｜{AID_GUIDE_SUBTITLE} — {SITE_NAME}",
+        title=f"{AID_GUIDE_QUERY}？{AID_GUIDE_NAME}｜{AID_GUIDE_SUBTITLE} — {SITE_NAME}",
         description=f"{AID_GUIDE_QUERY}？還能不能站、能不能走、能不能走遠，依行動能力找出適合的電動床、輪椅、助行器、拐杖、便盆椅，"
                     "以及扶手、斜坡等居家無障礙改善。台南東光醫療器材可租可買，歡迎到店試用。",
         path="assistive-guide/",
+        extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
         og_type="website",
         og_image=f"{BASE_URL}/assets/images/subsidy-guide/s-walk.webp",
         jsonld={"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "name": AID_GUIDE_TITLE, "alternateName": AID_GUIDE_QUERY,
+            {"@type": "WebPage", "name": AID_GUIDE_NAME, "alternateName": AID_GUIDE_QUERY,
              "description": AID_GUIDE_SUBTITLE,
              "url": BASE_URL + "/assistive-guide/", "inLanguage": "zh-Hant"},
             breadcrumb_jsonld(bc),

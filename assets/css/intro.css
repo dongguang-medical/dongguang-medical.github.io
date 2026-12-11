@@ -1791,28 +1791,6 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 
 /* ── 關於我們（/about/）── */
-.ab-hero,
-.ab-section,
-.ab-features {
-  --font-display: 'LXGW WenKai TC', var(--font-heading); /* 標題字型：霞鶩文楷（手寫楷書感），載入失敗時退回思源黑體 */
-}
-
-.ab-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--font-size-base);
-  font-weight: 700;
-  color: var(--text-accent);
-}
-
-.ab-label::before {
-  content: "";
-  width: 4px;
-  height: 18px;
-  background: var(--accent);
-}
-
 .ab-title {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1847,20 +1825,8 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   align-items: center;
 }
 
-.ab-hero h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(var(--font-size-2xl), 4.4vw, var(--font-size-3xl));
-  line-height: 1.3;
-  color: var(--text-main);
-  margin: 16px 0 20px;
-}
-
-.ab-hero-text > p {
-  font-size: var(--font-size-md);
-  color: var(--text-sub);
-  line-height: 1.8;
-}
+/* 首屏的小標、大標、說明用全站 .page-eyebrow / .page-title / .page-lead（design-system.css） */
+.ab-hero .page-title { margin: 0 0 16px; }
 
 .ab-actions {
   display: flex;
