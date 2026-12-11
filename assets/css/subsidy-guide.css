@@ -222,7 +222,7 @@
 .lt .gcard-title{display:flex;flex-direction:column;gap:2px}
 .lt .gcard-icbox{flex-shrink:0;width:64px;height:64px;border-radius:50%;background:var(--bg-tint);color:var(--text-accent);display:grid;place-items:center}
 .lt .gcard .gcard-ic{width:32px;height:32px}
-.lt .gcard-q{font-size:var(--font-size-sm);font-weight:700;color:var(--text-sub);letter-spacing:.08em}
+.lt .gcard-q{font-size:var(--font-size-base);font-weight:700;color:var(--text-accent);letter-spacing:.06em}
 .lt .gcard-a{font-size:var(--font-size-lg);line-height:1.4}
 .lt .gcard-d{color:var(--text-sub);line-height:1.7;margin-bottom:18px}
 .lt .gcard-more{margin-top:auto;padding-top:18px;align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line-border);font-weight:700;color:var(--text-accent);line-height:1.4}
