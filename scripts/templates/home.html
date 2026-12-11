@@ -1,0 +1,38 @@
+    <section class="dg-hero" aria-labelledby="home-title">
+      <picture class="dg-hero-photo">
+        <img src="/assets/images/home-care-wide.webp" alt="居家照護情境：輪椅、拐杖與血壓計" width="2172" height="724" fetchpriority="high">
+      </picture>
+      <div class="dg-hero-inner">
+        <div class="dg-hero-copy">
+          {{heading
+          小標: 台南在地・用心服務
+          id: home-title
+          大標: 照顧家人的需要，<br>東光陪您一起找。
+          說明: <span>醫療器材</span>・<span>行動輔具</span>・<span>日常照護用品</span>
+          }}
+          <form class="cat-search dg-hero-search" role="search" onsubmit="event.preventDefault(); document.getElementById('cat-search-input').dispatchEvent(new Event('input'))">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品" aria-controls="cat-search-results">
+            <button type="submit">搜尋</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <div class="cat-section home-screen1">
+      <div class="cat-container">
+        <div id="cat-search-results" hidden aria-live="polite">
+          <div class="cat-grid" id="cat-results-grid"></div>
+          <div class="cat-empty" id="cat-no-results" hidden>找不到符合的商品，歡迎來電 <a href="tel:{{phone}}">{{phone-display}}</a> 詢問，門市品項更齊全。</div>
+        </div>
+        <div id="cat-browse">
+{{featured}}
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-section home-screen2 search-hide" id="categories">
+      <div class="cat-container">
+{{browse}}
+        <p class="home-cat-all"><a href="/category/">查看全部商品分類 →</a></p>
+      </div>
+    </div>

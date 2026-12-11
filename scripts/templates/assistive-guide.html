@@ -1,0 +1,29 @@
+<div class="fg">
+  <section class="fg-hero">
+    <div class="fg-container">
+      {{breadcrumb}}
+      {{heading
+      小標: {{name}}
+      大標: {{title}}
+      說明: {{lead}}
+      }}
+    </div>
+  </section>
+  <div class="fg-container fg-layout" data-fg>
+    <aside class="fg-side">
+{{tree}}
+      <section class="fg-cta">
+      <h2>不確定哪一種適合？</h2>
+      <p>歡迎帶家人到門市試坐、試用，或先打電話、傳 LINE 描述狀況。輪椅、電動床、助行器等也可以先租再決定。符合長照資格的家庭，購買或租賃前記得先申請<a href="/subsidy/guide/">長照輔具補助</a>，核定後再買。</p>
+      <div class="fg-cta-btns">
+        <a class="fg-btn" href="tel:{{phone}}">撥打 {{phone-display}}</a>
+        <a class="fg-btn fg-btn-line" href="https://line.me/ti/p/~{{phone}}" target="_blank" rel="noopener">LINE 詢問</a>
+        <a class="fg-btn fg-btn-ghost" href="/rental/">看租借品項</a>
+      </div>
+      </section>
+    </aside>
+    <div class="fg-panels">
+{{panels}}
+    </div>
+  </div>
+</div>

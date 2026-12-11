@@ -16,6 +16,10 @@ build_catalog.py
   articles/<slug>/index.html    文章頁
   subsidy/guide/index.html      民眾版長照輔具補助指南
   assistive-guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
+  about/index.html              關於我們
+
+版面固定的頁面（首頁、關於我們、補助指南、輔具挑選指南）的 HTML 在 scripts/templates/，
+見下方「範本與頁首標題組」。
   sitemap.xml                   首頁 + 分類 + 品牌 + 商品頁 + 文章
 
 用法：
@@ -117,7 +121,7 @@ PRODUCT_CTA_SUB = "門市：崇德路 677 號（台南市立醫院對面）・�
 SHOPEE_ENABLED = False
 SHOPEE_SHOP_URL = "https://shopee.tw/shop/8642264"
 
-# Google Analytics 4。改追蹤碼只需改這裡，全站頁面與手刻的 about 頁一起生效。
+# Google Analytics 4。改追蹤碼只需改這裡，全站頁面一起生效。
 # 只有正式網域、真人瀏覽器、非內部人員才載入 GA，避免自己人灌水：
 # - 本機、pages.dev 預覽站等非正式網域不送資料
 # - 自動控制的瀏覽器（AI 工具、自動化檢查，navigator.webdriver 為 true）不送資料
@@ -928,10 +932,16 @@ GA_EVENTS_JS = (
 
 def render_page(*, title, description, path, og_type, og_image, jsonld,
                 main_html, extra_js="", active_url="", extra_head="", extra_css="",
-                body_class=""):
+                body_class="", main_class="cat-main", catalog_css=True):
     """組出完整 HTML 頁面。path 為不含開頭斜線的網站路徑（用於 canonical）。
-    body_class 會加在 <body> 上，例如 page-bg-warm（保留米白底色，見 design-system.css）。"""
+    body_class 會加在 <body> 上，例如 page-bg-warm（保留米白底色，見 design-system.css）。
+    main_class：<main> 的 class；cat-main 會在上方留出固定頁首的高度，
+    頁面自己的首屏已經留了（例如關於我們）就傳空字串。
+    catalog_css：是否載入商品目錄與商品卡樣式（關於我們用不到）。"""
     canonical = BASE_URL + url_path(path)
+    catalog_links = (f'\n  <link rel="stylesheet" href="/assets/css/catalog.css?v={CSS_VERSION}">'
+                     f'\n  <link rel="stylesheet" href="/assets/css/product-card.css?v={CSS_VERSION}">'
+                     if catalog_css else "")
     jsonld_tag = ""
     if jsonld:
         jsonld_tag = ('<script type="application/ld+json">\n'
@@ -964,13 +974,12 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/design-system.css?v={CSS_VERSION}">
   <link rel="stylesheet" href="/assets/css/intro.css?v={CSS_VERSION}">
-  <link rel="stylesheet" href="/assets/css/catalog.css?v={CSS_VERSION}">
-  <link rel="stylesheet" href="/assets/css/product-card.css?v={CSS_VERSION}">{chr(10) + extra_css if extra_css else ''}
+{catalog_links}{chr(10) + extra_css if extra_css else ''}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
 
 {page_header(active_url)}
-  <main class="cat-main">
+  <main{f' class="{main_class}"' if main_class else ''}>
 {main_html}
   </main>
 
@@ -978,6 +987,67 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
 {NAV_JS}{GA_EVENTS_JS}{extra_js}{RAG_WIDGET_TAG}</body>
 </html>
 """
+
+
+# ── 範本與頁首標題組 ─────────────────────────────────────
+#
+# 版面固定的頁面（首頁、關於我們、長照輔具補助指南、輔具挑選指南）一律這樣做：
+#   HTML 寫在 scripts/templates/<頁面>.html，產生器用 render_template() 填入資料，
+#   再交給 render_page() 套上共用的 <head>、頁首、頁尾。
+# 範本語法：
+#   {{名稱}}            換成產生器傳進來的值（例如 {{breadcrumb}}、{{phone}}）
+#   {{heading           頁首標題組（小標／大標／說明／備註，樣式見 design-system.css），
+#   小標: …             每行「欄位: 內容」，欄位可省略；內容可以寫 HTML（例如 <br>）。
+#   大標: …             另可加「id: …」給大標（h1）一個 id。
+#   說明: …
+#   備註: …
+#   }}
+
+TEMPLATES_DIR = ROOT / "scripts" / "templates"
+_HEADING_RE = re.compile(r"^([ \t]*)\{\{heading[ \t]*\n(.*?)\n[ \t]*\}\}", re.S | re.M)
+_HEADING_FIELDS = {"小標": "eyebrow", "大標": "title", "說明": "lead", "備註": "note", "id": "title_id"}
+
+
+def page_heading(eyebrow="", title="", lead="", note="", title_id="", indent=""):
+    """頁首標題組的 HTML。內容不跳脫（範本可寫 <br>）；從資料來的文字請先 esc()。"""
+    parts = []
+    if eyebrow:
+        parts.append(f'<p class="page-eyebrow">{eyebrow}</p>')
+    if title:
+        id_attr = f' id="{title_id}"' if title_id else ""
+        parts.append(f'<h1{id_attr} class="page-title">{title}</h1>')
+    if lead:
+        parts.append(f'<p class="page-lead">{lead}</p>')
+    if note:
+        parts.append(f'<p class="page-note">{note}</p>')
+    return indent + ("\n" + indent).join(parts)
+
+
+def _heading_block(match):
+    fields = {}
+    for line in match.group(2).splitlines():
+        key, sep, val = line.strip().partition(":")
+        if not sep:
+            continue
+        if key.strip() not in _HEADING_FIELDS:
+            print(f"⚠️  範本的 heading 有不認得的欄位「{key.strip()}」", file=sys.stderr)
+            continue
+        fields[_HEADING_FIELDS[key.strip()]] = val.strip()
+    return page_heading(indent=match.group(1), **fields)
+
+
+def render_template(name, values=None):
+    """讀 scripts/templates/<name>，填入 values 與頁首標題組後回傳 HTML。
+    共用值（每個範本都能用）：{{phone}} 電話撥號用、{{phone-display}} 電話顯示用。"""
+    text = (TEMPLATES_DIR / name).read_text(encoding="utf-8")
+    all_values = {"phone": PHONE_TEL, "phone-display": PHONE_DISPLAY, **(values or {})}
+    for key, val in all_values.items():
+        text = text.replace("{{" + key + "}}", val)
+    text = _HEADING_RE.sub(_heading_block, text)
+    left = sorted(set(re.findall(r"\{\{([^}:]+)\}\}", text)))
+    if left:
+        print(f"⚠️  範本 {name} 有沒填到的欄位：{', '.join(left)}", file=sys.stderr)
+    return text.rstrip("\n")
 
 
 # ── 片段：麵包屑、商品卡片 ─────────────────────────────────
@@ -1539,42 +1609,8 @@ def build_home_page(products):
     # 子分類標籤，要看到東西還得再點一層。純分類目錄在 /category/。
     browse = home_category_browser(products)
 
-    main = f"""    <section class="dg-hero" aria-labelledby="home-title">
-      <picture class="dg-hero-photo">
-        <img src="/assets/images/home-care-wide.webp" alt="居家照護情境：輪椅、拐杖與血壓計" width="2172" height="724" fetchpriority="high">
-      </picture>
-      <div class="dg-hero-inner">
-        <div class="dg-hero-copy">
-          <p class="page-eyebrow">台南在地・用心服務</p>
-          <h1 id="home-title" class="page-title">照顧家人的需要，<br>東光陪您一起找。</h1>
-          <p class="page-lead dg-hero-sub"><span>醫療器材</span>・<span>行動輔具</span>・<span>日常照護用品</span></p>
-          <form class="cat-search dg-hero-search" role="search" onsubmit="event.preventDefault(); document.getElementById('cat-search-input').dispatchEvent(new Event('input'))">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="cat-search-input" placeholder="搜尋商品名稱或品牌…" aria-label="搜尋商品" aria-controls="cat-search-results">
-            <button type="submit">搜尋</button>
-          </form>
-        </div>
-      </div>
-    </section>
-    <div class="cat-section home-screen1">
-      <div class="cat-container">
-        <div id="cat-search-results" hidden aria-live="polite">
-          <div class="cat-grid" id="cat-results-grid"></div>
-          <div class="cat-empty" id="cat-no-results" hidden>找不到符合的商品，歡迎來電 <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> 詢問，門市品項更齊全。</div>
-        </div>
-        <div id="cat-browse">
-{feat_section}
-        </div>
-      </div>
-    </div>
-
-    <div class="cat-section home-screen2 search-hide" id="categories">
-      <div class="cat-container">
-{browse}
-        <p class="home-cat-all"><a href="/category/">查看全部商品分類 →</a></p>
-      </div>
-    </div>
-"""
+    # 版面在 scripts/templates/home.html；這裡只填入熱銷精選與分類瀏覽
+    main = render_template("home.html", {"featured": feat_section, "browse": browse})
     desc = ("東光醫療器材（台南市立醫院對面）醫療輔具租賃及販售：輪椅、電動床、"
             "氣墊床、製氧機、安全扶手等九大類商品含價格，超過二十年在地服務，"
             f"電話 {PHONE_DISPLAY}。")
@@ -2946,9 +2982,7 @@ def build_subsidy_guide_page():
                 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
                 'aria-hidden="true" focusable="false">' + paths[match.group(1)] + '</svg>')
 
-    main = (ROOT / "scripts" / "templates" / "subsidy-guide.html").read_text(encoding="utf-8")
-    main = main.replace("{{breadcrumb}}", breadcrumb(bc))
-    main = main.replace("{{phone}}", PHONE_TEL).replace("{{phone-display}}", PHONE_DISPLAY)
+    main = render_template("subsidy-guide.html", {"breadcrumb": breadcrumb(bc)})
     main = re.sub(r"\{\{icon:([a-z-]+)\}\}", icon, main)
     html_out = render_page(
         title=f"台南長照輔具補助指南｜資格、申請流程與自付費用 — {SITE_NAME}",
@@ -3172,33 +3206,15 @@ def build_aid_guide_page():
           </svg>
         </nav>"""
 
-    main = f"""<div class="fg">
-  <section class="fg-hero">
-    <div class="fg-container">
-      {breadcrumb(bc)}
-      <p class="page-eyebrow">{esc(AID_GUIDE_NAME)}</p>
-      <h1 class="page-title">{esc(AID_GUIDE_TITLE)}</h1>
-      <p class="page-lead">{esc(AID_GUIDE_SUBTITLE)}</p>
-    </div>
-  </section>
-  <div class="fg-container fg-layout" data-fg>
-    <aside class="fg-side">
-{tree}
-      <section class="fg-cta">
-      <h2>不確定哪一種適合？</h2>
-      <p>歡迎帶家人到門市試坐、試用，或先打電話、傳 LINE 描述狀況。輪椅、電動床、助行器等也可以先租再決定。符合長照資格的家庭，購買或租賃前記得先申請<a href="/subsidy/guide/">長照輔具補助</a>，核定後再買。</p>
-      <div class="fg-cta-btns">
-        <a class="fg-btn" href="tel:{PHONE_TEL}">撥打 {PHONE_DISPLAY}</a>
-        <a class="fg-btn fg-btn-line" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">LINE 詢問</a>
-        <a class="fg-btn fg-btn-ghost" href="/rental/">看租借品項</a>
-      </div>
-      </section>
-    </aside>
-    <div class="fg-panels">
-{chr(10).join(panels)}
-    </div>
-  </div>
-</div>"""
+    # 版面在 scripts/templates/assistive-guide.html；這裡只填入文字常數、樹狀圖與右側面板
+    main = render_template("assistive-guide.html", {
+        "breadcrumb": breadcrumb(bc),
+        "name": esc(AID_GUIDE_NAME),
+        "title": esc(AID_GUIDE_TITLE),
+        "lead": esc(AID_GUIDE_SUBTITLE),
+        "tree": tree,
+        "panels": "\n".join(panels),
+    })
 
     html_out = render_page(
         title=f"{AID_GUIDE_QUERY}？{AID_GUIDE_NAME}｜{AID_GUIDE_SUBTITLE} — {SITE_NAME}",
@@ -3280,67 +3296,48 @@ def build_search_index(products):
 
 # ── 主流程 ──────────────────────────────────────────────
 
-def sync_about_chrome():
-    """about/index.html 為手刻頁面，頁首/頁尾會隨模板演進而過期；
-    每次建置時把該頁的 header（含行動版選單）與 footer 換成共用模板，
-    內文（main 區塊）維持手刻內容不動。"""
-    path = ROOT / "about" / "index.html"
-    if not path.is_file():
-        return
-    text = path.read_text(encoding="utf-8")
-
-    # 頁首：<header class="intro-header"> 起，到行動版選單的 </nav> 止
-    h_start = text.find('<header class="intro-header">')
-    mob = text.find('intro-nav-mobile', h_start)
-    h_end = text.find("</nav>", mob)
-    if h_start == -1 or mob == -1 or h_end == -1:
-        print("⚠️  about/index.html 頁首錨點未找到，略過同步", file=sys.stderr)
-        return
-    h_end += len("</nav>")
-    text = text[:h_start] + page_header("/about/").strip() + text[h_end:]
-
-    # 頁尾：<footer class="intro-footer"> 到 </footer>
-    f_start = text.find('<footer class="intro-footer">')
-    f_end = text.find("</footer>", f_start)
-    if f_start == -1 or f_end == -1:
-        print("⚠️  about/index.html 頁尾錨點未找到，略過同步", file=sys.stderr)
-        return
-    f_end += len("</footer>")
-    text = text[:f_start] + PAGE_FOOTER.strip() + text[f_end:]
-
-    # 導覽 JS：以 'var hamburger' 所在的 <script> 區塊為錨點，換成 NAV_JS
-    j_anchor = text.find("var hamburger = document.getElementById")
-    if j_anchor != -1:
-        j_start = text.rfind("<script>", 0, j_anchor)
-        j_end = text.find("</script>", j_anchor)
-        if j_start != -1 and j_end != -1:
-            j_end += len("</script>")
-            text = text[:j_start] + NAV_JS.strip() + text[j_end:]
-
-    # GA4：手刻頁不經 render_page，追蹤碼與事件 JS 得在這裡補上，否則會漏掉
-    # 這一頁的流量。已存在就整段換掉，維持與模板同步。
-    ga_start = text.find("<!-- Google tag (gtag.js) -->")
-    if ga_start != -1:
-        ga_end = text.find("</script>", text.find("gtag('config'", ga_start))
-        text = text[:ga_start] + GA_TAG.strip() + text[ga_end + len("</script>"):]
-    else:
-        text = text.replace("<title>", GA_TAG.strip() + "\n  <title>", 1)
-
-    # Replace the legacy inline tracker and any previous shared script exactly once.
-    text = re.sub(r'<script>\s*// GA4.*?</script>\s*', "", text, flags=re.S)
-    text = re.sub(r'  <script src="/assets/js/analytics\.js[^>]*></script>\n', "", text)
-    text = text.replace("</body>", GA_EVENTS_JS + "</body>", 1)
-
-    # 問答懸浮球：已存在就換成最新版本號，沒有就加在 </body> 前
-    text = re.sub(r'  <script src="/assets/js/rag-widget\.js[^>]*></script>\n', "", text)
-    text = text.replace("</body>", RAG_WIDGET_TAG + "</body>", 1)
-
-    # CSS 版本號同步（避免 about 頁拿到舊快取樣式）
-    text = re.sub(r'(href="/assets/css/[\w-]+\.css)(\?v=\w+)?"',
-                  rf'\1?v={CSS_VERSION}"', text)
-
-    path.write_text(text, encoding="utf-8")
-    print("   about/index.html 頁首頁尾與導覽 JS 已同步為共用模板")
+def build_about_page():
+    """關於我們：版面在 scripts/templates/about.html。"""
+    bc = [("首頁", "/"), ("關於我們", None)]
+    main = render_template("about.html", {"breadcrumb": breadcrumb(bc)})
+    html_out = render_page(
+        title=f"關於我們 — {SITE_NAME}",
+        description="東光醫療器材二十年來以認真、負責、專業的態度服務台南地區，提供醫療器材租賃及販售、"
+                    f"輔具補助諮詢、醫用耗材批發零售。台南市東區崇德路677號，電話 {PHONE_DISPLAY}。",
+        path="about/",
+        og_type="website",
+        og_image=f"{BASE_URL}/assets/images/store-banner.jpg",
+        jsonld={
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "name": "關於東光醫療器材",
+            "url": BASE_URL + "/about/",
+            "mainEntity": {
+                "@type": "Organization",
+                "name": "台南東光儀器有限公司",
+                "alternateName": SITE_NAME,
+                "url": BASE_URL + "/",
+                "logo": f"{BASE_URL}/{LOGO}",
+                "description": "東光醫療器材醫療輔具租賃，秉持認真、負責、專業的態度超過二十年",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "崇德路677號",
+                    "addressLocality": "東區",
+                    "addressRegion": "台南市",
+                    "addressCountry": "TW",
+                },
+                "telephone": "+886-6-290-7244",
+            },
+        },
+        main_html=main,
+        active_url="/about/",
+        extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
+        main_class="",
+        catalog_css=False,
+    )
+    out = ROOT / "about" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html_out, encoding="utf-8")
 
 
 def sync_admin_scripts():
@@ -3382,7 +3379,7 @@ def main():
 
     # 重建產出目錄（皆為純產生內容，可安全清除）
     for d in ("catalog", "category", "product", "rental", "brand", "subsidy",
-              "articles", "assistive-guide"):
+              "articles", "assistive-guide", "about"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
 
     build_home_page(products)
@@ -3394,6 +3391,7 @@ def main():
     build_subsidy_page()
     build_subsidy_guide_page()
     build_aid_guide_page()
+    build_about_page()
     brand_slugs = build_brand_pages(products, brands)
     build_product_pages(products)
     build_articles_page(articles)
@@ -3401,14 +3399,13 @@ def main():
     build_search_index(products)
     build_sitemap(products, brand_slugs, articles)
     build_robots()
-    sync_about_chrome()
     build_admin_preview_constants()
     sync_admin_scripts()
 
     rentable = sum(1 for p in products if p["rentable"])
-    pages = 7 + len(CATEGORIES) + len(brand_slugs) + len(products) + len(articles)
+    pages = 8 + len(CATEGORIES) + len(brand_slugs) + len(products) + len(articles)
     print(f"✅ 產生完成：{pages} 個頁面（首頁 + 1 分類總覽 + 1 租賃專區 + 1 補助試算 + "
-          f"1 補助指南 + 1 輔具挑選 + 1 文章列表 + {len(CATEGORIES)} 分類 + {len(brand_slugs)} 品牌 + "
+          f"1 補助指南 + 1 輔具挑選 + 1 關於我們 + 1 文章列表 + {len(CATEGORIES)} 分類 + {len(brand_slugs)} 品牌 + "
           f"{len(products)} 商品 + {len(articles)} 文章）、"
           "sitemap.xml、search-index.json")
     print(f"   其中可租賃 {rentable} 項")

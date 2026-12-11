@@ -20,8 +20,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     args = parser.parse_args()
-    source = (ROOT / "scripts/build_catalog.py").read_text(encoding="utf-8")
-    title = re.search(r'<h1 id="home-title">(.*?)</h1>', source, re.S).group(1)
+    # 首頁大標寫在首頁範本的頁首標題組（{{heading … 大標: … }}）裡
+    source = (ROOT / "scripts/templates/home.html").read_text(encoding="utf-8")
+    title = re.search(r"^\s*大標:\s*(.*)$", source, re.M).group(1)
     text = re.sub(r"<[^>]+>", "", title) + string.printable
     options = subset.Options()
     options.flavor = "woff2"

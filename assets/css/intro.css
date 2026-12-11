@@ -1818,7 +1818,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   padding: calc(var(--header-total) + 24px) 24px 48px;
 }
 
-.ab-breadcrumb { margin-bottom: 24px; }
+.ab-hero .cat-breadcrumb { margin-bottom: 24px; }
 
 .ab-hero-grid {
   display: grid;
