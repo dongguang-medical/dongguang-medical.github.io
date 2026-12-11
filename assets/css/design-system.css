@@ -23,6 +23,7 @@
   --palette-brown:         #33200F;      /* 深咖啡 */
   --palette-brown-rgb:     51, 32, 15;   /* 同上，供 rgba() 調透明度 */
   --palette-brown-light:   #8A6A50;      /* 淺咖啡：白底上對比 4.9 */
+  --palette-red:           #B3261E;      /* 警示紅：白底上對比 6.6 */
 
   /* ② 用途 ─ 文字 */
   --text-main:      var(--palette-brown);        /* 標題、內文 */
@@ -47,6 +48,7 @@
   /* ② 用途 ─ 裝飾（不承載文字） */
   --accent:      var(--palette-orange);      /* 品牌橘：裝飾線、圖示、項目符號、強調框線、滑過時的框線 */
   --accent-rgb:  var(--palette-orange-rgb);  /* 同上，供 rgba() 做淡橘光暈、陰影 */
+  --accent-danger: var(--palette-red);       /* 警示紅：「不可以／要自己付」的紅叉、停止標誌與警告框線（目前用在長照輔具補助指南） */
 
   /* 外部服務的品牌色：只用在該服務的按鈕／圖示，勿作他用 */
   --brand-line:      #06C755;  /* LINE 綠：LINE 詢問按鈕、文章分享、關於我們 LINE 圖示、頁尾 LINE 圖示 hover */

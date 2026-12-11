@@ -1,123 +1,217 @@
-    <div class="aid-guide">
-      <section class="aid-hero">
-        <div class="aid-container">
-          {{breadcrumb}}
-          <header class="aid-hero-heading">
-            <div>
-              <p class="aid-eyebrow">補助申請・台南市民眾版</p>
-              <h1>輔具補助怎麼申請？<br>先看懂，再準備。</h1>
-            </div>
-            <div class="aid-hero-details">
-              <p class="aid-lead">從申請評估到購買、租賃與居家改善，陪您一步一步了解。</p>
-              <div class="aid-actions">
-                <a class="aid-button aid-button-primary" href="#aid-process">查看申請流程 {{icon:arrow-down}}</a>
-                <a class="aid-button aid-button-outline" href="tel:{{phone}}">已核定？聯絡東光</a>
-              </div>
-            </div>
-          </header>
-          <aside class="aid-warning" aria-label="申請前重要提醒">
-            {{icon:alert}}
-            <strong>先核定，再購買、租賃或施工</strong>
-            <p>核定前已購置或施作，原則上不予補助。</p>
-          </aside>
-          <section class="aid-stages" aria-labelledby="aid-stage-title">
-            <h2 class="aid-title" id="aid-stage-title">您目前在哪一步？</h2>
-            <div class="aid-stage-grid">
-              <article class="aid-stage">
-                <div class="aid-stage-heading">{{icon:phone}}<h3>尚未申請長照</h3></div>
-                <p>先撥1966，申請長照需求評估。</p>
-                <a href="#aid-eligibility">了解申請資格 <span aria-hidden="true">→</span></a>
-              </article>
-              <article class="aid-stage">
-                <div class="aid-stage-heading">{{icon:clipboard}}<h3>已有長照服務</h3></div>
-                <p>聯絡原個管員，提出輔具或環改需求。</p>
-                <a href="#aid-process">查看申請流程 <span aria-hidden="true">→</span></a>
-              </article>
-              <article class="aid-stage">
-                <div class="aid-stage-heading">{{icon:check-circle}}<h3>已取得核定通知</h3></div>
-                <p>攜核定資料，確認適用品項與費用。</p>
-                <a href="tel:{{phone}}">聯絡東光 <span aria-hidden="true">→</span></a>
-              </article>
-            </div>
-          </section>
-        </div>
-      </section>
+<div class="aid-guide lt">
+<div data-v="home">
+<section class="aid-hero">
+ <div class="aid-container">
+{{breadcrumb}}
+  <p class="aid-eyebrow">補助申請・台南市民眾版</p>
+  <h1>長照輔具補助</h1>
+  <p class="big2">家裡長輩行動不方便，政府幫忙出大部分的錢，買輔具、改善家裡環境。</p>
+  <div class="facts3"><ul class="facts">
+   <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="var(--accent)"/><path d="M21 48V20h22v28M21 32h22" stroke="var(--text-on-color)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><b>補助什麼</b><span>輔具（可買可租）、家裡加扶手、做斜坡</span></div></li>
+   <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="var(--accent)"/><circle cx="32" cy="32" r="20" fill="none" stroke="var(--text-on-color)" stroke-width="3" opacity=".6"/><text x="32" y="41" text-anchor="middle" font-size="26" font-weight="900" fill="var(--text-on-color)">$</text></svg><div><b>補助多少</b><span>每 3 年最多 4 萬元，大多數人自己付 3 成</span></div></li>
+   <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="var(--accent)"/><path d="M23 17c3-1 5 0 6 3l2 6c1 2 0 4-1 5l-2 2c2 4 5 7 9 9l2-2c1-1 3-2 5-1l6 2c3 1 4 3 3 6l-1 3c-1 2-3 3-6 3-13-2-23-12-25-25 0-3 1-5 2-6z" fill="var(--text-on-color)"/></svg><div><b>怎麼開始</b><span>打 1966。<strong>先申請，核定後再買</strong></span></div></li>
+  </ul></div>
+ </div>
+</section>
+<section class="aid-section">
+ <div class="aid-container">
+  <h2 class="aid-title">你現在在哪一步？</h2>
+  <p class="lead">點你現在的情況，只看你需要的。</p>
+  <div class="route">
+   <a class="door" href="#apply"><span class="stn">1</span><div class="dpic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="var(--bg-tint)"/><rect x="62" y="22" width="76" height="112" rx="14" fill="var(--text-sub)"/><rect x="70" y="36" width="60" height="40" rx="6" fill="var(--text-on-color)"/><text x="100" y="64" text-anchor="middle" font-size="22" font-weight="900" fill="var(--accent)">1966</text><rect x="74" y="84" width="14" height="10" rx="3" fill="var(--line-border)"/><rect x="74" y="98" width="14" height="10" rx="3" fill="var(--line-border)"/><rect x="74" y="112" width="14" height="10" rx="3" fill="var(--line-border)"/><rect x="92" y="84" width="14" height="10" rx="3" fill="var(--line-border)"/><rect x="92" y="98" width="14" height="10" rx="3" fill="var(--line-border)"/><rect x="92" y="112" width="14" height="10" rx="3" fill="var(--line-border)"/><rect x="110" y="84" width="14" height="10" rx="3" fill="var(--line-border)"/><rect x="110" y="98" width="14" height="10" rx="3" fill="var(--line-border)"/><rect x="110" y="112" width="14" height="10" rx="3" fill="var(--line-border)"/><path d="M146 50c8 6 8 22 0 28M156 40c14 10 14 38 0 48" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div><div class="dtx"><b>還沒申請</b><span>我可以申請嗎？要怎麼申請？</span><em>看第 1 步 →</em></div></a>
+   <a class="door" href="#items"><span class="stn">2</span><div class="dpic"><div class="trio"><img src="/assets/images/subsidy-guide/cane.webp" alt=""><img src="/assets/images/subsidy-guide/walker.webp" alt=""><img src="/assets/images/subsidy-guide/wc.webp" alt=""></div></div><div class="dtx"><b>想先了解</b><span>有哪些東西可以補助？</span><em>看第 2 步 →</em></div></a>
+   <a class="door" href="#after"><span class="stn">3</span><div class="dpic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="var(--bg-tint)"/><rect x="50" y="16" width="100" height="124" rx="6" fill="var(--text-on-color)" stroke="var(--line-border)" stroke-width="3"/><rect x="62" y="30" width="60" height="8" rx="4" fill="var(--text-sub)"/><rect x="62" y="50" width="76" height="6" rx="3" fill="var(--line-border)"/><rect x="62" y="66" width="68" height="6" rx="3" fill="var(--line-border)"/><rect x="62" y="82" width="60" height="6" rx="3" fill="var(--line-border)"/><rect x="62" y="98" width="52" height="6" rx="3" fill="var(--line-border)"/><circle cx="126" cy="112" r="22" fill="none" stroke="var(--accent)" stroke-width="5"/><path d="M115 112l8 8 14-16" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="dtx"><b>已經拿到核定單</b><span>去哪買？我要付多少？</span><em>看第 3 步 →</em></div></a>
+  </div>
+ </div>
+</section>
+</div>
 
-      <section class="aid-section aid-basics" aria-labelledby="aid-basics-title">
-        <div class="aid-container">
-          <h2 class="aid-title" id="aid-basics-title">申請前，先了解這些重點</h2>
-          <div class="aid-basics-grid">
-            <section id="aid-eligibility" aria-labelledby="aid-eligibility-title">
-              <h3 id="aid-eligibility-title">誰可以申請？</h3>
-              <p>實際住台南、未入住機構，經長照評估達<strong>第2級以上</strong>，且符合下列任一身分：</p>
-              <ul class="aid-checklist">
-                <li>65歲以上長者／55歲以上原住民</li>
-                <li>領有身障證明／失智症者（不限年齡）</li>
-                <li>符合急性後期整合照護計畫（PAC）收案資格者</li>
-              </ul>
-              <p class="aid-note">不一定要有身障證明；仍須經照管中心評估資格及照顧需求。</p>
-            </section>
-            <section aria-labelledby="aid-funding-title">
-              <h3 id="aid-funding-title">補助額度與自付費用</h3>
-              <table class="aid-funding-table">
-                <caption class="aid-sr-only">輔具及居家無障礙環境改善兩組給付方案</caption>
-                <tbody>
-                  <tr><th scope="row">傳統方案</th><td>每3年最高<strong>4萬元</strong></td></tr>
-                  <tr><th scope="row">智慧科技方案</th><td>每3年最高<strong>6萬元</strong></td></tr>
-                </tbody>
-              </table>
-              <p class="aid-note">兩組擇一，輔具與環改共用額度；智慧方案以智慧輔具租賃為主，環改上限2萬元。已使用傳統方案者，轉換新方案須符合補助週期規定。</p>
-              <ul class="aid-copay" aria-label="自付比例"><li>第一類 <strong>0%</strong></li><li>第二類 <strong>10%</strong></li><li>一般戶 <strong>30%</strong></li></ul>
-              <p class="aid-note">依長照身分及核定計算；超過給付上限、剩餘額度或非給付項目的費用另計。這是服務額度，不是直接領取的現金。</p>
-            </section>
-          </div>
-        </div>
-      </section>
+<div data-v="apply" hidden>
+<section class="aid-hero" id="who">
+ <div class="aid-container">
+{{breadcrumb}}
+  <div class="crumb"><a href="#home" class="back">← 回首頁</a><span class="where">第 1 步，共 3 步</span></div>
+  <h1>誰可以申請？</h1>
+  <p class="age">不是只看年齡！下面 3 個條件都要符合。</p>
+  <ol class="elig">
+   <li class="ecard"><span class="en">1</span><svg class="eic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--bg-tint)"/><path d="M12 31 32 14l20 17" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 28v20h28V28" fill="var(--bg-card)" stroke="var(--text-sub)" stroke-width="4" stroke-linejoin="round"/><rect x="28" y="36" width="8" height="12" rx="1" fill="var(--accent)"/></svg>
+    <div><b>住在台南的家裡</b><span>實際住在台南，沒有住進長照機構</span></div></li>
+   <li class="ecard"><span class="en">2</span><svg class="eic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--bg-tint)"/><rect x="17" y="12" width="30" height="40" rx="4" fill="var(--bg-card)" stroke="var(--text-sub)" stroke-width="4"/><rect x="25" y="8" width="14" height="8" rx="2" fill="var(--text-sub)"/><text x="32" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">2-8</text></svg>
+    <div><b>長照等級第 2～8 級</b><span>由照管專員到家評估。還沒評估過，先打 1966</span></div></li>
+   <li class="ecard ewide"><span class="en">3</span>
+    <div><b>符合下面任何一種身分</b>
+     <ul class="ids">
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--bg-tint)"/><circle cx="28" cy="16" r="6" fill="var(--text-sub)"/><path d="M28 24c-6 0-9 6-9 12v6h5l1 12h6l1-12h3v-6c0-7-2-12-7-12z" fill="var(--text-sub)"/><path d="M40 30v24" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><path d="M40 30c0-4 6-4 6 0" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg><b>65 歲以上</b></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--bg-tint)"/><circle cx="32" cy="17" r="7" fill="var(--text-sub)"/><path d="M20 52V38c0-8 5-13 12-13s12 5 12 13v14z" fill="var(--text-sub)"/><path d="M20 40h24" stroke="var(--accent)" stroke-width="5"/><path d="M25 40l3 5 4-5 4 5 3-5" fill="none" stroke="var(--bg-card)" stroke-width="2"/></svg><b>55 歲以上原住民</b></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--bg-tint)"/><rect x="10" y="17" width="44" height="30" rx="4" fill="var(--bg-card)" stroke="var(--text-sub)" stroke-width="3"/><circle cx="24" cy="29" r="3" fill="var(--accent)"/><path d="M24 33v5h6l2 4M20 36a6 6 0 1 0 8 6" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><path d="M36 28h12M36 34h10M36 40h8" stroke="var(--line-border)" stroke-width="3" stroke-linecap="round"/></svg><b>有身心障礙證明</b><small>不限年齡</small></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--bg-tint)"/><path d="M22 52v-8c-5-3-8-8-8-14 0-10 8-17 18-17s18 7 18 16l4 7h-4v6c0 3-2 5-5 5h-5v5z" fill="var(--text-sub)"/><text x="33" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="var(--bg-card)">?</text></svg><b>失智症</b><small>不限年齡</small></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--bg-tint)"/><rect x="12" y="34" width="40" height="8" rx="2" fill="var(--text-sub)"/><path d="M12 28v20M52 34v14" stroke="var(--text-sub)" stroke-width="4" stroke-linecap="round"/><rect x="14" y="28" width="12" height="6" rx="3" fill="var(--line-border)"/><rect x="36" y="10" width="16" height="16" rx="3" fill="var(--accent)"/><path d="M44 13v10M39 18h10" stroke="var(--bg-card)" stroke-width="3" stroke-linecap="round"/></svg><b>急性後期照護（PAC）收案的人</b><small>住院時由醫院判斷</small></li>
+     </ul>
+    </div></li>
+  </ol>
+  <div class="note">住院中、快出院？請醫院的「出院準備服務」幫忙申請，出院前就能先安排評估。</div>
+ </div>
+</section>
+<section class="aid-section warnb">
+ <div class="aid-container"><div class="warn"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24l14 14v24L44 58H20L6 44V20z" fill="var(--accent-danger)"/><rect x="17" y="28" width="30" height="8" rx="3" fill="var(--text-on-color)"/></svg><div><b>一定要先申請、核定後再買</b><span>核定前就買、租或施工，原則上不補助。</span></div></div></div>
+</section>
+<section class="aid-section aid-process" id="flow">
+ <div class="aid-container">
+  <h2 class="aid-title">申請 6 步驟</h2>
+  <p class="lead">從打電話到拿到東西，照順序走。</p>
+  <ol class="vsteps">
+   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8l6 2 2 8-4 3c2 4 5 7 9 9l3-4 8 2 2 6c-2 4-5 5-9 4C19 35 13 29 10 17c-1-4 0-7 4-9z"/></svg></span><div class="vtx"><span class="vn">第 1 步</span><b>打 1966</b><p>長照專線 1966 免付費。已經有長照服務的人，直接找個管師；住院中可以找醫院的出院準備服務。</p></div></li>
+   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22L24 9l16 13"/><path d="M13 19v20h22V19"/><path d="M21 39V29h6v10"/></svg></span><div class="vtx"><span class="vn">第 2 步</span><b>照管專員到家評估</b><p>確認資格，評估長照等級（要第 2～8 級）和需要的服務。</p></div></li>
+   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="3"/><path d="M17 17h14M17 24h14M17 31h8"/></svg></span><div class="vtx"><span class="vn">第 3 步</span><b>輔具、居家環境評估</b><p>專業人員看需要什麼輔具、家裡哪裡要改，確認適合的規格。</p></div></li>
+   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 10-12"/></svg></span><div class="vtx"><span class="vn">第 4 步</span><b>政府核定</b><p>寫明可以買的項目、數量、金額。台南原則上要在<strong>核定後 6 個月內</strong>買好、施工完成或開始租。</p></div></li>
+   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18l3-9h26l3 9"/><path d="M8 18h32v4a5 5 0 01-10 0 5 5 0 01-10 0 5 5 0 01-12 0z"/><path d="M11 26v14h26V26"/></svg></span><div class="vtx"><span class="vn">第 5 步</span><b>到特約店購買、租借或施工</b><p>帶核定資料到政府特約的店家，挑符合規格的款式。</p></div></li>
+   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="36" height="24" rx="4"/><circle cx="24" cy="25" r="5"/></svg></span><div class="vtx"><span class="vn">第 6 步</span><b>只付自己那一份</b><p>付自付額和超過上限的差價，政府那份由店家申報請款。發票、保固要留好。</p></div></li>
+  </ol>
+  <div class="note"><b>要準備的資料：</b>本人身分資料、實際住址、主要聯絡人電話；依身分準備身障或失智等證明。居家改善另要房屋證明，租屋或借住要屋主同意書。<a href="https://ltc.tainan.gov.tw/mode03_02.asp?num=20211229221631" target="_blank" rel="noopener">台南市相關表單 ↗</a></div>
+ </div>
+</section>
+<div class="aid-section pager"><div class="aid-container pg"><a class="pbtn" href="#home">← 回首頁</a><a class="nextbtn" href="#items">下一步：有哪些東西可以補助 <span aria-hidden="true">→</span></a></div></div>
+</div>
 
-      <section class="aid-section aid-process" id="aid-process" aria-labelledby="aid-process-title">
-        <div class="aid-container">
-          <div class="aid-section-heading"><h2 class="aid-title" id="aid-process-title">申請流程</h2><p>由政府評估核定，再由特約店家提供服務。</p></div>
-          <ol class="aid-timeline">
-            <li><span class="aid-step-number">01</span>{{icon:phone}}<div><h3>提出需求</h3><p>撥1966，或聯絡原個管員；住院中可洽出院準備服務小組。</p></div></li>
-            <li><span class="aid-step-number">02</span>{{icon:people}}<div><h3>長照評估</h3><p>由照管專員確認資格、失能等級及服務需求。</p></div></li>
-            <li><span class="aid-step-number">03</span>{{icon:home}}<div><h3>輔具／環境評估</h3><p>依品項安排合格人員評估，確認適用規格與改善方式。</p></div></li>
-            <li><span class="aid-step-number">04</span>{{icon:clipboard}}<div><h3>取得政府核定</h3><p>確認核定品項、數量、金額與使用期限。</p></div></li>
-            <li><span class="aid-step-number">05</span>{{icon:cart}}<div><h3>購買、租賃或施工</h3><p>洽該服務類別的特約店家，支付自付額及超額差價。</p></div></li>
-            <li><span class="aid-step-number">06</span>{{icon:check-circle}}<div><h3>確認服務與核銷</h3><p>確認交貨或完工並簽署服務文件，由店家申報補助款。</p></div></li>
-          </ol>
-          <div class="aid-preparation-grid">
-            <section class="aid-documents" aria-labelledby="aid-documents-title">
-              <h3 id="aid-documents-title">需要準備的資料</h3>
-              <ul class="aid-checklist">
-                <li>本人身分資料、實際住址及主要聯絡人。</li>
-                <li>身障、失智或其他相關資格證明（依申請身分準備）。</li>
-                <li>環改另依規定備房屋證明與屋主同意書；租屋或借住者另附相關契約。</li>
-              </ul>
-              <a class="aid-text-link" href="https://ltc.tainan.gov.tw/mode03_02.asp?num=20211229221631" target="_blank" rel="noopener">查看台南市相關表單 <span aria-hidden="true">↗</span></a>
-            </section>
-            <aside class="aid-deadline" aria-labelledby="aid-deadline-title">
-              {{icon:calendar}}
-              <div><h3 id="aid-deadline-title">核定後，留意6個月期限</h3><p>台南原則上須於核定日起6個月內辦理：購買、環改須完成；租賃須首次承租。</p><p class="aid-note">實際期限與文件以承辦單位核定為準。需要變更品項或施工內容，請先聯絡個管員或承辦單位確認。</p></div>
-            </aside>
-          </div>
-        </div>
-      </section>
+<div data-v="items" hidden>
+<section class="aid-section" id="need">
+ <div class="aid-container">
+  {{breadcrumb}}
+  <div class="crumb"><a href="#home" class="back">← 回首頁</a><span class="where">第 2 步，共 3 步</span></div>
+  <h1>有哪些東西可以補助？</h1>
+  <p class="big2">先認識就好。評估時把家裡的困難告訴評估人員，能補助哪些由他們決定。</p>
+  <p class="q2">哪件事做起來有困難？點一張圖。</p>
+  <div class="needs" id="needs"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+ </div>
+</section>
+<div class="aid-section pager"><div class="aid-container pg"><a class="pbtn" href="#apply">← 上一步</a><a class="nextbtn" href="#after">下一步：拿到核定單之後 <span aria-hidden="true">→</span></a></div></div>
+</div>
 
-      <section class="aid-section aid-faq-section" aria-labelledby="aid-faq-title">
-        <div class="aid-container">
-          <h2 class="aid-title" id="aid-faq-title">常見問題</h2>
-          <div class="aid-faq">
-            <details><summary>一定要有身障證明才能申請嗎？</summary><p>不一定。65歲以上長者、55歲以上原住民、失智症者或符合PAC收案條件者，也可能符合申請身分；仍須由照管中心評估達長照需要等級第2級以上。</p></details>
-            <details><summary>可以先買，再申請補助嗎？</summary><p>請先申請並取得核定通知，再購買、租賃或施工。台南規定核定前已購置、租賃或施作的項目不予補助；有急迫需求，請先聯絡照管中心確認可行安排。</p></details>
-            <details><summary>有外籍看護，也能申請嗎？</summary><p>可以提出申請。聘僱外籍家庭看護不會直接排除輔具及居家無障礙改善給付；是否符合資格、可用項目及額度，仍依長照評估與核定結果辦理，申請時請主動告知。</p></details>
-            <details><summary>滿3年就能重新買同一種輔具嗎？</summary><p>不一定。3年是這包給付額度的週期，各輔具另有最低使用年限；同一項目尚未達年限，或已由其他制度補助而不得重複給付者，不能直接再次申請。</p></details>
-          </div>
-          <div class="aid-sources">
-            <p>資料查核：<time datetime="2026-12-06">2026.12.06</time>｜依衛福部及臺南市衛生局公告整理。</p>
-            <p>官方資訊：<a href="https://1966.gov.tw/LTC/cp-6453-69940-207.html" target="_blank" rel="noopener">衛福部輔具服務</a>・<a href="https://www.tainan.gov.tw/news_content.aspx?n=4977&amp;s=8842730&amp;sms=9774" target="_blank" rel="noopener">台南市實施計畫</a>・<a href="https://www.gov.tw/News_Content_37_901955" target="_blank" rel="noopener">智慧輔具新制</a>・<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0070059" target="_blank" rel="noopener">申請及給付辦法</a></p>
-            <p>實際資格、項目、金額與文件，以政府最新規定及個案核定為準；外縣市民眾請洽實際居住地照管中心。</p>
-          </div>
-        </div>
-      </section>
-
+<div data-v="after" hidden>
+<section class="aid-hero">
+ <div class="aid-container">
+  {{breadcrumb}}
+  <div class="crumb"><a href="#home" class="back">← 回首頁</a><span class="where">第 3 步，共 3 步</span></div>
+  <h1>拿到核定單之後</h1>
+  <div class="facts3"><ul class="facts">
+    <li><span class="dotn">1</span><div><b>帶核定單來店裡</b><span>單子上寫了可以買的項目和規格</span></div></li>
+    <li><span class="dotn">2</span><div><b>挑符合規格的款式</b><span>同一個規格有很多款，價差不小</span></div></li>
+    <li><span class="dotn">3</span><div><b>只付自己那一份</b><span>政府那份由店家去請款</span></div></li>
+   </ul></div>
+ </div>
+</section>
+<section class="aid-section" id="slip">
+ <div class="aid-container">
+  <h2 class="aid-title">看懂核定單</h2>
+  <p class="lead">點單子上的橘色數字，看每一格是什麼意思。</p>
+  <div class="slipwrap">
+   <div class="paper" id="paper">
+    <div class="ph">長期照顧服務 照顧計畫</div>
+    <button class="srow" data-k="0"><i>1</i><span class="k">長照身分</span><span class="v">第三類</span></button>
+    <button class="srow" data-k="1"><i>2</i><span class="k">給付組別</span><span class="v">第一組　額度 40,000 元</span></button>
+    <button class="srow" data-k="2"><i>3</i><span class="k">核定項目</span><span class="v">EH01 居家用照顧床 ×1<br>EG01 氣墊床 A款 ×1</span></button>
+    <button class="srow" data-k="3"><i>4</i><span class="k">有效期限</span><span class="v">116 年 3 月 31 日</span></button>
+    <p class="stamp">示意</p>
+   </div>
+   <div class="card sexp" id="sexp" aria-live="polite"></div>
+  </div>
+  <p class="photo-note">示意圖，實際表單格式依各縣市而不同。</p>
+ </div>
+</section>
+<section class="aid-section aid-process" id="quota">
+ <div class="aid-container quota">
+  <div>
+   <h2 class="aid-title">額度：4 萬還是 6 萬？</h2>
+   <p class="lead">看核定單上的「給付組別」。點按鈕比較。</p>
+   <ul class="rows big" id="qrows"></ul>
+   <div class="note">選了組別，<b>3 年內不能換</b>。</div>
+  </div>
+  <div class="jarbox">
+   <div class="seg" role="group" aria-label="選擇組別">
+    <button class="opt" id="g1" aria-pressed="true">第一組 4萬</button>
+    <button class="opt" id="g2" aria-pressed="false">第二組 6萬</button>
+   </div>
+   <svg class="jar" viewBox="0 0 360 380" aria-hidden="true">
+    <defs>
+     <clipPath id="jc"><path d="M70 90 Q60 100 60 130 V330 Q60 360 90 360 H270 Q300 360 300 330 V130 Q300 100 290 90 Z"/></clipPath>
+     <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="var(--text-on-color)" stop-opacity=".55"/><stop offset="1" stop-color="var(--text-on-color)" stop-opacity="0"/></linearGradient>
+    </defs>
+    <ellipse cx="180" cy="366" rx="130" ry="10" fill="var(--text-main)" opacity=".12"/>
+    <path d="M70 90 Q60 100 60 130 V330 Q60 360 90 360 H270 Q300 360 300 330 V130 Q300 100 290 90 Z" fill="var(--bg-tint)" stroke="var(--line-border)" stroke-width="6"/>
+    <g clip-path="url(#jc)">
+     <g class="fill" id="fillA"><rect x="50" y="0" width="260" height="400" fill="var(--accent)"/><path d="M50 0 q32 -14 65 0 t65 0 t65 0 t65 0 v12 h-260z" fill="var(--lt-gov)"/></g>
+     <g class="fill" id="fillB"><rect x="50" y="0" width="260" height="400" fill="var(--text-main)" opacity=".82"/><path d="M50 0 q32 -14 65 0 t65 0 t65 0 t65 0 v10 h-260z" fill="var(--text-main)"/></g>
+     <g id="coins" fill="var(--bg-card)" opacity=".5"><circle cx="100" cy="320" r="14"/><circle cx="150" cy="300" r="10"/><circle cx="230" cy="330" r="16"/><circle cx="260" cy="290" r="9"/><circle cx="120" cy="260" r="8"/></g>
+    </g>
+    <rect x="78" y="120" width="22" height="200" rx="11" fill="url(#gl)"/>
+    <rect x="80" y="62" width="200" height="34" rx="10" fill="var(--text-sub)"/><rect x="80" y="62" width="200" height="10" rx="5" fill="var(--line-border)"/>
+    <text id="lblA" x="180" y="260" text-anchor="middle" font-size="28" font-weight="900" fill="var(--text-on-color)">輔具＋居改</text>
+    <text id="lblB" x="180" y="315" text-anchor="middle" font-size="24" font-weight="900" fill="var(--text-on-color)" opacity="0">居改最多 2萬</text>
+   </svg>
+   <div class="jarcap" id="jarcap" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+<section class="aid-section aid-process" id="pay">
+ <div class="aid-container">
+  <h2 class="aid-title">我要付多少錢？</h2>
+  <p class="lead">照核定單上的身分，選東西、拉價格。</p>
+  <div class="calc">
+   <div>
+    <div class="field"><p class="q">我的長照身分 <small>（核定單上有寫）</small></p>
+     <div class="seg" id="idOpts"></div></div>
+    <div class="field"><p class="q">我想買</p>
+     <select id="itemSel" aria-label="選擇輔具"></select></div>
+    <div class="field"><p class="q">店家售價 <span class="price" id="priceTxt"></span></p>
+     <input type="range" id="price" min="500" max="20000" step="100" aria-label="售價"></div>
+    <div class="field"><p class="q">額度還剩多少？ <small>（3 年內用過的要扣掉）</small></p>
+     <div class="seg" id="remOpts"></div></div>
+   </div>
+   <div class="card viz">
+    <p class="vt">售價 <b id="vP"></b> 元，誰付多少？</p>
+    <div class="brow top" id="topRow"></div>
+    <div class="bar2" id="bar2"></div>
+    <div class="brow bot" id="botRow"></div>
+    <ol class="csteps" id="csteps"></ol>
+    <div class="quota2"><p class="q" style="margin:0 0 8px">額度桶</p>
+     <div class="qm"><span>買之前</span><div class="qbar"><i id="qBefore"></i></div><b id="qB"></b></div>
+     <div class="qm"><span>買之後</span><div class="qbar"><i id="qAfter"></i><i class="used" id="qUsed"></i></div><b id="qA"></b></div>
     </div>
+    <div class="note" id="calcNote"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="aid-section" id="traps">
+ <div class="aid-container">
+  <h2 class="aid-title">這些情況要自己付錢</h2>
+  <p class="lead">點卡片看怎麼避免。</p>
+  <div class="traps" id="trapList"></div>
+ </div>
+</section>
+<section class="aid-section" id="list">
+ <div class="aid-container">
+ <details class="more"><summary>用核定單上的代碼查補助上限（例如 EH01）</summary>
+  <p class="lead" style="margin-top:16px">打字找，或點分類。金額是「補助上限」，還要扣自付額。</p>
+  <div class="search"><input id="q" type="search" placeholder="例如：輪椅、床、拐杖" aria-label="搜尋輔具"></div>
+  <div class="seg" id="cats" style="margin-bottom:16px"></div>
+  <div class="items" id="items"></div>
+ </details>
+ </div>
+</section>
+<div class="aid-section pager"><div class="aid-container pg"><a class="pbtn" href="#items">← 上一步</a><a class="nextbtn" href="#home">回首頁</a></div></div>
+</div>
+
+<section class="aid-section aid-process">
+ <div class="aid-container">
+  <h2 class="aid-title">不確定？打電話問</h2>
+  <p class="lead">先打 1966 申請評估，買輔具前再來店裡問。</p>
+  <div class="ctab">
+   <div class="card"><b>長照專線（免付費）</b><a class="tel" href="tel:1966">1966</a></div>
+   <div class="card"><b>東光醫療器材行</b><a class="tel" href="tel:{{phone}}">{{phone-display}}</a></div>
+  </div>
+  <p class="aid-note">資料查核：<time datetime="2026-12-11">2026.12.11</time>｜依衛福部及臺南市衛生局公告、長期照顧服務申請及給付辦法（115 年 7 月 1 日新制）整理。官方資訊：<a href="https://1966.gov.tw/LTC/cp-6453-69940-207.html" target="_blank" rel="noopener">衛福部輔具服務</a>・<a href="https://www.tainan.gov.tw/news_content.aspx?n=4977&amp;s=8842730&amp;sms=9774" target="_blank" rel="noopener">台南市實施計畫</a>・<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0070059" target="_blank" rel="noopener">申請及給付辦法</a>。實際資格、項目與金額以政府最新規定及個案核定為準；外縣市民眾請洽居住地照管中心。</p>
+ </div>
+</section>
+</div>

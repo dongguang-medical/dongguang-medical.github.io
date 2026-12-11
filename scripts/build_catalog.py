@@ -2950,13 +2950,13 @@ def build_subsidy_guide_page():
     main = re.sub(r"\{\{icon:([a-z-]+)\}\}", icon, main)
     html_out = render_page(
         title=f"台南長照輔具補助指南｜資格、申請流程與自付費用 — {SITE_NAME}",
-        description="台南長照輔具及居家無障礙改善怎麼申請？整理申請資格、補助額度、自付比例、6步驟流程與所需文件。先核定再購買、租賃或施工；核定後歡迎洽東光詢問品項與費用。",
+        description="台南長照輔具及居家無障礙改善怎麼申請？用圖看懂申請資格、6步驟流程、4萬或6萬額度、自付多少錢與核定單怎麼看。先核定再購買、租賃或施工；核定後歡迎洽東光詢問品項與費用。",
         path="subsidy/guide/",
         og_type="website",
         og_image=f"{BASE_URL}/assets/images/home-care.webp",
         jsonld={"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "name": "台南長照輔具補助指南",
-             "url": BASE_URL + "/subsidy/guide/", "dateModified": "2026-12-06",
+             "url": BASE_URL + "/subsidy/guide/", "dateModified": "2026-12-11",
              "inLanguage": "zh-Hant"},
             breadcrumb_jsonld(bc),
         ]},
@@ -2965,6 +2965,8 @@ def build_subsidy_guide_page():
         extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
         extra_css='<link rel="stylesheet" href="/assets/css/subsidy-guide.css?v='
                   + _content_hash(["assets/css/subsidy-guide.css"]) + '">',
+        extra_js='  <script src="/assets/js/subsidy-guide.js?v='
+                 + _content_hash(["assets/js/subsidy-guide.js"]) + '" defer></script>\n',
     )
     out = ROOT / "subsidy" / "guide" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
