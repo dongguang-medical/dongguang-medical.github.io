@@ -6,8 +6,7 @@
 .fg a:focus-visible, .fg button:focus-visible { outline: 3px solid var(--line-focus); outline-offset: 3px; }
 
 /* 頁首區：小標、大標、說明用全站 .page-eyebrow / .page-title / .page-lead */
-.fg-hero { padding: 24px 0 8px; }
-.fg-hero .cat-breadcrumb { color: var(--text-sub); margin-bottom: 24px; }
+.fg-hero { padding: var(--page-top) 0 8px; }
 
 /* 左右兩欄：左邊樹狀圖與洽詢，右邊對應品項 */
 .fg-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start; padding-block: 24px 56px; }

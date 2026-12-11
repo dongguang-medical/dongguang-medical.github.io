@@ -2,46 +2,23 @@
 
 台南東光醫療器材行的純靜態官網，部署在 GitHub Pages（main 分支）。
 
-## 網站怎麼組成
+## 先讀哪份文件
 
-- 全站每一頁（含關於我們）與 `sitemap.xml` 都由 `scripts/build_catalog.py` 產生（Python 標準庫），
-  不要直接改產出的 HTML——下次建置會被覆蓋。頁面分兩種做法：
-  - **版面固定的頁面**（首頁、關於我們、長照輔具補助指南、輔具挑選指南）：HTML 寫在 `scripts/templates/<頁面>.html`，
-    文字與版面直接改範本；產生器用 `render_template()` 填入資料（範本裡用雙大括號包住名稱的佔位），再套上共用的 head、頁首、頁尾。
-    新增這類頁面也照這個做法，不要再做手刻頁。
-  - **由資料產生的列表頁**（分類、品牌、商品、租借、文章、補助試算）：版面寫在產生器裡。
-- 樣式在 `assets/css/`；改了樣式，產生器會自動更新版本號。
-- **新增或改版任何頁面都必須跟全站統一，不要自己另設一套**：
-  - 內容寬度與左右留白一律用 `design-system.css` 的 `--content-max-width`（1280px）與 `--page-gutter`（16px，以首頁為準），所有頁面的內容左緣都要和首頁對齊；不要另寫 1200px、24px 之類的數字。
-    容器有自己的 padding 時寫成 `max-width: calc(var(--content-max-width) + 2 * var(--page-gutter)); padding-inline: var(--page-gutter);`。
-  - 響應式切換點沿用全站既有的（手機版 600px，和頁首標題組縮字同步）；只有版面真的要換欄（例如兩欄變一欄）才加，不要為了調留白、字級另設切換點。
-  - 標題組、商品卡、顏色、字級同樣照下面各條的共用設定，做完要和首頁、其他頁面並排比對確認一致。
-- 字級一律用 `design-system.css` 的 `--font-size-*` 變數（rem，sm 14／base 16／md 18／lg 22／xl 28／2xl 32／3xl 40px），
-  不要再寫死 px 或 rem 數字（隨螢幕縮放的標題用 `clamp(var(--font-size-…), …vw, var(--font-size-…))`）；全站放大縮小改這組變數即可。
-- 頁首標題組的統一命名（全站同一套樣式，外觀以首頁主視覺為準，小標例外、沿用關於我們的樣式（粗體，左邊 4×18px 橘色短條），寫在 `design-system.css` 的「頁首標題組」區塊，不要在各頁另外覆寫字型、顏色、字級）：
-  **小標**（大標上方的橘色粗體短字，左邊一條橘色短條）`.page-eyebrow`、**大標**（中間最大的字，霞鶩文楷）`.page-title`、
-  **說明**（大標下面的一句簡單說明）`.page-lead`、**備註**（補充提醒的小字，例如「本指南整理自…建議直接詢問我們」）`.page-note`。
-  範本裡一律用 heading 區塊產生（雙大括號開頭，寫法照 `scripts/templates/about.html`；每行「小標: …」「大標: …」「說明: …」「備註: …」，詳見產生器的 `render_template()` 註解），
-  產生器裡用 `page_heading()`；不要手寫這幾個 class。目前用在首頁主視覺、關於我們、長照輔具補助指南、輔具挑選指南。
-- 商品展示卡（`.cat-card`，首頁、分類頁、品牌頁、商品頁相關商品共用）的樣式只寫在 `assets/css/product-card.css`，
-  檔案開頭的 `--card-*` 變數控制照片比例、字級與卡片間距；要改卡片外觀改這個檔，不要在各頁另外覆寫。
-- 右下角的補助問答懸浮球：程式是 `tainan-aid-rag` 專案打包好的 `assets/js/rag-widget.js`，不要直接改；
-  顏色、大小、間距等外觀改 `assets/css/design-system.css` 最下面 `tainan-aid-chat` 區塊的 `--tac-*` 參數。
-- 商品資料在 `content/products/*.md`，由後台（Sveltia CMS，`admin/`）維護，欄位契約見產生器開頭註解與 `docs/商品內容整理規則.md`。
-- 文章專區（`/articles/`）的文章在 `content/articles/*.md`，同樣由後台維護、由產生器產生列表頁與文章頁。
-  撰寫文章（含每日排程）照 `docs/文章撰寫規則.md`，題目從 `docs/文章題目清單.md` 依序取，寫好直接發布（`published: true`）。
-- 所有 `.md` 檔（含本檔、`docs/`）不要寫出雙大括號或「大括號＋百分號」：GitHub Pages 會把 md 當 Liquid 範本解析，寫錯就整站部署失敗；要提到範本語法請用文字描述。
-- 改完可跑 `python3 scripts/build_catalog.py` 重建；main 上的 CI 也會自動重建並提交產出。
+做下面這些事之前，先讀對應的文件；這裡只列最重要的原則。
 
-## 色彩修改規則
+| 要做的事 | 先讀 |
+|---|---|
+| 新增或修改頁面、版面、寬度、間距、字級、標題組、商品卡 | `docs/前端統一規則.md` |
+| 任何跟顏色有關的修改（含模擬圖） | `docs/色彩規則.md` |
+| 響應式布局（手機／平板／桌面） | `docs/響應式布局.md` |
+| 商品資料（`content/products/`，後台維護） | `docs/商品內容整理規則.md`、產生器開頭註解 |
+| 寫文章（含每日排程） | `docs/文章撰寫規則.md`、題目照 `docs/文章題目清單.md` 依序取，寫好直接發布（`published: true`） |
 
-- 任何涉及顏色的新增或修改（包含生成模擬圖與撰寫 CSS），都必須先查閱 `assets/css/design-system.css` 的色彩變數與註解，再決定沿用既有設定或建立新設定。
-- 色彩變數分兩層：「色票」`--palette-*` 是實際色碼，只在 `design-system.css` 出現；寫 CSS 一律用「用途」變數：
-  文字 `--text-*`、底色 `--bg-*`、線條 `--line-*`、裝飾 `--accent`。橘色字用 `--text-accent`，
-  實心按鈕用 `--bg-button`（品牌橘）配 `--text-on-color`，滑過用 `filter: var(--hover-darken)`（調暗 8%，不另設顏色）；文字不要用 `--accent`（裝飾專用）。
-  淺色底只有一個淡橘底 `--bg-tint`（品牌橘 8%＋白，由 `color-mix()` 算出）；放在淡橘底上的東西改用白底 `--bg-card`，不要再疊淡橘。
-- 既有變數符合用途時直接沿用，不要另寫相同或近似的色碼；確有不同用途時才新增具語意的變數，並註明用途與影響範圍。全站共用色彩放在 `design-system.css`，僅限單頁或元件的設定則放在對應樣式的作用範圍內。
-- 修改後確認文字與底色的對比，以及對其他頁面、互動狀態的影響。
+## 一定要遵守
+
+- 全站每一頁都由 `scripts/build_catalog.py` 產生，不要直接改產出的 HTML；改完跑 `python3 scripts/build_catalog.py` 重建（main 上的 CI 也會自動重建）。
+- **所有頁面都要跟全站統一**：寬度、留白、切換點、字級、顏色、標題組、共用元件都用 `design-system.css` 的共用設定，不准自己另設一套；做完和首頁並排比對。
+- 所有 `.md` 檔（含本檔、`docs/`）不要寫出雙大括號或「大括號＋百分號」：GitHub Pages 會把 md 當 Liquid 範本解析，寫錯就整站部署失敗。
 
 ## 分支
 

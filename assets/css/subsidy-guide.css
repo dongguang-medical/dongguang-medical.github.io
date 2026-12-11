@@ -11,16 +11,14 @@
 .aid-guide a { text-underline-offset: 4px; }
 .aid-guide a:focus-visible, .aid-guide summary:focus-visible { outline: 3px solid var(--text-accent); outline-offset: 5px; }
 .aid-guide a:not(.aid-button):hover { text-decoration: underline; }
-.aid-hero { background: var(--bg-tint); padding: 24px 0 36px; }
-.aid-guide .cat-breadcrumb { color: var(--text-sub); margin-bottom: 28px; }
+.aid-hero { background: var(--bg-tint); padding: var(--page-top) 0 36px; }
 .aid-title { font-family: var(--aid-display); font-size: clamp(var(--font-size-xl), 2.3vw, var(--font-size-2xl)); margin-bottom: 26px; position: relative; padding-bottom: 12px; }
 .aid-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 54px; height: 2px; background: var(--accent); }
 .aid-section { padding: 48px 0; }
 .aid-note { font-size: var(--font-size-sm); color: var(--text-sub); margin-top: 12px; }
 .aid-process { background: var(--bg-tint); }
-@media (max-width: 700px) {
-  .aid-hero { padding: 20px 0 32px; }
-  .aid-guide .cat-breadcrumb { font-size: var(--font-size-sm); margin-bottom: 22px; }
+/* 手機版：跟全站同一個切換點（600px）；頁首區（麵包屑、標題組）不在這裡改，統一由 design-system.css 處理 */
+@media (max-width: 600px) {
   .aid-title { margin-bottom: 22px; }
   .aid-section { padding: 32px 0; }
 }
