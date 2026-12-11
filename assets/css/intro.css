@@ -31,8 +31,7 @@
 }
 
 .intro-header-inner {
-  /* 跟頁面內容同寬：logo 左緣、租賃專區右緣分別對齊內容的左右邊（design-system.css 的 --content-max-width、--page-gutter） */
-  max-width: calc(var(--content-max-width) + 2 * var(--page-gutter));
+  /* 不限最寬寬度：頁首隨視窗延展；左右留白跟內容一樣用 --page-gutter，內容未達最寬（1280px）前 logo、租賃專區和內容對齊 */
   margin: 0 auto;
   padding: 0 var(--page-gutter);
   height: 64px;
