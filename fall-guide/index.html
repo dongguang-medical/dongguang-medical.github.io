@@ -80,7 +80,7 @@
   <link rel="stylesheet" href="/assets/css/intro.css?v=5eb0a2ab53">
   <link rel="stylesheet" href="/assets/css/catalog.css?v=5eb0a2ab53">
   <link rel="stylesheet" href="/assets/css/product-card.css?v=5eb0a2ab53">
-<link rel="stylesheet" href="/assets/css/fall-guide.css?v=2afcc6e556">
+<link rel="stylesheet" href="/assets/css/fall-guide.css?v=edebfe06a6">
 </head>
 <body>
 
@@ -172,37 +172,22 @@
       <nav class="cat-breadcrumb" aria-label="麵包屑"><a href="/">首頁</a><span class="cat-bc-sep">›</span><span class="cat-bc-current">跌倒後怎麼挑輔具</span></nav>
       <p class="fg-eyebrow">輔具挑選・從問題開始</p>
       <h1>家人跌倒後，該準備哪些輔具？</h1>
-      <p class="fg-hero-lead">順著樹狀圖的三個問題：<b>還能不能站</b>、<b>能不能走</b>、<b>能不能走遠</b>，點選家人的狀況，就會列出現在適合的輔具和家裡可以先改善的地方。</p>
+      <p class="fg-hero-lead">順著樹狀圖回答三個問題：<b>還能不能站</b>、<b>能不能走</b>、<b>能不能走遠</b>，點選家人的狀況，就會列出現在適合的輔具和家裡可以先改善的地方。</p>
       <p class="fg-alert">跌倒後如果撞到頭、劇烈疼痛、手腳無力或意識不清，請先就醫。以下是一般挑選方向，實際需求建議請醫師、治療師或長照輔具評估人員評估。</p>
     </div>
   </section>
   <div class="fg-container fg-layout" data-fg>
     <aside class="fg-side">
         <nav class="fg-tree" aria-label="判斷流程">
-          <p class="fg-tree-hint">從上往下回答，點選符合家人狀況的結果</p>
-          <div class="fg-qbox"><span class="fg-qnum">1</span><span class="fg-qtext">家人跌倒了，還能不能站？</span></div>
-          <ul class="fg-branches">
-            <li class="fg-br fg-br-no"><span class="fg-edge">不能</span><a class="fg-leaf" href="#no-stand" data-fg-leaf="no-stand">站不起來<span class="fg-leaf-go" aria-hidden="true">›</span></a></li>
-            <li class="fg-br fg-br-yes"><span class="fg-edge">能</span>
-              <div class="fg-qbox"><span class="fg-qnum">2</span><span class="fg-qtext">還能不能走？</span></div>
-              <ul class="fg-branches">
-                <li class="fg-br fg-br-no"><span class="fg-edge">不能</span><a class="fg-leaf" href="#no-walk" data-fg-leaf="no-walk">能站、走不了<span class="fg-leaf-go" aria-hidden="true">›</span></a></li>
-                <li class="fg-br fg-br-yes"><span class="fg-edge">能</span>
-                  <div class="fg-qbox"><span class="fg-qnum">3</span><span class="fg-qtext">能不能走遠？</span></div>
-                  <ul class="fg-branches">
-                    <li class="fg-br fg-br-no"><span class="fg-edge">不能</span><a class="fg-leaf" href="#no-far" data-fg-leaf="no-far">能走、走不遠<span class="fg-leaf-go" aria-hidden="true">›</span></a></li>
-                    <li class="fg-br fg-br-yes"><span class="fg-edge">能</span><a class="fg-leaf" href="#ok" data-fg-leaf="ok">行動沒問題<span class="fg-leaf-go" aria-hidden="true">›</span></a></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-          </ul>
+          <p class="fg-tree-hint">從上往下回答，點選「不能」看適合的輔具</p>
+          <svg class="fg-tree-svg" viewBox="-4 -14 348 516" role="group" aria-label="跌倒後判斷樹狀圖">
+            <path class="fg-t-line" data-on="no-stand" d="M100 52 L30 112"/><path class="fg-t-line" data-on="no-walk no-far ok" d="M100 52 L170 112"/><path class="fg-t-line" data-on="no-walk no-far ok" d="M170 144 L170 176"/><g class="fg-t-q" data-on="no-stand no-walk no-far ok"><rect x="38" y="0" width="124" height="52" rx="10"/><text x="100" y="22">家人跌倒了，</text><text x="100" y="42">還能不能站？</text><circle cx="38" cy="0" r="11"/><text class="fg-t-num" x="38" y="5">1</text></g><a class="fg-t-leaf" href="#no-stand" data-fg-leaf="no-stand" aria-label="不能：看適合的輔具"><rect x="-4" y="112" width="68" height="32" rx="16"/><text x="30" y="133">不能 ›</text></a><g class="fg-t-yes" data-on="no-walk no-far ok"><rect x="146" y="112" width="48" height="32" rx="16"/><text x="170" y="133">能</text></g><path class="fg-t-line" data-on="no-walk" d="M170 228 L100 288"/><path class="fg-t-line" data-on="no-far ok" d="M170 228 L240 288"/><path class="fg-t-line" data-on="no-far ok" d="M240 320 L240 352"/><g class="fg-t-q" data-on="no-walk no-far ok"><rect x="108" y="176" width="124" height="52" rx="10"/><text x="170" y="198">站起來之後，</text><text x="170" y="218">還能不能走？</text><circle cx="108" cy="176" r="11"/><text class="fg-t-num" x="108" y="181">2</text></g><a class="fg-t-leaf" href="#no-walk" data-fg-leaf="no-walk" aria-label="不能：看適合的輔具"><rect x="66" y="288" width="68" height="32" rx="16"/><text x="100" y="309">不能 ›</text></a><g class="fg-t-yes" data-on="no-far ok"><rect x="216" y="288" width="48" height="32" rx="16"/><text x="240" y="309">能</text></g><path class="fg-t-line" data-on="no-far" d="M240 404 L170 464"/><path class="fg-t-line" data-on="ok" d="M240 404 L310 464"/><g class="fg-t-q" data-on="no-far ok"><rect x="178" y="352" width="124" height="52" rx="10"/><text x="240" y="374">能走的話，</text><text x="240" y="394">能不能走遠？</text><circle cx="178" cy="352" r="11"/><text class="fg-t-num" x="178" y="357">3</text></g><a class="fg-t-leaf" href="#no-far" data-fg-leaf="no-far" aria-label="不能：看適合的輔具"><rect x="136" y="464" width="68" height="32" rx="16"/><text x="170" y="485">不能 ›</text></a><a class="fg-t-leaf" href="#ok" data-fg-leaf="ok" aria-label="能：看適合的輔具"><rect x="282" y="464" width="56" height="32" rx="16"/><text x="310" y="485">能 ›</text></a>
+          </svg>
         </nav>
     </aside>
     <div class="fg-panels">
         <section class="fg-panel" id="no-stand" data-fg-panel>
-          <p class="fg-path" aria-label="你的回答"><span class="fg-path-step">不能站</span></p>
-          <h2 class="fg-panel-title">站不起來：先顧好「躺」與「移位」</h2>
+          <h2 class="fg-panel-title">先顧好「躺」與「移位」</h2>
           <p class="fg-panel-lead">需要別人扶、或大部分時間躺在床上。重點是讓照顧者好施力，減少從床上、椅子上再摔下來的機會。</p>
           <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards">
@@ -268,8 +253,7 @@
           </ul>
         </section>
         <section class="fg-panel" id="no-walk" data-fg-panel>
-          <p class="fg-path" aria-label="你的回答"><span class="fg-path-step">能站</span><span class="fg-path-step">不能走</span></p>
-          <h2 class="fg-panel-title">站得起來、走不了：重點是「站穩」與「坐下」</h2>
+          <h2 class="fg-panel-title">重點是「站穩」與「坐下」</h2>
           <p class="fg-panel-lead">扶著東西可以站，但走沒幾步就不穩。讓起身、坐下時有地方撐，移動交給輪椅，如廁和洗澡都改成坐著。</p>
           <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards">
@@ -335,8 +319,7 @@
           </ul>
         </section>
         <section class="fg-panel" id="no-far" data-fg-panel>
-          <p class="fg-path" aria-label="你的回答"><span class="fg-path-step">能站</span><span class="fg-path-step">能走</span><span class="fg-path-step">不能走遠</span></p>
-          <h2 class="fg-panel-title">家裡走得動、出門就不行：重點是「省力」與「隨時能休息」</h2>
+          <h2 class="fg-panel-title">重點是「省力」與「隨時能休息」</h2>
           <p class="fg-panel-lead">在家可以慢慢走，但出門走一段就累、會晃。依平衡狀況挑步行輔具，遠一點的路程準備輕便輪椅備用。</p>
           <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards">
@@ -386,8 +369,7 @@
           </ul>
         </section>
         <section class="fg-panel" id="ok" data-fg-panel>
-          <p class="fg-path" aria-label="你的回答"><span class="fg-path-step">能站</span><span class="fg-path-step">能走</span><span class="fg-path-step">能走遠</span></p>
-          <h2 class="fg-panel-title">行動沒問題：先預防再跌一次</h2>
+          <h2 class="fg-panel-title">先預防再跌一次</h2>
           <p class="fg-panel-lead">目前不需要行動輔具。不過跌倒過的人再跌的機會比較高，家裡可以先做好這幾件事：</p>
           <ul class="fg-tips">
             <li><b>找出跌倒原因</b>頭暈、血壓、視力、藥物副作用都可能讓人跌倒，回診時告訴醫師這次跌倒的經過。</li>
@@ -544,7 +526,7 @@
     }, { passive: true });
   </script>
   <script src="/assets/js/analytics.js?v=756979c189" defer></script>
-  <script src="/assets/js/fall-guide.js?v=a2b54270f3" defer></script>
+  <script src="/assets/js/fall-guide.js?v=730f97dff3" defer></script>
   <script src="/assets/js/rag-widget.js?v=1325132967" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>

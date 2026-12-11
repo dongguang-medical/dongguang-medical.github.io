@@ -2990,9 +2990,7 @@ FALL_GUIDE_TITLE = "家人跌倒後，該準備哪些輔具？"
 FALL_GUIDE_RESULTS = [
     {
         "id": "no-stand",
-        "leaf": "站不起來",  # 左側樹狀圖上的結果名稱
-        "path": ["不能站"],
-        "title": "站不起來：先顧好「躺」與「移位」",
+        "title": "先顧好「躺」與「移位」",
         "lead": "需要別人扶、或大部分時間躺在床上。重點是讓照顧者好施力，"
                 "減少從床上、椅子上再摔下來的機會。",
         "aids": [
@@ -3021,9 +3019,7 @@ FALL_GUIDE_RESULTS = [
     },
     {
         "id": "no-walk",
-        "leaf": "能站、走不了",  # 左側樹狀圖上的結果名稱
-        "path": ["能站", "不能走"],
-        "title": "站得起來、走不了：重點是「站穩」與「坐下」",
+        "title": "重點是「站穩」與「坐下」",
         "lead": "扶著東西可以站，但走沒幾步就不穩。讓起身、坐下時有地方撐，"
                 "移動交給輪椅，如廁和洗澡都改成坐著。",
         "aids": [
@@ -3052,9 +3048,7 @@ FALL_GUIDE_RESULTS = [
     },
     {
         "id": "no-far",
-        "leaf": "能走、走不遠",  # 左側樹狀圖上的結果名稱
-        "path": ["能站", "能走", "不能走遠"],
-        "title": "家裡走得動、出門就不行：重點是「省力」與「隨時能休息」",
+        "title": "重點是「省力」與「隨時能休息」",
         "lead": "在家可以慢慢走，但出門走一段就累、會晃。依平衡狀況挑步行輔具，"
                 "遠一點的路程準備輕便輪椅備用。",
         "aids": [
@@ -3107,11 +3101,6 @@ def build_fall_guide_page():
               </div>
             </li>"""
 
-    def path_chips(steps):
-        return ('<p class="fg-path" aria-label="你的回答">'
-                + "".join(f'<span class="fg-path-step">{esc(s)}</span>' for s in steps)
-                + "</p>")
-
     # 右欄：每個結果一個面板
     panels = []
     for r in FALL_GUIDE_RESULTS:
@@ -3119,7 +3108,6 @@ def build_fall_guide_page():
                          for n, img, d, c, s, rent in r["aids"])
         home = "\n".join(card(n, img, d) for n, img, d in r["home"])
         panels.append(f"""        <section class="fg-panel" id="{r['id']}" data-fg-panel>
-          {path_chips(r['path'])}
           <h2 class="fg-panel-title">{esc(r['title'])}</h2>
           <p class="fg-panel-lead">{esc(r['lead'])}</p>
           <h3 class="fg-sub">適合的輔具</h3>
@@ -3133,47 +3121,52 @@ def build_fall_guide_page():
         </section>""")
     ok_items = "\n".join(f"            <li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in FALL_GUIDE_OK)
     panels.append(f"""        <section class="fg-panel" id="ok" data-fg-panel>
-          {path_chips(['能站', '能走', '能走遠'])}
-          <h2 class="fg-panel-title">行動沒問題：先預防再跌一次</h2>
+          <h2 class="fg-panel-title">先預防再跌一次</h2>
           <p class="fg-panel-lead">目前不需要行動輔具。不過跌倒過的人再跌的機會比較高，家裡可以先做好這幾件事：</p>
           <ul class="fg-tips">
 {ok_items}
           </ul>
         </section>""")
 
-    # 左欄：樹狀圖（問題往下長，「不能」往右分出結果，「能」接下一題）
-    leaf = {r["id"]: r["leaf"] for r in FALL_GUIDE_RESULTS}
-    leaf["ok"] = "行動沒問題"
+    # 左欄：人字型樹狀圖（SVG）。每一題往下分成左「不能」、右「能」，
+    # 「不能」就是結果（可點），「能」往下接下一題；第 3 題的「能」也是結果。
+    # 座標：第 i 題的中心 x = 100 + 70i、頂端 y = 176i；兩個答案在題目頂端下方 112px、左右各 70px。
+    all_ids = "no-stand no-walk no-far ok"
+    questions = [("家人跌倒了，", "還能不能站？"), ("站起來之後，", "還能不能走？"), ("能走的話，", "能不能走遠？")]
+    no_ids = ["no-stand", "no-walk", "no-far"]
+    yes_on = ["no-walk no-far ok", "no-far ok", "ok"]   # 走「能」這一支時要亮起的結果
+    q_on = [all_ids, "no-walk no-far ok", "no-far ok"]
+    parts = []
+    for i, (l1, l2) in enumerate(questions):
+        cx, y = 100 + 70 * i, 176 * i
+        py = y + 112   # 答案的頂端
+        lx, rx = cx - 70, cx + 70
+        parts.append(
+            f'<path class="fg-t-line" data-on="{no_ids[i]}" d="M{cx} {y + 52} L{lx} {py}"/>'
+            f'<path class="fg-t-line" data-on="{yes_on[i]}" d="M{cx} {y + 52} L{rx} {py}"/>')
+        if i < 2:   # 「能」往下接下一題
+            parts.append(f'<path class="fg-t-line" data-on="{yes_on[i]}" d="M{rx} {py + 32} L{rx} {y + 176}"/>')
+        parts.append(
+            f'<g class="fg-t-q" data-on="{q_on[i]}">'
+            f'<rect x="{cx - 62}" y="{y}" width="124" height="52" rx="10"/>'
+            f'<text x="{cx}" y="{y + 22}">{esc(l1)}</text><text x="{cx}" y="{y + 42}">{esc(l2)}</text>'
+            f'<circle cx="{cx - 62}" cy="{y}" r="11"/><text class="fg-t-num" x="{cx - 62}" y="{y + 5}">{i + 1}</text></g>')
 
-    def leaf_li(edge, rid, extra=""):
-        return (f'<li class="fg-br fg-br-{"no" if edge == "不能" else "yes"}">'
-                f'<span class="fg-edge">{edge}</span>'
-                f'<a class="fg-leaf" href="#{rid}" data-fg-leaf="{rid}">{esc(leaf[rid])}'
-                f'<span class="fg-leaf-go" aria-hidden="true">›</span></a></li>')
-
-    def q_box(num, text):
-        return (f'<div class="fg-qbox"><span class="fg-qnum">{num}</span>'
-                f'<span class="fg-qtext">{esc(text)}</span></div>')
-
+        def leaf(x, rid, label, w):
+            return (f'<a class="fg-t-leaf" href="#{rid}" data-fg-leaf="{rid}" aria-label="{label}：看適合的輔具">'
+                    f'<rect x="{x - w // 2}" y="{py}" width="{w}" height="32" rx="16"/>'
+                    f'<text x="{x}" y="{py + 21}">{label} ›</text></a>')
+        parts.append(leaf(lx, no_ids[i], "不能", 68))
+        if i < 2:
+            parts.append(f'<g class="fg-t-yes" data-on="{yes_on[i]}"><rect x="{rx - 24}" y="{py}" width="48" height="32" rx="16"/>'
+                         f'<text x="{rx}" y="{py + 21}">能</text></g>')
+        else:
+            parts.append(leaf(rx, "ok", "能", 56))
     tree = f"""        <nav class="fg-tree" aria-label="判斷流程">
-          <p class="fg-tree-hint">從上往下回答，點選符合家人狀況的結果</p>
-          {q_box(1, "家人跌倒了，還能不能站？")}
-          <ul class="fg-branches">
-            {leaf_li("不能", "no-stand")}
-            <li class="fg-br fg-br-yes"><span class="fg-edge">能</span>
-              {q_box(2, "還能不能走？")}
-              <ul class="fg-branches">
-                {leaf_li("不能", "no-walk")}
-                <li class="fg-br fg-br-yes"><span class="fg-edge">能</span>
-                  {q_box(3, "能不能走遠？")}
-                  <ul class="fg-branches">
-                    {leaf_li("不能", "no-far")}
-                    {leaf_li("能", "ok")}
-                  </ul>
-                </li>
-              </ul>
-            </li>
-          </ul>
+          <p class="fg-tree-hint">從上往下回答，點選「不能」看適合的輔具</p>
+          <svg class="fg-tree-svg" viewBox="-4 -14 348 516" role="group" aria-label="跌倒後判斷樹狀圖">
+            {''.join(parts)}
+          </svg>
         </nav>"""
 
     main = f"""<div class="fg">
@@ -3182,7 +3175,7 @@ def build_fall_guide_page():
       {breadcrumb(bc)}
       <p class="fg-eyebrow">輔具挑選・從問題開始</p>
       <h1>{esc(FALL_GUIDE_TITLE)}</h1>
-      <p class="fg-hero-lead">順著樹狀圖的三個問題：<b>還能不能站</b>、<b>能不能走</b>、<b>能不能走遠</b>，點選家人的狀況，就會列出現在適合的輔具和家裡可以先改善的地方。</p>
+      <p class="fg-hero-lead">順著樹狀圖回答三個問題：<b>還能不能站</b>、<b>能不能走</b>、<b>能不能走遠</b>，點選家人的狀況，就會列出現在適合的輔具和家裡可以先改善的地方。</p>
       <p class="fg-alert">跌倒後如果撞到頭、劇烈疼痛、手腳無力或意識不清，請先就醫。以下是一般挑選方向，實際需求建議請醫師、治療師或長照輔具評估人員評估。</p>
     </div>
   </section>
