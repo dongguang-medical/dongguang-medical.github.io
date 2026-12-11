@@ -14,7 +14,7 @@ build_catalog.py
   product/<slug>/index.html     商品頁（圖庫、價格、規格表、說明、CTA、麵包屑、相關商品）
   articles/index.html           文章列表（讀 content/articles/*.md，新的在前）
   articles/<slug>/index.html    文章頁
-  subsidy/guide/index.html      民眾版長照輔具補助指南
+  subsidy/guide/index.html      民眾版長照補助指南
   assistive-guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
   about/index.html              關於我們
 
@@ -714,7 +714,7 @@ def page_header(active_url=""):
     links = [(t, u) for t, u in nav_links() if u != "/"]
     cat_links = [(t, u) for t, u in links if u != "/rental/"]
     more_links = ([(t, u) for t, u in links if u == "/rental/"]
-                  + [("長照輔具補助指南", "/subsidy/guide/"), (ARTICLES_TITLE, "/articles/"), ("關於我們", "/about/")])
+                  + [("長照補助指南", "/subsidy/guide/"), (ARTICLES_TITLE, "/articles/"), ("關於我們", "/about/")])
     mobile = (
         '<div class="mnav-group">商品分類</div>\n      '
         + "\n      ".join(mob_link(t, u) for t, u in cat_links)
@@ -828,7 +828,7 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
       <div class="intro-footer-col intro-footer-links-col">
         <h4>更多資訊</h4>
         <ul>
-          <li><a href="/subsidy/guide/">長照輔具補助指南</a></li>
+          <li><a href="/subsidy/guide/">長照補助指南</a></li>
           <li><a href="/assistive-guide/">輔具挑選指南</a></li>
           <li><a href="/articles/">{ARTICLES_TITLE}</a></li>
           <li><a href="/about/">關於我們</a></li>
@@ -991,7 +991,7 @@ def render_page(*, title, description, path, og_type, og_image, jsonld,
 
 # ── 範本與頁首標題組 ─────────────────────────────────────
 #
-# 版面固定的頁面（首頁、關於我們、長照輔具補助指南、輔具挑選指南）一律這樣做：
+# 版面固定的頁面（首頁、關於我們、長照補助指南、輔具挑選指南）一律這樣做：
 #   HTML 寫在 scripts/templates/<頁面>.html，產生器用 render_template() 填入資料，
 #   再交給 render_page() 套上共用的 <head>、頁首、頁尾。
 # 範本語法：
@@ -2815,7 +2815,7 @@ def build_subsidy_page():
 
           <header class="sub-intro">
             <h1>台南長照輔具補助試算</h1>
-            <p class="sub-guide-entry">還沒申請或不確定流程？<a href="/subsidy/guide/">先看長照輔具補助指南 →</a></p>
+            <p class="sub-guide-entry">還沒申請或不確定流程？<a href="/subsidy/guide/">先看長照補助指南 →</a></p>
             <label class="sub-kh"><input type="checkbox" id="sbKaohsiung"> 高雄購買（Word 檔「此致」改為「高雄 縣（市）政府」）</label>
             <p>依中央「長期照顧服務申請及給付辦法」試算長照輔具及居家無障礙環境改善服務（第一組 E、F 碼）的購買與修繕補助金額，並可產生台南市格式的「長照輔具服務給付證明暨契約書」Word 檔。</p>
             <div class="sub-basis">
@@ -2963,7 +2963,7 @@ def build_subsidy_page():
 
 def build_subsidy_guide_page():
     """民眾版指南：與試算頁分開，並隨目錄建置保留共用頁首頁尾。"""
-    bc = [("首頁", "/"), ("長照輔具補助指南", None)]
+    bc = [("首頁", "/"), ("長照補助指南", None)]
     paths = {
         "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 20 20 0 0 1-8.6-3.1 20 20 0 0 1-6-6A20 20 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
         "clipboard": '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6m-6 5h6"/>',
@@ -2985,13 +2985,13 @@ def build_subsidy_guide_page():
     main = render_template("subsidy-guide.html", {"breadcrumb": breadcrumb(bc)})
     main = re.sub(r"\{\{icon:([a-z-]+)\}\}", icon, main)
     html_out = render_page(
-        title=f"台南長照輔具補助指南｜資格、申請流程與自付費用 — {SITE_NAME}",
+        title=f"台南長照補助指南｜資格、申請流程與自付費用 — {SITE_NAME}",
         description="台南長照輔具及居家無障礙改善怎麼申請？用圖看懂申請資格、6步驟流程、4萬或6萬額度、自付多少錢與核定單怎麼看。先核定再購買、租賃或施工；核定後歡迎洽東光詢問品項與費用。",
         path="subsidy/guide/",
         og_type="website",
         og_image=f"{BASE_URL}/assets/images/home-care.webp",
         jsonld={"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "name": "台南長照輔具補助指南",
+            {"@type": "WebPage", "name": "台南長照補助指南",
              "url": BASE_URL + "/subsidy/guide/", "dateModified": "2026-12-11",
              "inLanguage": "zh-Hant"},
             breadcrumb_jsonld(bc),

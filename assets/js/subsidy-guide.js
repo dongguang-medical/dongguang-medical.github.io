@@ -1,4 +1,4 @@
-/* 長照輔具補助指南（/subsidy/guide/）：主頁＋三步驟切換、核定單說明、額度罐、自付試算、常見自付情況、代碼查詢。
+/* 長照補助指南（/subsidy/guide/）：主頁＋三步驟切換、核定單說明、額度罐、自付試算、常見自付情況、代碼查詢。
    頁面 HTML 在 scripts/templates/subsidy-guide.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
