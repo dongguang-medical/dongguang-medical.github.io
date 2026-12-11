@@ -186,20 +186,20 @@
 .lt .vtx b { display: block; font-size: var(--font-size-lg); line-height: 1.35; margin: 2px 0 8px; }
 .lt .vtx p { margin: 0; color: var(--text-sub); }
 .lt .varrow, .lt .vcurve-head { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.lt .varrow { position: absolute; top: 50%; right: calc(var(--vgap) / -2 - 14px); width: 28px; height: 28px; transform: translateY(-50%); }
+.lt .varrow { position: absolute; top: 50%; left: 100%; width: var(--vgap); height: 24px; transform: translateY(-50%); } /* 箭頭佔滿卡片間距，兩端貼齊卡片 */
 .lt .vcurve, .lt .vcurve-head { display: none; }
 @media (max-width: 900px) { /* 平板 2×2 */
   .lt .vsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lt .vstep:nth-child(2) .varrow { display: none; }
   /* 從第 2 張卡片底部中間畫到第 3 張頂部中間 */
-  .lt .vcurve { display: block; position: absolute; top: 100%; left: calc(-50% - var(--vgap) / 2); width: calc(100% + var(--vgap)); height: calc(var(--vrow) - 10px); overflow: visible; }
+  .lt .vcurve { display: block; position: absolute; top: 100%; left: calc(-50% - var(--vgap) / 2); width: calc(100% + var(--vgap)); height: calc(var(--vrow) - 2px); overflow: visible; }
   .lt .vcurve path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .lt .vcurve-head { display: block; position: absolute; top: calc(100% + var(--vrow) - 22px); left: calc(-50% - var(--vgap) / 2 - 12px); width: 24px; height: 24px; }
+  .lt .vcurve-head { display: block; position: absolute; top: calc(100% + var(--vrow) - 16px); left: calc(-50% - var(--vgap) / 2 - 12px); width: 24px; height: 24px; } /* 箭頭尖端貼齊第 3 張卡片頂部 */
 }
 @media (max-width: 600px) { /* 手機直排，箭頭朝下 */
-  .lt .vsteps { --vrow: 52px; grid-template-columns: minmax(0, 1fr); }
+  .lt .vsteps { --vrow: 44px; grid-template-columns: minmax(0, 1fr); }
   .lt .vstep:nth-child(2) .varrow { display: block; }
-  .lt .varrow { top: auto; bottom: calc(var(--vrow) / -2 - 14px); right: auto; left: 50%; transform: translateX(-50%) rotate(90deg); }
+  .lt .varrow { top: calc(100% + var(--vrow) / 2 - 12px); left: calc(50% - var(--vrow) / 2); width: var(--vrow); transform: rotate(90deg); }
   .lt .vcurve, .lt .vcurve-head { display: none; }
 }
 .lt .flow-src { margin-top: 28px; }
