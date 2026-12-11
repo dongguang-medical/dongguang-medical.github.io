@@ -16,7 +16,7 @@ build_catalog.py
   articles/<slug>/index.html    文章頁
   subsidy/guide/index.html      民眾版長照補助指南（總覽，三張小卡連到下面兩頁與輔具挑選指南）
   subsidy/guide/apply/index.html  長照補助指南：申請資格與流程
-  subsidy/guide/after/index.html  長照補助指南：金額與計算（核定單、額度、自付試算）
+  subsidy/guide/cost/index.html  長照補助指南：金額與計算（核定單、額度、自付試算）
   assistive-guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
   about/index.html              關於我們
 
@@ -2995,7 +2995,7 @@ def build_subsidy_guide_page():
          "長照補助申請資格與流程｜台南長照補助指南",
          "台南長照輔具補助誰可以申請？住在台南、長照等級 2～8 級，加上符合身分就能申請。用圖看懂打 1966 到拿到輔具的 6 個步驟與要準備的資料。",
          False),
-        ("subsidy/guide/after/", "subsidy-guide-after.html", "金額與計算",
+        ("subsidy/guide/cost/", "subsidy-guide-cost.html", "金額與計算",
          "長照補助金額與自付計算｜台南長照補助指南",
          "拿到長照核定單之後：看懂核定單、4 萬或 6 萬額度、自付多少錢的試算，以及哪些情況要自己付錢，並可用代碼查補助上限。",
          True),
@@ -3267,7 +3267,7 @@ def build_aid_guide_page():
 
 def build_sitemap(products, brand_slugs=(), articles=()):
     today = date.today().isoformat()
-    paths = ["", "category/", "rental/", "about/", "subsidy/", "subsidy/guide/", "subsidy/guide/apply/", "subsidy/guide/after/", "assistive-guide/", "articles/"]
+    paths = ["", "category/", "rental/", "about/", "subsidy/", "subsidy/guide/", "subsidy/guide/apply/", "subsidy/guide/cost/", "assistive-guide/", "articles/"]
     paths += [f"category/{c}/" for c in CATEGORY_NAMES]
     paths += [f"category/{c}/{sub}/"
               for c in CATEGORY_NAMES for sub in NAV_SUBS.get(c, [])]
