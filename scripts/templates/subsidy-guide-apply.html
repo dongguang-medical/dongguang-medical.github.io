@@ -46,13 +46,23 @@
   說明: 從打電話到拿到東西，照順序走。
   層級: h2
   }}
-  <ol class="vsteps">
-   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8l6 2 2 8-4 3c2 4 5 7 9 9l3-4 8 2 2 6c-2 4-5 5-9 4C19 35 13 29 10 17c-1-4 0-7 4-9z"/></svg></span><div class="vtx"><span class="vn">第 1 步</span><b>打 1966 申請</b><p>長照專線免付費。已經有長照服務的人，直接找個管員；住院中可以請醫院的出院準備服務幫忙。</p></div></li>
-   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22L24 9l16 13"/><path d="M13 19v20h22V19"/><path d="M21 39V29h6v10"/></svg></span><div class="vtx"><span class="vn">第 2 步</span><b>專員到家評估</b><p>照管專員到家確認資格、評估長照等級；需要的話，再請專業人員看要用什麼輔具、家裡哪裡要改。</p></div></li>
-   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 10-12"/></svg></span><div class="vtx"><span class="vn">第 3 步</span><b>收到核定</b><p>核定資料會寫明可以補助的項目、數量和金額。台南原則上要在<strong>核定後 6 個月內</strong>買好、施工完成或開始租。</p></div></li>
-   <li><span class="vdot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18l3-9h26l3 9"/><path d="M8 18h32v4a5 5 0 01-10 0 5 5 0 01-10 0 5 5 0 01-12 0z"/><path d="M11 26v14h26V26"/></svg></span><div class="vtx"><span class="vn">第 4 步</span><b>到特約店購買、租借或施工</b><p>帶核定資料到政府特約的店家，挑符合規格的款式。你只付自付額和超過上限的差價，政府那份由店家請款。</p></div></li>
+  <ol class="vsteps" id="vsteps">
+   <li class="vstep is-active" data-step="1"><div class="vtx"><div class="vhead"><span class="vn">第 1 步</span><span class="vic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8l6 2 2 8-4 3c2 4 5 7 9 9l3-4 8 2 2 6c-2 4-5 5-9 4C19 35 13 29 10 17c-1-4 0-7 4-9z"/></svg></span></div><b>打 1966 申請</b><p>長照專線免付費。已經有長照服務的人，直接找個管員；住院中可以請醫院的出院準備服務幫忙。</p><div class="vbar"><button type="button" class="vseg is-on" data-go="1" aria-label="第 1 步：打 1966 申請" aria-current="step"></button><button type="button" class="vseg" data-go="2" aria-label="第 2 步：專員到家評估"></button><button type="button" class="vseg" data-go="3" aria-label="第 3 步：收到核定"></button><button type="button" class="vseg" data-go="4" aria-label="第 4 步：到特約店購買、租借或施工"></button></div></div></li>
+   <li class="vstep" data-step="2"><div class="vtx"><div class="vhead"><span class="vn">第 2 步</span><span class="vic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22L24 9l16 13"/><path d="M13 19v20h22V19"/><path d="M21 39V29h6v10"/></svg></span></div><b>專員到家評估</b><p>照管專員到家確認資格、評估長照等級；需要的話，再請專業人員看要用什麼輔具、家裡哪裡要改。</p><div class="vbar"><button type="button" class="vseg is-on" data-go="1" aria-label="第 1 步：打 1966 申請"></button><button type="button" class="vseg is-on" data-go="2" aria-label="第 2 步：專員到家評估" aria-current="step"></button><button type="button" class="vseg" data-go="3" aria-label="第 3 步：收到核定"></button><button type="button" class="vseg" data-go="4" aria-label="第 4 步：到特約店購買、租借或施工"></button></div></div></li>
+   <li class="vstep" data-step="3"><div class="vtx"><div class="vhead"><span class="vn">第 3 步</span><span class="vic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 10-12"/></svg></span></div><b>收到核定</b><p>核定資料會寫明可以補助的項目、數量和金額。台南原則上要在<strong>核定後 6 個月內</strong>買好、施工完成或開始租。</p><div class="vbar"><button type="button" class="vseg is-on" data-go="1" aria-label="第 1 步：打 1966 申請"></button><button type="button" class="vseg is-on" data-go="2" aria-label="第 2 步：專員到家評估"></button><button type="button" class="vseg is-on" data-go="3" aria-label="第 3 步：收到核定" aria-current="step"></button><button type="button" class="vseg" data-go="4" aria-label="第 4 步：到特約店購買、租借或施工"></button></div></div></li>
+   <li class="vstep" data-step="4"><div class="vtx"><div class="vhead"><span class="vn">第 4 步</span><span class="vic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18l3-9h26l3 9"/><path d="M8 18h32v4a5 5 0 01-10 0 5 5 0 01-10 0 5 5 0 01-12 0z"/><path d="M11 26v14h26V26"/></svg></span></div><b>到特約店購買、租借或施工</b><p>帶核定資料到政府特約的店家，挑符合規格的款式。你只付自付額和超過上限的差價，政府那份由店家請款。</p><div class="vbar"><button type="button" class="vseg is-on" data-go="1" aria-label="第 1 步：打 1966 申請"></button><button type="button" class="vseg is-on" data-go="2" aria-label="第 2 步：專員到家評估"></button><button type="button" class="vseg is-on" data-go="3" aria-label="第 3 步：收到核定"></button><button type="button" class="vseg is-on" data-go="4" aria-label="第 4 步：到特約店購買、租借或施工" aria-current="step"></button></div></div></li>
   </ol>
   <p class="aid-note flow-src">資料來源：<a href="https://1966.gov.tw/LTC/cp-6453-69940-207.html" target="_blank" rel="noopener">衛福部長照專區・輔具服務</a>、<a href="https://www.tainan.gov.tw/news_content.aspx?n=4977&amp;s=8842730&amp;sms=9774" target="_blank" rel="noopener">臺南市長照輔具及居家無障礙環境改善實施計畫</a>、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0070059" target="_blank" rel="noopener">長期照顧服務申請及給付辦法</a>（資料查核 <time datetime="2026-12-11">2026.12.11</time>）。實際資格、流程與金額以政府最新規定及個案核定為準，有疑問請打 1966。</p>
  </div>
 </section>
 </div>
+<script>
+/* 申請 4 步驟：手機一次顯示一張，點卡片底部進度條的格子切換；電腦、平板全部顯示，格子只是裝飾 */
+(function(){var ol=document.getElementById('vsteps');if(!ol)return;var mq=matchMedia('(max-width: 600px)');
+var segs=ol.querySelectorAll('.vseg');
+function sync(){segs.forEach(function(b){if(mq.matches){b.removeAttribute('tabindex');b.removeAttribute('aria-hidden')}else{b.tabIndex=-1;b.setAttribute('aria-hidden','true')}})}
+ol.classList.add('js-steps');sync();(mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync));
+ol.addEventListener('click',function(e){var b=e.target.closest('.vseg');if(!b||!mq.matches)return;var n=b.dataset.go;
+ol.querySelectorAll('.vstep').forEach(function(li){li.classList.toggle('is-active',li.dataset.step===n)});
+var t=ol.querySelector('.vstep.is-active .vseg[data-go="'+n+'"]');if(t)t.focus();});})();
+</script>
