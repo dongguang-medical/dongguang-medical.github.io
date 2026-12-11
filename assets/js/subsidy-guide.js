@@ -1,33 +1,9 @@
-/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：核定單說明、額度罐、代碼查詢（打字時跨分類搜尋）、自付試算、常見自付情況。
+/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側圖解（身分、組別額度罐、品項上限、期限）、常見自付情況、代碼查詢（打字時跨分類搜尋）。
    頁面 HTML 在 scripts/templates/subsidy-guide-calculate.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('zh-TW');
 const press=(wrap,btn)=>{wrap.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===btn))};
-
-/* ---------- jar ---------- */
-let setGroup=g=>{
-  $('g1').setAttribute('aria-pressed',g===1);$('g2').setAttribute('aria-pressed',g===2);
-  // jar inner spans y 90..360 (270px). 6萬 = full, 4萬 = 2/3.
-  const top=g===1?360-270*(4/6):92;
-  $('fillA').style.transform=`translateY(${top}px)`;
-  $('fillB').style.transform=g===2?`translateY(${360-270*(2/6)}px)`:'translateY(400px)';
-  $('lblA').setAttribute('y',g===1?285:200);
-  $('lblA').textContent=g===1?'輔具＋居改':'智慧輔具＋4種';
-  $('lblB').setAttribute('opacity',g===2?1:0);
-  $('jarcap').innerHTML=g===1
-   ?'<div class="big">40,000 元</div><div>一般輔具、居家改善都能用</div>'
-   :'<div class="big">60,000 元</div><div>智慧科技輔具＋便盆椅、拐杖、助行器；居改最多 2 萬</div>';
-};
-$('g1').onclick=()=>setGroup(1);$('g2').onclick=()=>setGroup(2);
-const QR={1:[['能用在','一般輔具＋居家改善'],['居家改善','可以用到 4 萬'],['適合','大多數人']],2:[['能用在','智慧科技輔具（多為租用）'],['一般輔具','只能買便盆椅、沐浴椅、拐杖、助行器'],['居家改善','最多 2 萬']]};
-const _sg=setGroup;
-setGroup=g=>{_sg(g);$('qrows').innerHTML=QR[g].map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('')};
-setGroup(1);
-const SX=[['長照身分','決定你自己付幾成：第三類（一般戶）付 3 成、第二類付 1 成、第一類不用付。','怎麼算，看下面的「1 長照身分」。'],['給付組別','決定 3 年總共能補多少：第一組 4 萬，第二組 6 萬。','兩組差在哪，看下面的「2 給付組別」。'],['核定項目','只能買單子上寫的項目。每個代碼（像 EH01）都有自己的補助上限。','用代碼查上限，看下面的「3 核定項目」。'],['有效期限','要在期限內買好、交貨。','過期可能不能請款，就要自己付。']];
-const showX=k=>{$('paper').querySelectorAll('.srow').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('sexp').innerHTML=`<h3>${k+1}. ${SX[k][0]}</h3><p>${SX[k][1]}</p><p style="color:var(--text-sub)">${SX[k][2]}</p>`};
-$('paper').onclick=e=>{const b=e.target.closest('.srow');if(b)showX(+b.dataset.k)};
-showX(0);
 
 /* ---------- items data: [code, name, buy, rent, years, cat, exempt] ---------- */
 const E=[
@@ -83,46 +59,81 @@ const ART={
 const img=n=>`<img src="/assets/images/subsidy-guide/${n}.webp" alt="" loading="lazy">`;
 const PIC={EB01:img('cane'),EB02:img('cane'),EB03:img('walker'),EB04:img('rollator'),EA01:img('stool'),EC01:img('wc'),EC02:img('wclight'),EC05:img('wcrecline'),EC12:ART.scooter,EC11:ART.scooter,EH01:img('bed'),EG01:img('mattress'),EG02:img('mattress'),ED01:img('belt'),ED02:ART.board,ED06:ART.turn,ED07:ART.lift,EH04:ART.stair,EH05:ART.stair,EE01:ART.phone,EE04:ART.bell,EE03:ART.fire,EE02:ART.phone,EE05:ART.bell,EF01:ART.sock,EF02:ART.spoon,EF03:ART.spoon,EG03:ART.cushion,EG04:ART.cushion,EG05:ART.cushion,EG06:ART.cushion,EG07:ART.cushion,EG08:ART.cushion,EG09:ART.cushion,FA22:ART.grab,FA23:ART.grab,FA24:img('rail'),FA35:ART.slip,FA34:ART.slip,FA25:ART.door,FA26:ART.ramp,FA27:ART.ramp,FA28:ART.ramp,FA29:ART.ramp,FA30:ART.door,FA41:ART.seat};
 
-/* ---------- calculator ---------- */
-const ids=[['第三類<small>一般戶　自付 3 成</small>',.3],['第二類<small>自付 1 成</small>',.1],['第一類<small>低收、中低收　免自付</small>',0]];
-let rate=.3;
-$('idOpts').innerHTML=ids.map((d,i)=>`<button class="opt idb" data-i="${i}" aria-pressed="${i===0}">${d[0]}</button>`).join('');
-$('idOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;rate=ids[+b.dataset.i][1];press($('idOpts'),b);calc()};
-const opt=r=>`<option value="${r[0]}">${r[1]}（上限 ${fmt(r[2])}）</option>`;
-$('itemSel').innerHTML=`<optgroup label="輔具">${E.filter(r=>r[2]>0).map(opt).join('')}</optgroup><optgroup label="居家改善">${F.map(opt).join('')}</optgroup>`;
-$('itemSel').value='EH01';
-const setPriceRange=()=>{const r=BY[$('itemSel').value];const max=Math.max(2000,Math.ceil(r[2]*1.6/1000)*1000);$('price').max=max;$('price').step=max>20000?500:100;$('price').value=Math.round(r[2]*1.25/100)*100};
-$('itemSel').onchange=()=>{setPriceRange();calc()};
+/* ---------- 核定單＋計算：單子上的下拉選單決定數字，點哪一格，右邊就換成那一格的圖解 ---------- */
+const IDS=[['第三類','一般戶',.3],['第二類','',.1],['第一類','低收、中低收入戶',0]];
+const QR={1:[['能用在','一般輔具＋居家改善'],['居家改善','可以用到 4 萬'],['適合','大多數人']],2:[['能用在','智慧科技輔具（多為租用）'],['一般輔具','只能買便盆椅、沐浴椅、拐杖、助行器'],['居家改善','最多 2 萬']]};
+const opt=r=>`<option value="${r[0]}">${r[0]} ${r[1]}（上限 ${fmt(r[2])}）</option>`;
+$('sItem').innerHTML=`<optgroup label="輔具">${E.filter(r=>r[2]>0).map(opt).join('')}</optgroup><optgroup label="居家改善">${F.map(opt).join('')}</optgroup>`;
+$('sItem').value='EH01';
+const USED=[0,10000,30000];let used=0;
+$('usedOpts').innerHTML=USED.map((v,i)=>`<button class="opt" type="button" data-v="${v}" aria-pressed="${i===0}">${v?fmt(v)+' 元':'還沒用過'}</button>`).join('');
+$('usedOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;used=+b.dataset.v;press($('usedOpts'),b);calc()};
+const setPriceRange=()=>{const r=BY[$('sItem').value];const max=Math.max(2000,Math.ceil(r[2]*1.6/1000)*1000);$('price').max=max;$('price').step=max>20000?500:100;$('price').value=Math.round(r[2]*1.5/100)*100};
+let pane=0;
+const showPane=k=>{pane=k;$('paper').querySelectorAll('.srow').forEach(r=>{const on=+r.dataset.k===k;r.classList.toggle('on',on);r.querySelector('.sk').setAttribute('aria-pressed',on)});[0,1,2,3].forEach(i=>$('pane'+i).hidden=i!==k)};
+$('paper').addEventListener('click',e=>{const r=e.target.closest('.srow');if(r)showPane(+r.dataset.k)});
+$('paper').addEventListener('focusin',e=>{const r=e.target.closest('.srow');if(r&&e.target.tagName==='SELECT')showPane(+r.dataset.k)});
+['sId','sGrp','sExp'].forEach(id=>$(id).onchange=calc);
+$('sItem').onchange=()=>{setPriceRange();calc()};
 $('price').oninput=calc;
-const REM=[40000,20000,5000];let rem=40000;
-$('remOpts').innerHTML=REM.map((v,i)=>`<button class="opt" data-v="${v}" aria-pressed="${i===0}">${fmt(v)}${i===0?'<small style="display:block;font-weight:400;font-size:var(--font-size-sm)">還沒用過</small>':''}</button>`).join('');
-$('remOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;rem=+b.dataset.v;press($('remOpts'),b);calc()};
+const setJar=g=>{
+  // 罐子內部 y 90..360（270px）：6 萬＝滿，4 萬＝2/3
+  $('fillA').style.transform=`translateY(${g===1?360-270*(4/6):92}px)`;
+  $('fillB').style.transform=g===2?`translateY(${360-270*(2/6)}px)`:'translateY(400px)';
+  $('lblA').setAttribute('y',g===1?285:200);
+  $('lblA').textContent=g===1?'輔具＋居改':'智慧輔具＋4種';
+  $('lblB').setAttribute('opacity',g===2?1:0);
+};
 function calc(){
-  const r=BY[$('itemSel').value],P=+$('price').value,cap=r[2];
-  const inCap=Math.min(P,cap),covered=Math.min(inCap,rem),ex=!!r[6],rr=ex?0:rate;
-  const me=Math.floor(covered*rr),gov=covered-me,gapCap=P-inCap,gapQ=inCap-covered,gap=gapCap+gapQ,you=me+gap;
+  const rate=+$('sId').value,g=+$('sGrp').value,exp=$('sExp').value==='1';
+  const r=BY[$('sItem').value],P=+$('price').value,cap=r[2],ex=!!r[6],isF=r[0].startsWith('FA');
+  const Q=g===1?40000:60000;
+  let rem=Math.max(0,Q-used);
+  if(g===2&&isF) rem=Math.min(rem,20000);
+  const notG2=g===2&&!isF&&!G2.includes(r[0]);
+  const no=exp||notG2; // 這次完全不能補助
+  const inCap=Math.min(P,cap),covered=no?0:Math.min(inCap,rem),rr=ex?0:rate;
+  const me=Math.floor(covered*rr),gov=covered-me,gapCap=no?0:P-inCap,gapQ=no?0:inCap-covered,gap=P-covered,you=P-gov;
   const pc=x=>x/P*100;
   $('priceTxt').textContent=fmt(P)+' 元';$('vP').textContent=fmt(P);
   const lab=(t,v,w,cls,min)=>`<div class="${cls}" style="flex-basis:${w}%">${w>=min?t+'<b>'+fmt(v)+'</b>':(w>=7?'<b>'+fmt(v)+'</b>':'')}</div>`;
   $('topRow').innerHTML=(gov?lab('政府付',gov,pc(gov),'c-gov',16):'')+(you?lab('你付',you,pc(you),'c-you',16):'');
   const seg=(t,w,cls)=>w>0?`<div class="${cls}" style="flex-basis:${w}%">${w>=14?t:''}</div>`:'';
-  $('bar2').innerHTML=seg('政府',pc(gov),'s-gov')+seg(ex?'':(pc(me)>=24?'自付 '+Math.round(rr*10)+' 成':'自付'),pc(me),'s-me')+seg(pc(gap)>=26&&!(gapCap&&gapQ)?(gapQ?'額度不夠':'超過上限'):'超過',pc(gap),'s-gap');
+  const gapT=no?'不能補助':(pc(gap)>=26&&!(gapCap&&gapQ)?(gapQ?'額度不夠':'超過上限'):'超過');
+  $('bar2').innerHTML=seg('政府',pc(gov),'s-gov')+seg(pc(me)>=24?'自付 '+Math.round(rr*10)+' 成':'自付',pc(me),'s-me')+seg(gapT,pc(gap),'s-gap');
   $('botRow').innerHTML=(covered?lab('從額度扣',covered,pc(covered),'c-q',18):'')+(gap?lab('不扣額度',gap,pc(gap),'c-noq',18):'');
-  const st=[];
-  st.push(`這項補助上限 <b>${fmt(cap)}</b> 元，售價 <b>${fmt(P)}</b> 元${gapCap?`，<span class="k s-gap"></span>超過的 <b>${fmt(gapCap)}</b> 元自己付`:'，沒有超過上限'}。`);
-  if(gapQ) st.push(`額度只剩 <b>${fmt(rem)}</b> 元，<span class="k s-gap"></span>不夠的 <b>${fmt(gapQ)}</b> 元也要自己付。`);
-  st.push(ex?`補助的 <b>${fmt(covered)}</b> 元：這項<b>免自付</b>，<span class="k s-gov"></span>全部由政府付。`:`補助的 <b>${fmt(covered)}</b> 元裡，<span class="k s-me"></span>你付 ${Math.round(rr*10)} 成 <b>${fmt(me)}</b> 元，<span class="k s-gov"></span>政府付 <b>${fmt(gov)}</b> 元。`);
-  st.push(`<span>你總共付 ${gap&&me?`${fmt(me)} ＋ ${fmt(gap)} ＝ `:''}<b style="color:var(--text-accent)">${fmt(you)} 元</b></span>`);
-  $('csteps').innerHTML=st.map((t,i)=>`<li class="${i===st.length-1?'sum':''}"><span>${t}</span></li>`).join('');
-  const after=rem-covered;
-  $('qBefore').style.width=rem/40000*100+'%';$('qB').textContent=fmt(rem)+' 元';
-  $('qAfter').style.width=after/40000*100+'%';$('qUsed').style.width=covered/40000*100+'%';$('qA').textContent=fmt(after)+' 元';
-  let n=`額度扣的是「政府付＋你的自付額」共 <b>${fmt(covered)}</b> 元，超過的部分不扣額度。`;
-  if(r[0].startsWith('FA')) n+=' 居家改善在第二組（6萬）最多只能用 <b>2 萬</b>。';
-  else if(!G2.includes(r[0])) n+=' 選第二組（6萬）的人<b>不能</b>用來買這項。';
-  $('calcNote').innerHTML=n;
+  const parts=[];if(me)parts.push(`自付 ${Math.round(rr*10)} 成 ${fmt(me)}`);if(gapCap)parts.push(`超過上限 ${fmt(gapCap)}`);if(gapQ)parts.push(`額度不夠 ${fmt(gapQ)}`);if(no)parts.push(exp?'過期不能補助':'這組不能買');
+  $('vSum').innerHTML=`你總共付 <b>${fmt(you)} 元</b>${parts.length>1?`<small>${parts.join(' ＋ ')}</small>`:''}`;
+
+  /* 1 長照身分 */
+  $('p0rows').innerHTML=IDS.map(d=>`<li class="${d[2]===rate?'cur':''}"><span>${d[0]}${d[1]?'（'+d[1]+'）':''}</span><span>${d[2]?'自付 '+d[2]*10+' 成':'不用付'}</span></li>`).join('');
+  $('p0step').innerHTML=no?'這次不能補助，所以身分不影響，全部自己付。'
+    :ex?`這一項<b>免部分負擔</b>：補助範圍 <b>${fmt(covered)}</b> 元全部由政府付，不管哪一類身分都一樣。`
+    :`補助範圍 <b>${fmt(covered)}</b> 元 × ${rr?Math.round(rr*10)+' 成':'0'} ＝ 你付 <b>${fmt(me)}</b> 元，其餘 <b>${fmt(gov)}</b> 元政府付。`;
+
+  /* 2 給付組別 */
+  setJar(g);
+  $('jarcap').innerHTML=`<div class="big">${fmt(Q)} 元</div><div>每 3 年</div>`;
+  $('qrows').innerHTML=QR[g].map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('');
+  const before=Math.max(0,Q-used),after=before-covered;
+  $('qBefore').style.width=before/Q*100+'%';$('qB').textContent=fmt(before)+' 元';
+  $('qAfter').style.width=after/Q*100+'%';$('qUsed').style.width=covered/Q*100+'%';$('qA').textContent=fmt(after)+' 元';
+  let n=notG2?`第二組的一般輔具只能買便盆椅、沐浴椅、拐杖、助行器，<b>這一項不能用額度買</b>。`
+    :`這次從額度扣 <b>${fmt(covered)}</b> 元（政府付＋你的自付額），超過上限的部分不扣。`;
+  if(g===2&&isF) n+=' 第二組的居家改善最多只能用 <b>2 萬</b>。';
+  if(gapQ) n+=` 額度只剩 <b>${fmt(rem)}</b> 元，不夠的 <b>${fmt(gapQ)}</b> 元自己付。`;
+  $('p1step').innerHTML=n;
+
+  /* 3 核定項目 */
+  const pic=PIC[r[0]]&&PIC[r[0]].startsWith('<img')?PIC[r[0]].replace('<img','<img class="th"'):'';
+  $('p2item').innerHTML=`${pic}<div class="c">${r[0]}</div><h3>${r[1]}</h3><div class="p"><span>補助上限 <b>${fmt(cap)}</b></span></div>${r[4]?`<div style="color:var(--text-sub)">${r[4]} 年內不能再申請</div>`:''}${ex?'<span class="tag">免部分負擔</span>':''}${G2.includes(r[0])?'<span class="tag">兩組都能用</span>':''}`;
+  $('p2step').innerHTML=`售價 <b>${fmt(P)}</b> 元，上限 <b>${fmt(cap)}</b> 元：`+(P>cap?`超過的 <b>${fmt(P-cap)}</b> 元自己付，也不扣額度。`:'沒有超過上限。')+(notG2?' 但第二組不能用額度買這一項。':'');
+
+  /* 4 有效期限 */
+  $('p3step').innerHTML=exp?`過了期限才買，<b>不能請款</b>，<b>${fmt(P)}</b> 元全部自己付。要重新申請、重新核定後再買。`
+    :'在期限內買好、交貨，店家才能幫你請款。單子快到期還沒決定買哪一款，先跟店家或個管師說。';
 }
-setPriceRange();calc();
+setPriceRange();calc();showPane(0);
 
 /* ---------- traps ---------- */
 const no='<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="var(--accent-danger)"/><path d="M19 19l18 18M37 19L19 37" stroke="var(--text-on-color)" stroke-width="6" stroke-linecap="round"/></svg>';

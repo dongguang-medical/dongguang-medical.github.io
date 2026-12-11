@@ -7,73 +7,67 @@
   大標: 補助多少、自己付多少
   說明: 一般人每 3 年最多補助 4 萬，自己付 3 成。不過這只是最常見的情況，實際多少要看下面三件事。
   }}
-  <div class="facts3"><ul class="facts">
-    <li><span class="dotn">1</span><div><b>你的長照身分</b><span>決定自己付幾成。一般戶付 3 成</span></div></li>
-    <li><span class="dotn">2</span><div><b>你的給付組別</b><span>決定 3 年總共能補多少。大多數人是 4 萬</span></div></li>
-    <li><span class="dotn">3</span><div><b>你要買的東西</b><span>每一樣都有補助上限。例如照顧床最多 8,000</span></div></li>
-   </ul></div>
+  <div class="card ftable-wrap">
+   <table class="ftable">
+    <thead><tr><th scope="col">要看的事</th><th scope="col">決定什麼</th><th scope="col">一般情況</th></tr></thead>
+    <tbody>
+     <tr><th scope="row"><span class="sn">1</span>你的長照身分</th><td>自己付幾成</td><td>一般戶付 3 成；低收、中低收入戶不用付</td></tr>
+     <tr><th scope="row"><span class="sn">2</span>你的給付組別</th><td>3 年總共能補多少</td><td>大多數人是 4 萬；以智慧科技輔具為主的第二組是 6 萬</td></tr>
+     <tr><th scope="row"><span class="sn">3</span>你要買的東西</th><td>每一樣最多補多少</td><td>每個品項各有上限，例如照顧床最多 8,000</td></tr>
+    </tbody>
+   </table>
+  </div>
   <p class="bridge-eg">例如買一張 8,000 元的照顧床，一般戶自己付 <b>2,400</b> 元，政府付 <b>5,600</b> 元。</p>
   <div class="bridge">
    <p class="bridge-t">這三件事不用自己判斷。照專到家裡評估完，都會寫在<b>「核定單」</b>上。拿到單子，就能算出你要付多少。</p>
    <ul class="bridge-go">
-    <li><a href="#slip"><b>已經拿到核定單</b><span>往下看怎麼看單子、怎麼算</span></a></li>
+    <li><a href="#slip"><b>已經拿到核定單，或想先估估看</b><span>往下把示意單選成你的情況，馬上算出金額</span></a></li>
     <li><a href="/subsidy/guide/apply/"><b>還沒申請</b><span>先看申請資格與流程</span></a></li>
-    <li><a href="#pay"><b>想先估估看</b><span>直接用一般戶的條件試算</span></a></li>
    </ul>
   </div>
  </div>
 </section>
 <section class="aid-section" id="slip">
  <div class="aid-container">
-  <h2 class="aid-title">看懂核定單</h2>
-  <p class="lead">剛才說的三件事，就寫在單子上的 1、2、3。點橘色數字，看每一格是什麼意思。</p>
+  <h2 class="aid-title">看懂核定單，算出你要付多少</h2>
+  <p class="lead">剛才說的三件事，就寫在單子上的 1、2、3。用下拉選單把單子選成跟你的一樣，再點每一格，看它怎麼影響金額。</p>
   <div class="slipwrap">
-   <div class="paper" id="paper">
-    <div class="ph">長期照顧服務 照顧計畫</div>
-    <button class="srow" data-k="0"><i>1</i><span class="k">長照身分</span><span class="v">第三類</span></button>
-    <button class="srow" data-k="1"><i>2</i><span class="k">給付組別</span><span class="v">第一組　額度 40,000 元</span></button>
-    <button class="srow" data-k="2"><i>3</i><span class="k">核定項目</span><span class="v">EH01 居家用照顧床 ×1<br>EG01 氣墊床 A款 ×1</span></button>
-    <button class="srow" data-k="3"><i>4</i><span class="k">有效期限</span><span class="v">116 年 3 月 31 日</span></button>
-    <p class="stamp">示意</p>
+   <div>
+    <div class="paper" id="paper">
+     <div class="ph">長期照顧服務 照顧計畫</div>
+     <div class="srow" data-k="0"><button class="sk" type="button" aria-pressed="true" aria-controls="sexp"><i>1</i><span>長照身分</span></button>
+      <select id="sId" aria-label="長照身分"><option value="0.3">第三類（一般戶）</option><option value="0.1">第二類</option><option value="0">第一類（低收、中低收入戶）</option></select></div>
+     <div class="srow" data-k="1"><button class="sk" type="button" aria-pressed="false" aria-controls="sexp"><i>2</i><span>給付組別</span></button>
+      <select id="sGrp" aria-label="給付組別"><option value="1">第一組　額度 40,000 元</option><option value="2">第二組　額度 60,000 元</option></select></div>
+     <div class="srow" data-k="2"><button class="sk" type="button" aria-pressed="false" aria-controls="sexp"><i>3</i><span>核定項目</span></button>
+      <select id="sItem" aria-label="核定項目"></select></div>
+     <div class="srow" data-k="3"><button class="sk" type="button" aria-pressed="false" aria-controls="sexp"><i>4</i><span>有效期限</span></button>
+      <select id="sExp" aria-label="有效期限"><option value="0">116 年 3 月 31 日（還沒過期）</option><option value="1">已經過期才買</option></select></div>
+     <p class="stamp">示意</p>
+    </div>
+    <p class="photo-note">示意圖，實際表單格式依各縣市而不同。</p>
+    <div class="card slipin">
+     <div class="field"><p class="q">店家售價 <span class="price" id="priceTxt"></span></p>
+      <input type="range" id="price" min="500" max="20000" step="100" aria-label="店家售價"></div>
+     <div class="field"><p class="q">3 年內已經用掉的額度 <small>（不在核定單上，可以問個管師）</small></p>
+      <div class="seg" id="usedOpts"></div></div>
+    </div>
    </div>
-   <div class="card sexp" id="sexp" aria-live="polite"></div>
-  </div>
-  <p class="photo-note">示意圖，實際表單格式依各縣市而不同。</p>
- </div>
-</section>
-<section class="aid-section" id="rate">
- <div class="aid-container two">
-  <div>
-   <h2 class="aid-title"><span class="sn">1</span>長照身分：自己付幾成</h2>
-   <p class="lead">補助範圍內的錢，照身分自己付幾成，其餘政府付。</p>
-   <ul class="rows big">
-    <li><span>第三類（一般戶）</span><span>自付 3 成</span></li>
-    <li><span>第二類</span><span>自付 1 成</span></li>
-    <li><span>第一類</span><span>不用付</span></li>
-   </ul>
-  </div>
-  <div class="card formula">
-   <p class="q">怎麼算</p>
-   <p class="fx">補助範圍內的錢 × 幾成 ＝ <b>自己付的部分</b></p>
-   <p class="fx-eg">照顧床補助範圍 8,000 元，一般戶：8,000 × 3 成 ＝ <b>2,400 元</b></p>
-   <div class="note">有些品項<b>免部分負擔</b>，例如氣墊床、輪椅座墊。補助範圍內的錢全部由政府付，不管哪一類身分都一樣。</div>
-  </div>
- </div>
-</section>
-<section class="aid-section" id="quota">
- <div class="aid-container quota">
-  <div>
-   <h2 class="aid-title"><span class="sn">2</span>給付組別：3 年總共能補多少</h2>
-   <p class="lead">每買一樣，就從這筆額度扣掉。點按鈕比較兩組。</p>
-   <ul class="rows big" id="qrows"></ul>
-   <div class="note">額度扣的是「補助範圍內的錢」，<b>你自己付的那幾成也算在裡面</b>。選了組別，3 年內不能換。</div>
-  </div>
-  <div class="jarbox">
-   <div class="seg" role="group" aria-label="選擇組別">
-    <button class="opt" id="g1" aria-pressed="true">第一組 4萬</button>
-    <button class="opt" id="g2" aria-pressed="false">第二組 6萬</button>
-   </div>
-   <svg class="jar" viewBox="0 0 360 380" aria-hidden="true">
+   <div class="card viz sexp" id="sexp" aria-live="polite">
+    <p class="vt">售價 <b id="vP"></b> 元，誰付多少？</p>
+    <div class="brow top" id="topRow"></div>
+    <div class="bar2" id="bar2"></div>
+    <div class="brow bot" id="botRow"></div>
+    <p class="vsum" id="vSum"></p>
+    <div class="pane" id="pane0">
+     <h3><span class="sn">1</span>長照身分：決定自己付幾成</h3>
+     <ul class="rows" id="p0rows"></ul>
+     <p class="pstep" id="p0step"></p>
+    </div>
+    <div class="pane" id="pane1" hidden>
+     <h3><span class="sn">2</span>給付組別：3 年總共能補多少</h3>
+     <div class="p1grid">
+      <svg class="jar" viewBox="0 0 360 380" aria-hidden="true">
     <defs>
      <clipPath id="jc"><path d="M70 90 Q60 100 60 130 V330 Q60 360 90 360 H270 Q300 360 300 330 V130 Q300 100 290 90 Z"/></clipPath>
      <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="var(--text-on-color)" stop-opacity=".55"/><stop offset="1" stop-color="var(--text-on-color)" stop-opacity="0"/></linearGradient>
@@ -90,23 +84,33 @@
     <text id="lblA" x="180" y="260" text-anchor="middle" font-size="28" font-weight="900" fill="var(--text-on-color)">輔具＋居改</text>
     <text id="lblB" x="180" y="315" text-anchor="middle" font-size="24" font-weight="900" fill="var(--text-on-color)" opacity="0">居改最多 2萬</text>
    </svg>
-   <div class="jarcap" id="jarcap" aria-live="polite"></div>
+      <div class="jarcap" id="jarcap"></div>
+      <ul class="rows" id="qrows"></ul>
+     </div>
+     <div class="quota2">
+      <div class="qm"><span>買之前</span><div class="qbar"><i id="qBefore"></i></div><b id="qB"></b></div>
+      <div class="qm"><span>買之後</span><div class="qbar"><i id="qAfter"></i><i class="used" id="qUsed"></i></div><b id="qA"></b></div>
+     </div>
+     <p class="pstep" id="p1step"></p>
+    </div>
+    <div class="pane" id="pane2" hidden>
+     <h3><span class="sn">3</span>核定項目：這一樣最多補多少</h3>
+     <div class="item" id="p2item"></div>
+     <p class="pstep" id="p2step"></p>
+     <p class="pstep"><a href="#list">查其他項目的補助上限 ↓</a></p>
+    </div>
+    <div class="pane" id="pane3" hidden>
+     <h3><span class="sn">4</span>有效期限：要在期限內買好</h3>
+     <p class="pstep" id="p3step"></p>
+    </div>
+   </div>
   </div>
- </div>
-</section>
-<section class="aid-section" id="list">
- <div class="aid-container">
-  <h2 class="aid-title"><span class="sn">3</span>核定項目：每一樣最多補多少</h2>
-  <p class="lead">單子上的代碼（像 EH01）各有一個補助上限。售價超過上限，超過的部分自己付。用代碼或名稱查查看：</p>
-  <div class="search"><input id="q" type="search" placeholder="例如：EH01、輪椅、床" aria-label="用代碼或名稱搜尋輔具"></div>
-  <div class="seg" id="cats" style="margin-bottom:16px"></div>
-  <div class="items" id="items"></div>
  </div>
 </section>
 <section class="aid-section" id="example">
  <div class="aid-container">
   <h2 class="aid-title">用這張單子完整算一次</h2>
-  <p class="lead">示意單上是第三類（自付 3 成）、第一組（4 萬），核定照顧床和氣墊床。假設店家售價如下：</p>
+  <p class="lead">核定單上常常不只一樣。以第三類（自付 3 成）、第一組（4 萬），核定照顧床和氣墊床為例，假設店家售價如下：</p>
   <div class="card extable-wrap">
    <table class="extable">
     <thead><tr><th scope="col"></th><th scope="col">照顧床 EH01</th><th scope="col">氣墊床 A款 EG01</th></tr></thead>
@@ -131,34 +135,13 @@
   <div class="note">照顧床從額度扣的是補助範圍 <b>8,000</b> 元，不是政府付的 5,600 元。售價是舉例，實際依店家報價。</div>
  </div>
 </section>
-<section class="aid-section" id="pay">
+<section class="aid-section" id="list">
  <div class="aid-container">
-  <h2 class="aid-title">換成你的數字算算看</h2>
-  <p class="lead">照你核定單上的身分、項目和剩下的額度，選一選、拉價格。</p>
-  <div class="calc">
-   <div>
-    <div class="field"><p class="q">我的長照身分 <small>（核定單上的 1）</small></p>
-     <div class="seg" id="idOpts"></div></div>
-    <div class="field"><p class="q">我想買 <small>（核定單上的 3）</small></p>
-     <select id="itemSel" aria-label="選擇輔具"></select></div>
-    <div class="field"><p class="q">店家售價 <span class="price" id="priceTxt"></span></p>
-     <input type="range" id="price" min="500" max="20000" step="100" aria-label="售價"></div>
-    <div class="field"><p class="q">額度還剩多少？ <small>（核定單上的 2，3 年內用過的要扣掉）</small></p>
-     <div class="seg" id="remOpts"></div></div>
-   </div>
-   <div class="card viz">
-    <p class="vt">售價 <b id="vP"></b> 元，誰付多少？</p>
-    <div class="brow top" id="topRow"></div>
-    <div class="bar2" id="bar2"></div>
-    <div class="brow bot" id="botRow"></div>
-    <ol class="csteps" id="csteps"></ol>
-    <div class="quota2"><p class="q" style="margin:0 0 8px">額度桶</p>
-     <div class="qm"><span>買之前</span><div class="qbar"><i id="qBefore"></i></div><b id="qB"></b></div>
-     <div class="qm"><span>買之後</span><div class="qbar"><i id="qAfter"></i><i class="used" id="qUsed"></i></div><b id="qA"></b></div>
-    </div>
-    <div class="note" id="calcNote"></div>
-   </div>
-  </div>
+  <h2 class="aid-title">查每一項的補助上限</h2>
+  <p class="lead">單子上的代碼（像 EH01）各有一個補助上限。售價超過上限，超過的部分自己付。用代碼或名稱查查看：</p>
+  <div class="search"><input id="q" type="search" placeholder="例如：EH01、輪椅、床" aria-label="用代碼或名稱搜尋輔具"></div>
+  <div class="seg" id="cats" style="margin-bottom:16px"></div>
+  <div class="items" id="items"></div>
  </div>
 </section>
 <section class="aid-section" id="traps">
