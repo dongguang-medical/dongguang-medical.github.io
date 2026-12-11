@@ -3018,7 +3018,7 @@ def build_subsidy_guide_page():
 # assets/images/assistive-guide/ 是 Pixabay 授權圖，來源見同資料夾 README.md。
 
 AID_GUIDE_NAME = "輔具挑選指南"                     # 小標、麵包屑、頁尾連結
-AID_GUIDE_TITLE = "要怎麼挑選適合的輔具？"                  # 大標
+AID_GUIDE_TITLE = "要怎麼選擇適合的輔具？"                  # 大標
 AID_GUIDE_QUERY = "要怎麼挑選最適合的輔具"          # 民眾搜尋用的問句：放在 <title>、描述與結構化資料
 AID_GUIDE_SUBTITLE = "回答三個問題，幫你找到最適合的輔具"  # 說明
 AID_GUIDE_NOTE = "本指南整理自東光店員多年長照經驗，僅供參考。"
