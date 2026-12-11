@@ -3065,7 +3065,12 @@ AID_GUIDE_RESULTS = [
     },
 ]
 
-# 三題都回答「能」：不需要行動輔具，改列居家安全重點
+# 三題都回答「能」：輔具（格式同上）與居家安全重點
+AID_GUIDE_OK_AIDS = [
+    ("拐杖", "assets/images/subsidy-guide/s-walk.webp",
+     "走得遠但偶爾會晃時，出門帶一支拐杖多一個支撐點；拿在比較有力的那一手。",
+     "行動輔具", "拐杖", False),
+]
 AID_GUIDE_OK = [
     ("地面保持乾燥、不堆雜物", "浴室鋪防滑墊，走道上的電線、地毯邊角、雜物收好。"),
     ("夜間留一盞燈", "床邊到廁所的路線裝小夜燈或感應燈，起夜時看得清楚。"),
@@ -3123,7 +3128,13 @@ def build_aid_guide_page():
           </ul>
         </section>""")
     ok_items = "\n".join(f"            <li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in AID_GUIDE_OK)
+    ok_aids = "\n".join(card(n, img, d, aid_guide_link(c, s), rent)
+                        for n, img, d, c, s, rent in AID_GUIDE_OK_AIDS)
     panels.append(f"""        <section class="fg-panel" id="ok" data-fg-panel>
+          {sub("aid", "適合的輔具")}
+          <ul class="fg-cards fg-cards-home">
+{ok_aids}
+          </ul>
           {sub("shield", "居家安全重點")}
           <ul class="fg-tips">
 {ok_items}
