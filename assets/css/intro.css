@@ -31,9 +31,9 @@
 }
 
 .intro-header-inner {
-  /* 不限最寬寬度：頁首隨視窗延展，logo 靠左、tab 靠右 */
+  /* 不限最寬寬度：頁首隨視窗延展；左右留白跟內容一樣用 --page-gutter，內容未達最寬（1280px）前 logo、租賃專區和內容對齊 */
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--page-gutter);
   height: 64px;
   display: flex;
   align-items: center;
@@ -2150,7 +2150,6 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 @media (max-width: 1200px) {
-.intro-header-inner { padding: 0 16px; }
   .intro-infobar-hours { display: none; }
   .intro-nav,
   .intro-header-phone { display: none; }
