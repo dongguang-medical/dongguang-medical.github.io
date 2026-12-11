@@ -75,7 +75,12 @@
 
 @media (max-width: 860px) {
   .fg-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px 40px; }
-  .fg-side { position: static; }
+  /* 上下排時：樹狀圖 → 對應品項 → 洽詢卡與備註（洽詢卡移到最下面） */
+  .fg-side { display: contents; }
+  .fg-tree { order: 1; }
+  .fg-panels { order: 2; }
+  .fg-cta { order: 3; }
+  .fg-side-note { order: 4; }
 }
 /* 手機版：跟全站同一個切換點（600px，和頁首標題組縮字同步） */
 @media (max-width: 600px) {
