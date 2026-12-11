@@ -680,7 +680,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 /* ── Sections ── */
 .intro-section {
-  padding: 68px 24px;
+  padding: 68px var(--page-gutter);
   background: var(--bg-card);
   border-bottom: 1px solid var(--line-divider);
 }
@@ -1116,7 +1116,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   --footer-line:  rgba(255,255,255,0.14);
   background: var(--bg-dark);
   color: var(--footer-text);
-  padding: 30px 24px 14px;
+  padding: 30px var(--page-gutter) 14px;
 }
 
 .intro-footer-inner {
@@ -1596,7 +1596,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 /* 提高權重蓋過 catalog.css 的 .cat-section padding */
 .cat-section.home-screen1 {
-  padding: 32px 16px 44px;
+  padding: 32px var(--page-gutter) 44px;
 }
 
 /* 首屏標題區 */
@@ -1645,7 +1645,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 .cat-section.home-screen2 {
-  padding: 28px 16px 56px;
+  padding: 28px var(--page-gutter) 56px;
 }
 
 .home-cats {
@@ -1815,7 +1815,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 /* 首屏：文字＋門市照片 */
 .ab-hero {
   background: linear-gradient(180deg, var(--bg-tint) 0%, var(--bg-page) 100%);
-  padding: calc(var(--header-total) + 24px) 24px 48px;
+  padding: calc(var(--header-total) + 24px) var(--page-gutter) 48px;
 }
 
 .ab-hero .cat-breadcrumb { margin-bottom: 24px; }
@@ -1899,7 +1899,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   background: var(--bg-card);
   border-top: 1px solid var(--line-divider);
   border-bottom: 1px solid var(--line-divider);
-  padding: 40px 24px;
+  padding: 40px var(--page-gutter);
 }
 
 .ab-features-grid {
@@ -1933,7 +1933,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .ab-section {
   background: var(--bg-card);
   border-bottom: 1px solid var(--line-divider);
-  padding: 64px 24px;
+  padding: 64px var(--page-gutter);
 }
 
 .ab-section-alt { background: var(--bg-tint); }
@@ -2132,7 +2132,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   .intro-infobar .intro-infobar-line { display: none; }
   .intro-infobar-addr,
   .intro-infobar-shopee .intro-infobar-shopee-text { display: none; }
-  .intro-section { padding: 52px 16px; }
+  .intro-section { padding: 52px var(--page-gutter); }
   .intro-hero { padding: 90px 16px 52px; }
   .intro-hero-slim { padding: 84px 16px 40px; }
 
@@ -2163,13 +2163,13 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   .cat-sub-carousel { grid-auto-columns: calc((100% - var(--card-gap-col)) / 2); }
   .intro-reviews-grid { grid-template-columns: 1fr; }
   .intro-backcta { flex-direction: column; align-items: flex-start; }
-.ab-hero { padding: calc(var(--header-total) + 16px) 16px 36px; }
+.ab-hero { padding: calc(var(--header-total) + 16px) var(--page-gutter) 36px; }
   .ab-hero-grid { grid-template-columns: 1fr; gap: 28px; }
   .ab-actions { margin-top: 24px; }
-  .ab-features { padding: 28px 16px; }
+  .ab-features { padding: 28px var(--page-gutter); }
   .ab-features-grid { grid-template-columns: 1fr 1fr; row-gap: 28px; }
   .ab-feature:nth-child(3) { border-left: none; }
-  .ab-section { padding: 48px 16px; }
+  .ab-section { padding: 48px var(--page-gutter); }
   .ab-store { grid-template-columns: 1fr; gap: 28px; }
   .ab-gallery { grid-template-columns: 1fr; }
   .ab-gallery img { height: auto; aspect-ratio: 4 / 3; }
