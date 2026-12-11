@@ -1815,8 +1815,10 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 /* 首屏：文字＋門市照片 */
 .ab-hero {
   background: linear-gradient(180deg, var(--bg-tint) 0%, var(--bg-page) 100%);
-  padding: calc(var(--header-total) + 48px) 24px 48px;
+  padding: calc(var(--header-total) + 24px) 24px 48px;
 }
+
+.ab-breadcrumb { margin-bottom: 24px; }
 
 .ab-hero-grid {
   display: grid;
@@ -2161,7 +2163,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   .cat-sub-carousel { grid-auto-columns: calc((100% - var(--card-gap-col)) / 2); }
   .intro-reviews-grid { grid-template-columns: 1fr; }
   .intro-backcta { flex-direction: column; align-items: flex-start; }
-.ab-hero { padding: calc(var(--header-total) + 28px) 16px 36px; }
+.ab-hero { padding: calc(var(--header-total) + 16px) 16px 36px; }
   .ab-hero-grid { grid-template-columns: 1fr; gap: 28px; }
   .ab-actions { margin-top: 24px; }
   .ab-features { padding: 28px 16px; }
