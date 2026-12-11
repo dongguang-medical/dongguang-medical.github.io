@@ -175,32 +175,32 @@
 .lt .ids small { color: var(--text-sub); font-size: var(--font-size-sm); }
 .lt #who .note { background: var(--bg-card); border: 1px solid var(--line-border); }
 /* 申請步驟：直式時間軸，全部顯示 */
-/* 申請 4 步驟：電腦 4 欄、平板 2×2、手機一次一張。每張卡片底部一條四格進度條（走到第幾步亮幾格），
-   手機的格子是按鈕，點了切換到那一步（程式在 subsidy-guide-apply.html 底部） */
-.lt .vsteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.lt .vstep { display: flex; }
-.lt .vtx { flex: 1; display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 20px 22px 18px; }
+/* 申請 4 步驟：電腦 4 欄，卡片之間放實線箭頭；平板 2×2，第 2 步底部用一條 S 形曲線接到第 3 步；手機直排，箭頭朝下 */
+.lt .vsteps { --vgap: 44px; --vrow: 72px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--vrow) var(--vgap); }
+.lt .vstep { position: relative; display: flex; }
+.lt .vtx { flex: 1; display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 20px 22px; }
 .lt .vhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .lt .vn { font-size: var(--font-size-sm); font-weight: 700; color: var(--text-accent); }
 .lt .vic { width: 48px; height: 48px; border-radius: 50%; background: var(--bg-tint); display: grid; place-items: center; flex-shrink: 0; }
 .lt .vic svg { width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .lt .vtx b { display: block; font-size: var(--font-size-lg); line-height: 1.35; margin: 2px 0 8px; }
-.lt .vtx p { margin: 0 0 18px; color: var(--text-sub); }
-.lt .vbar { margin-top: auto; display: flex; gap: 6px; }
-.lt .vseg { flex: 1; height: 6px; padding: 0; border: 0; border-radius: var(--radius-full); background: var(--line-border); pointer-events: none; }
-.lt .vseg.is-on { background: var(--accent); }
-@media (max-width: 900px) { /* 平板 4 欄太擠，改 2×2 */
+.lt .vtx p { margin: 0; color: var(--text-sub); }
+.lt .varrow, .lt .vcurve-head { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lt .varrow { position: absolute; top: 50%; right: calc(var(--vgap) / -2 - 14px); width: 28px; height: 28px; transform: translateY(-50%); }
+.lt .vcurve, .lt .vcurve-head { display: none; }
+@media (max-width: 900px) { /* 平板 2×2 */
   .lt .vsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lt .vstep:nth-child(2) .varrow { display: none; }
+  /* 從第 2 張卡片底部中間畫到第 3 張頂部中間 */
+  .lt .vcurve { display: block; position: absolute; top: 100%; left: calc(-50% - var(--vgap) / 2); width: calc(100% + var(--vgap)); height: calc(var(--vrow) - 10px); overflow: visible; }
+  .lt .vcurve path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .lt .vcurve-head { display: block; position: absolute; top: calc(100% + var(--vrow) - 22px); left: calc(-50% - var(--vgap) / 2 - 12px); width: 24px; height: 24px; }
 }
-@media (max-width: 600px) {
-  .lt .vsteps { grid-template-columns: minmax(0, 1fr); }
-  .lt .vsteps.js-steps .vstep:not(.is-active) { display: none; }
-  .lt .js-steps .vbar { margin-inline: -6px; gap: 0; }
-  /* 格子本身 6px 高，按鈕放大到 44px 好點 */
-  .lt .js-steps .vseg { pointer-events: auto; cursor: pointer; height: 44px; margin-bottom: -16px; background: none; position: relative; }
-  .lt .js-steps .vseg::before { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 8px; margin-top: -4px; border-radius: var(--radius-full); background: var(--line-border); }
-  .lt .js-steps .vseg.is-on::before { background: var(--accent); }
-  .lt .js-steps .vseg[aria-current]::before { box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--accent); }
+@media (max-width: 600px) { /* 手機直排，箭頭朝下 */
+  .lt .vsteps { --vrow: 52px; grid-template-columns: minmax(0, 1fr); }
+  .lt .vstep:nth-child(2) .varrow { display: block; }
+  .lt .varrow { top: auto; bottom: calc(var(--vrow) / -2 - 14px); right: auto; left: 50%; transform: translateX(-50%) rotate(90deg); }
+  .lt .vcurve, .lt .vcurve-head { display: none; }
 }
 .lt .flow-src { margin-top: 28px; }
 .lt .flow-src a { color: var(--text-accent); text-decoration: underline; }
