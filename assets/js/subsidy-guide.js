@@ -1,4 +1,4 @@
-/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側面板（預設顯示總共要付多少；點單子上的格子只顯示那一格的說明：身分、組別額度罐、品項上限、期限）、常見自付情況、代碼查詢（打字時跨分類搜尋）。
+/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側面板（預設顯示總共要付多少；點單子上的格子只顯示那一格的說明：身分、組別額度罐、品項上限、期限）、常見自付情況。
    頁面 HTML 在 scripts/templates/subsidy-guide-calculate.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
@@ -151,15 +151,4 @@ const T=[
 $('trapList').innerHTML=T.map(t=>`<button class="trap" aria-expanded="false">${no}<span><b>${t[0]}</b><span class="tap">點看怎麼辦</span><span class="a">${t[1]}</span></span></button>`).join('');
 $('trapList').onclick=e=>{const b=e.target.closest('.trap');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.querySelector('.tap').style.display=o?'':'none'};
 
-/* ---------- lookup ---------- */
-const cats=[...new Set(E.map(r=>r[5])),'全部'];let cat='走路';
-$('cats').innerHTML=cats.map((c,i)=>`<button class="opt" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
-$('cats').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;cat=b.dataset.c;press($('cats'),b);list()};
-$('q').oninput=list;
-function list(){
- const q=$('q').value.trim();
- const rs=E.filter(r=>(q||cat==='全部'||r[5]===cat)&&(!q||r[1].includes(q)||r[0].toLowerCase().includes(q.toLowerCase())||r[5].includes(q)));
- $('items').innerHTML=rs.length?rs.map(r=>`<div class="item">${PIC[r[0]]&&PIC[r[0]].startsWith('<img')?PIC[r[0]].replace('<img','<img class="th"'):''}<div class="c">${r[0]}</div><h3>${r[1]}</h3><div class="p">${r[2]?`<span>買 <b>${fmt(r[2])}</b></span>`:''}${r[3]?`<span>租 <b>${fmt(r[3])}</b>／${r[0]==='EH04'?'趟':'月'}</span>`:''}</div>${r[4]?`<div style="font-size:var(--font-size-base);color:var(--text-sub)">${r[4]} 年內不能再申請</div>`:''}${r[6]?'<span class="tag">免自付額</span>':''}${G2.includes(r[0])?'<span class="tag">兩組都能用</span>':''}</div>`).join(''):'<p class="empty">找不到，換個字試試，或直接問店員。</p>';
-}
-list();
 }

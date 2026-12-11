@@ -239,20 +239,6 @@
 .lt .formula .fx{font-size:var(--font-size-lg);font-weight:700;margin:0 0 8px}
 .lt .formula .fx b,.lt .formula .fx-eg b{color:var(--text-accent)}
 .lt .formula .fx-eg{font-size:var(--font-size-md);margin:0}
-/* 完整算一次的表格 */
-.lt .extable-wrap{padding:0;overflow-x:auto}
-.lt .extable{width:100%;border-collapse:collapse;font-size:var(--font-size-md);font-variant-numeric:tabular-nums}
-.lt .extable th,.lt .extable td{padding:12px 16px;border-bottom:1px solid var(--line-border);text-align:right;vertical-align:top}
-.lt .extable th[scope=row]{text-align:left;font-weight:700;color:var(--text-main)}
-.lt .extable thead th{background:var(--bg-tint);font-weight:700}
-.lt .extable small{display:block;font-size:var(--font-size-sm);font-weight:400;color:var(--text-sub)}
-.lt .extable .sn{font-size:var(--font-size-sm);width:1.6em;height:1.6em;margin-right:6px}
-.lt .extable tr.hl{background:var(--bg-tint)}
-.lt .extable tr.sum th,.lt .extable tr.sum td{border-bottom:0;font-size:var(--font-size-lg);font-weight:700;color:var(--text-accent)}
-.lt .extotal{margin-top:16px}
-@media(max-width:600px){.lt .extable{font-size:var(--font-size-base)}.lt .extable th,.lt .extable td{padding:10px 8px}}
-.lt .extable-wrap,.lt .extotal,#example .note{max-width:860px}
-.lt .extotal li span:last-child{white-space:normal;text-align:right}
 /* 開頭「三件事」表格 */
 .lt .ftable-wrap{padding:0;overflow-x:auto}
 .lt .ftable{width:100%;border-collapse:collapse;font-size:var(--font-size-md)}
@@ -320,3 +306,31 @@
 .lt .tosum{margin-top:18px;min-height:48px;padding:8px 18px;border-radius:var(--radius-lg);border:1px solid var(--line-border);background:var(--bg-tint);color:var(--text-accent);font-weight:700;font-size:var(--font-size-md)}
 .lt .tosum:hover{border-color:var(--accent)}
 .lt #pane0,.lt #pane1,.lt #pane2,.lt #pane3{padding-top:0}
+
+/* 兩樣一起買的範例：每樣一張卡（長條＋三步驟），再一張額度卡和合計 */
+.lt .exgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lt .exhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 12px;font-size:var(--font-size-md)}
+.lt .exhead>b{font-size:var(--font-size-lg)}
+.lt .exhead span b{font-size:var(--font-size-lg);color:var(--text-main)}
+.lt .exbar{height:44px;margin:0 0 14px}
+.lt .exsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(--font-size-md)}
+.lt .exsteps li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:baseline}
+.lt .exsteps .k{width:16px;height:16px;border-radius:4px;transform:translateY(2px)}
+.lt .exyou{margin:14px 0 0;padding-top:12px;border-top:2px solid var(--line-border);font-size:var(--font-size-lg);font-weight:700}
+.lt .exyou b{color:var(--text-accent)}
+.lt .exq{margin:4px 0 0;color:var(--text-sub)}
+.lt .exquota{margin-top:16px}
+.lt .qsplit{display:flex;height:44px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line-border)}
+.lt .qsplit i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:var(--font-size-base);white-space:nowrap;overflow:hidden}
+.lt .qsplit .q1{background:var(--accent);color:var(--text-on-color)}
+.lt .qsplit .q2{background:var(--lt-gov);color:var(--text-main);border-left:2px solid var(--bg-card)}
+.lt .qsplit .q3{background:var(--bg-tint);color:var(--text-sub)}
+.lt .exstats{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lt .exstats li{background:var(--bg-card);border:1px solid var(--line-border);border-radius:var(--radius-lg);padding:14px 16px;display:grid;gap:2px}
+.lt .exstats span{color:var(--text-sub)}
+.lt .exstats b{font-size:var(--font-size-xl);line-height:1.3;white-space:nowrap}
+.lt .exstats .you{border-color:var(--accent);background:var(--bg-tint)}
+.lt .exstats .you b{color:var(--text-accent)}
+@media(max-width:760px){.lt .exgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lt .exstats{gap:8px}.lt .exstats li{padding:10px 12px}.lt .exstats b{font-size:var(--font-size-md)}}
+.lt .exyou b{white-space:nowrap}
