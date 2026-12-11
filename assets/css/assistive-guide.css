@@ -1,4 +1,4 @@
-/* 跌倒後輔具挑選指南（/fall-guide/）：只作用於 .fg，顏色一律用 design-system.css 的用途變數。
+/* 輔具挑選指南（/assistive-guide/）：只作用於 .fg，顏色一律用 design-system.css 的用途變數。
    全頁白底，不用淡橘底交錯；區塊之間用框線、分隔線區隔。 */
 .fg { background: var(--bg-page); line-height: var(--line-height-base); }
 .fg-container { max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
@@ -7,20 +7,17 @@
 /* 頁首區 */
 .fg-hero { padding: 24px 0 8px; }
 .fg-hero .cat-breadcrumb { color: var(--text-sub); margin-bottom: 24px; }
-.fg-eyebrow { border-left: 4px solid var(--accent); padding-left: 12px; color: var(--text-accent); font-weight: var(--font-weight-bold); margin-bottom: 12px; }
-.fg h1 { font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-3xl)); line-height: var(--line-height-tight); margin-bottom: 16px; }
+.fg h1 { font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-3xl)); line-height: var(--line-height-tight); margin-bottom: 8px; }
 .fg-hero-lead { font-size: var(--font-size-md); max-width: 40em; }
-.fg-hero-lead b { color: var(--text-accent); }
-.fg-alert { margin-top: 20px; max-width: 46em; background: var(--bg-card); border-left: 4px solid var(--accent-danger); border-radius: var(--radius-md); padding: 12px 16px; font-size: var(--font-size-sm); color: var(--text-main); }
+.fg-note { margin-top: 12px; max-width: 46em; font-size: var(--font-size-sm); color: var(--text-sub); }
 
-/* 左右兩欄：左邊樹狀圖（捲動時固定），右邊對應品項 */
+/* 左右兩欄：左邊樹狀圖與洽詢，右邊對應品項 */
 .fg-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start; padding-block: 24px 56px; }
-.fg-side { position: sticky; top: calc(var(--header-height) + 52px); }
+.fg-side { display: grid; gap: 20px; }
 .fg-panels { display: grid; gap: 28px; }
 
 /* 人字型樹狀圖（SVG，座標由產生器算好；這裡只管顏色與字） */
 .fg-tree { background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 18px 14px 20px; box-shadow: var(--shadow-card); }
-.fg-tree-hint { font-size: var(--font-size-sm); color: var(--text-sub); margin-bottom: 14px; text-align: center; }
 .fg-tree-svg { display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; font-family: var(--font-primary); overflow: visible; }
 .fg-tree-svg text { text-anchor: middle; font-size: 16px; font-weight: var(--font-weight-bold); fill: var(--text-main); }
 .fg-t-line { fill: none; stroke: var(--line-border); stroke-width: 2.5; stroke-linecap: round; }
@@ -44,9 +41,8 @@
 
 /* 右欄面板 */
 .fg-panel { border: 1px solid var(--line-border); border-top: 4px solid var(--accent); background: var(--bg-card); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 28px); scroll-margin-top: calc(var(--header-height) + 52px); }
-.fg-panel-title { font-size: clamp(var(--font-size-lg), 2.2vw, var(--font-size-xl)); line-height: var(--line-height-tight); margin-bottom: 8px; }
-.fg-panel-lead { max-width: 46em; margin-bottom: 8px; }
-.fg-sub { font-size: var(--font-size-md); margin: 24px 0 12px; padding-left: 10px; border-left: 4px solid var(--accent); line-height: var(--line-height-tight); }
+.fg-panel > .fg-sub:first-child { margin-top: 0; }
+.fg-sub { font-size: var(--font-size-md); margin: 28px 0 12px; padding-left: 10px; border-left: 4px solid var(--accent); line-height: var(--line-height-tight); }
 
 .fg-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
 .fg-card { background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
@@ -66,14 +62,14 @@
 .fg-tips b { display: block; font-size: var(--font-size-md); margin-bottom: 4px; }
 .fg [hidden] { display: none; }
 
-/* 洽詢 */
-.fg-cta { padding: 0 0 48px; }
-.fg-cta .fg-container { border-top: 1px solid var(--line-divider); padding-top: 32px; }
-.fg-cta h2 { font-size: var(--font-size-xl); margin-bottom: 8px; }
-.fg-cta p { max-width: 46em; }
+/* 洽詢：放在左欄樹狀圖下方 */
+.fg-cta { border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 18px 18px 20px; }
+.fg-cta h2 { font-size: var(--font-size-lg); margin-bottom: 8px; line-height: var(--line-height-tight); }
+.fg-cta p { font-size: var(--font-size-sm); }
 .fg-cta p a { color: var(--text-accent); font-weight: var(--font-weight-bold); }
-.fg-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.fg-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-weight: var(--font-weight-bold); text-decoration: none; border: 1px solid transparent; }
+.fg-cta-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.fg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-weight: var(--font-weight-bold); text-decoration: none; border: 1px solid transparent; }
+.fg-btn:first-child { grid-column: 1 / -1; }
 .fg-btn:hover { filter: var(--hover-darken); }
 .fg-btn-line { background: var(--brand-line); }
 .fg-btn-ghost { background: var(--bg-card); color: var(--text-accent); border-color: var(--line-border); }

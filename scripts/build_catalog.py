@@ -15,7 +15,7 @@ build_catalog.py
   articles/index.html           文章列表（讀 content/articles/*.md，新的在前）
   articles/<slug>/index.html    文章頁
   subsidy/guide/index.html      民眾版長照輔具補助指南
-  fall-guide/index.html         跌倒後輔具挑選指南（三個問題帶到輔具與居家改善）
+  assistive-guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
   sitemap.xml                   首頁 + 分類 + 品牌 + 商品頁 + 文章
 
 用法：
@@ -825,7 +825,7 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
         <h4>更多資訊</h4>
         <ul>
           <li><a href="/subsidy/guide/">長照輔具補助指南</a></li>
-          <li><a href="/fall-guide/">跌倒後怎麼挑輔具</a></li>
+          <li><a href="/assistive-guide/">輔具挑選指南</a></li>
           <li><a href="/articles/">{ARTICLES_TITLE}</a></li>
           <li><a href="/about/">關於我們</a></li>
         </ul>
@@ -2975,27 +2975,27 @@ def build_subsidy_guide_page():
     out.write_text(html_out, encoding="utf-8")
 
 
-# ── 跌倒後輔具挑選指南（/fall-guide/）─────────────────────────
+# ── 輔具挑選指南（/assistive-guide/）─────────────────────────
 #
-# 從三個問題（能不能站→能不能走→能不能走遠）的樹狀圖，帶到對應的輔具與居家改善。
-# 文字與品項清單都在下方 FALL_GUIDE_RESULTS；樣式在 assets/css/fall-guide.css，
-# 版面是左欄樹狀圖、右欄對應品項；切換在 assets/js/fall-guide.js（沒有 JS 時右欄全部結果依序顯示）。
+# 從三個問題（能不能站→能不能走→能不能走遠）的人字型樹狀圖，帶到對應的輔具與居家改善。
+# 文字與品項清單都在下方 AID_GUIDE_RESULTS；樣式在 assets/css/assistive-guide.css，
+# 版面是左欄樹狀圖（下方接洽詢區塊）、右欄對應品項；切換在 assets/js/assistive-guide.js（沒有 JS 時右欄全部結果依序顯示）。
 # 照片：assets/images/subsidy-guide/、products/ 是店內既有圖；
-# assets/images/fall-guide/ 是 Pixabay 授權圖，來源見同資料夾 README.md。
+# assets/images/assistive-guide/ 是 Pixabay 授權圖，來源見同資料夾 README.md。
 
-FALL_GUIDE_TITLE = "家人跌倒後，該準備哪些輔具？"
+AID_GUIDE_TITLE = "輔具挑選指南"                    # 頁面大標、麵包屑、頁尾連結
+AID_GUIDE_QUERY = "要怎麼挑選最適合的輔具"          # 民眾搜尋用的問句：放在 <title>、描述與結構化資料
+AID_GUIDE_SUBTITLE = "回答三個問題，幫你找到最適合的輔具"
+AID_GUIDE_NOTE = "本指南整理自東光店員深耕長照領域多年的經驗；每個人的狀況不同，更詳細的需求建議直接詢問我們。"
 
 # 每個品項：(名稱, 照片, 說明, 主分類, 子分類, 可租借)
-# 子分類有上架商品時連到子分類頁，否則連主分類頁（見 fall_guide_link()）
-FALL_GUIDE_RESULTS = [
+# 子分類有上架商品時連到子分類頁，否則連主分類頁（見 aid_guide_link()）
+AID_GUIDE_RESULTS = [
     {
         "id": "no-stand",
-        "title": "先顧好「躺」與「移位」",
-        "lead": "需要別人扶、或大部分時間躺在床上。重點是讓照顧者好施力，"
-                "減少從床上、椅子上再摔下來的機會。",
         "aids": [
             ("電動照護床", "assets/images/subsidy-guide/bed.webp",
-             "床頭、床腳和高度都能用遙控調，扶起身、換尿布、餵食都省力，兩側有床欄防跌落。",
+             "床頭、床腳和高度都能用遙控調，扶起身、換尿布、餵食都省力，兩側有床欄。",
              "臥床照護", "電動照護床", True),
             ("氣墊床", "assets/images/subsidy-guide/mattress.webp",
              "長時間躺床容易壓瘡，氣墊會輪流充氣分散壓力，鋪在床墊上就能用。",
@@ -3011,7 +3011,7 @@ FALL_GUIDE_RESULTS = [
              "衛浴與居家安全", "便盆椅", True),
         ],
         "home": [
-            ("移除門檻、架斜坡", "assets/images/fall-guide/ramp.webp",
+            ("移除門檻、架斜坡", "assets/images/assistive-guide/ramp.webp",
              "房間、浴室、大門的門檻是輪椅和便盆椅最大的阻礙，可以拆除、墊平或加斜坡板。"),
             ("騰出床邊與通道空間", "assets/images/subsidy-guide/s-bed.webp",
              "床的兩側留出照顧者站立和輪椅迴轉的空間，常走的路線不要堆雜物、電線。"),
@@ -3019,9 +3019,6 @@ FALL_GUIDE_RESULTS = [
     },
     {
         "id": "no-walk",
-        "title": "重點是「站穩」與「坐下」",
-        "lead": "扶著東西可以站，但走沒幾步就不穩。讓起身、坐下時有地方撐，"
-                "移動交給輪椅，如廁和洗澡都改成坐著。",
         "aids": [
             ("起身扶手", "assets/images/subsidy-guide/rail.webp",
              "夾在床墊下，從床上坐起、站起來時手有地方撐，也能當床邊護欄。",
@@ -3033,7 +3030,7 @@ FALL_GUIDE_RESULTS = [
              "移動主要靠輪椅；站得起來的人可以自己從輪椅轉到馬桶、椅子。",
              "行動輔具", "輪椅", True),
             ("便盆椅", "assets/images/subsidy-guide/commode.webp",
-             "放床邊，半夜不用摸黑走去廁所，是最常見的跌倒時機。",
+             "放床邊，半夜不用摸黑走去廁所。",
              "衛浴與居家安全", "便盆椅", True),
             ("洗澡椅", "assets/images/subsidy-guide/stool.webp",
              "坐著洗澡，避免在濕滑的浴室裡久站。",
@@ -3042,15 +3039,12 @@ FALL_GUIDE_RESULTS = [
         "home": [
             ("馬桶、浴室加裝扶手", "assets/images/subsidy-guide/s-bath.webp",
              "馬桶旁、淋浴區裝牢固的扶手，坐下和站起時有地方抓；毛巾架、門把不能代替扶手。"),
-            ("移除門檻、架斜坡", "assets/images/fall-guide/ramp.webp",
+            ("移除門檻、架斜坡", "assets/images/assistive-guide/ramp.webp",
              "讓輪椅能順利進出房間、浴室和大門。"),
         ],
     },
     {
         "id": "no-far",
-        "title": "重點是「省力」與「隨時能休息」",
-        "lead": "在家可以慢慢走，但出門走一段就累、會晃。依平衡狀況挑步行輔具，"
-                "遠一點的路程準備輕便輪椅備用。",
         "aids": [
             ("四腳拐", "assets/images/subsidy-guide/cane.webp",
              "比單腳拐杖穩，適合一手需要扶、平衡稍差的人；拿在健側（比較有力的那一手）。",
@@ -3063,31 +3057,30 @@ FALL_GUIDE_RESULTS = [
              "行動輔具", "輪椅", True),
         ],
         "home": [
-            ("樓梯、走道加扶手", "assets/images/fall-guide/stair-rail.webp",
+            ("樓梯、走道加扶手", "assets/images/assistive-guide/stair-rail.webp",
              "樓梯兩側和常走的走道裝連續扶手，走累時隨時有地方扶。"),
             ("浴室扶手與防滑", "assets/images/subsidy-guide/s-bath.webp",
-             "浴室是家裡最容易滑倒的地方，加裝扶手、鋪防滑墊或做地面防滑處理。"),
+             "加裝扶手、鋪防滑墊或做地面防滑處理。"),
         ],
     },
 ]
 
-# 三題都回答「能」：不需要行動輔具，改列預防再次跌倒的居家重點
-FALL_GUIDE_OK = [
-    ("找出跌倒原因", "頭暈、血壓、視力、藥物副作用都可能讓人跌倒，回診時告訴醫師這次跌倒的經過。"),
+# 三題都回答「能」：不需要行動輔具，改列居家安全重點
+AID_GUIDE_OK = [
     ("地面保持乾燥、不堆雜物", "浴室鋪防滑墊，走道上的電線、地毯邊角、雜物收好。"),
     ("夜間留一盞燈", "床邊到廁所的路線裝小夜燈或感應燈，起夜時看得清楚。"),
     ("穿合腳、防滑的鞋", "不穿拖鞋或太鬆的鞋走動，鞋底要有止滑紋路。"),
 ]
 
 
-def fall_guide_link(cat, sub):
+def aid_guide_link(cat, sub):
     if sub in NAV_SUBS.get(cat, []):
         return url_path(f"category/{cat}/{sub}/")
     return url_path(f"category/{cat}/")
 
 
-def build_fall_guide_page():
-    bc = [("首頁", "/"), ("跌倒後怎麼挑輔具", None)]
+def build_aid_guide_page():
+    bc = [("首頁", "/"), (AID_GUIDE_TITLE, None)]
 
     def card(name, img, desc, link=None, rentable=False):
         badge = ('<a class="fg-card-badge" href="/rental/">可租借</a>' if rentable else "")
@@ -3103,13 +3096,11 @@ def build_fall_guide_page():
 
     # 右欄：每個結果一個面板
     panels = []
-    for r in FALL_GUIDE_RESULTS:
-        aids = "\n".join(card(n, img, d, fall_guide_link(c, s), rent)
+    for r in AID_GUIDE_RESULTS:
+        aids = "\n".join(card(n, img, d, aid_guide_link(c, s), rent)
                          for n, img, d, c, s, rent in r["aids"])
         home = "\n".join(card(n, img, d) for n, img, d in r["home"])
         panels.append(f"""        <section class="fg-panel" id="{r['id']}" data-fg-panel>
-          <h2 class="fg-panel-title">{esc(r['title'])}</h2>
-          <p class="fg-panel-lead">{esc(r['lead'])}</p>
           <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards">
 {aids}
@@ -3119,10 +3110,9 @@ def build_fall_guide_page():
 {home}
           </ul>
         </section>""")
-    ok_items = "\n".join(f"            <li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in FALL_GUIDE_OK)
+    ok_items = "\n".join(f"            <li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in AID_GUIDE_OK)
     panels.append(f"""        <section class="fg-panel" id="ok" data-fg-panel>
-          <h2 class="fg-panel-title">先預防再跌一次</h2>
-          <p class="fg-panel-lead">目前不需要行動輔具。不過跌倒過的人再跌的機會比較高，家裡可以先做好這幾件事：</p>
+          <h3 class="fg-sub">居家安全重點</h3>
           <ul class="fg-tips">
 {ok_items}
           </ul>
@@ -3132,12 +3122,12 @@ def build_fall_guide_page():
     # 「不能」就是結果（可點），「能」往下接下一題；第 3 題的「能」也是結果。
     # 座標：第 i 題的中心 x = 100 + 70i、頂端 y = 176i；兩個答案在題目頂端下方 112px、左右各 70px。
     all_ids = "no-stand no-walk no-far ok"
-    questions = [("家人跌倒了，", "還能不能站？"), ("站起來之後，", "還能不能走？"), ("能走的話，", "能不能走遠？")]
+    questions = ["還能不能站？", "還能不能走？", "能不能走遠？"]
     no_ids = ["no-stand", "no-walk", "no-far"]
     yes_on = ["no-walk no-far ok", "no-far ok", "ok"]   # 走「能」這一支時要亮起的結果
     q_on = [all_ids, "no-walk no-far ok", "no-far ok"]
     parts = []
-    for i, (l1, l2) in enumerate(questions):
+    for i, q in enumerate(questions):
         cx, y = 100 + 70 * i, 176 * i
         py = y + 112   # 答案的頂端
         lx, rx = cx - 70, cx + 70
@@ -3149,7 +3139,7 @@ def build_fall_guide_page():
         parts.append(
             f'<g class="fg-t-q" data-on="{q_on[i]}">'
             f'<rect x="{cx - 62}" y="{y}" width="124" height="52" rx="10"/>'
-            f'<text x="{cx}" y="{y + 22}">{esc(l1)}</text><text x="{cx}" y="{y + 42}">{esc(l2)}</text>'
+            f'<text x="{cx}" y="{y + 32}">{esc(q)}</text>'
             f'<circle cx="{cx - 62}" cy="{y}" r="11"/><text class="fg-t-num" x="{cx - 62}" y="{y + 5}">{i + 1}</text></g>')
 
         def leaf(x, rid, label, w):
@@ -3163,8 +3153,7 @@ def build_fall_guide_page():
         else:
             parts.append(leaf(rx, "ok", "能", 56))
     tree = f"""        <nav class="fg-tree" aria-label="判斷流程">
-          <p class="fg-tree-hint">從上往下回答，點選「不能」看適合的輔具</p>
-          <svg class="fg-tree-svg" viewBox="-4 -14 348 516" role="group" aria-label="跌倒後判斷樹狀圖">
+          <svg class="fg-tree-svg" viewBox="-4 -14 348 516" role="group" aria-label="輔具挑選樹狀圖">
             {''.join(parts)}
           </svg>
         </nav>"""
@@ -3173,22 +3162,15 @@ def build_fall_guide_page():
   <section class="fg-hero">
     <div class="fg-container">
       {breadcrumb(bc)}
-      <p class="fg-eyebrow">輔具挑選・從問題開始</p>
-      <h1>{esc(FALL_GUIDE_TITLE)}</h1>
-      <p class="fg-hero-lead">順著樹狀圖回答三個問題：<b>還能不能站</b>、<b>能不能走</b>、<b>能不能走遠</b>，點選家人的狀況，就會列出現在適合的輔具和家裡可以先改善的地方。</p>
-      <p class="fg-alert">跌倒後如果撞到頭、劇烈疼痛、手腳無力或意識不清，請先就醫。以下是一般挑選方向，實際需求建議請醫師、治療師或長照輔具評估人員評估。</p>
+      <h1>{esc(AID_GUIDE_TITLE)}</h1>
+      <p class="fg-hero-lead">{esc(AID_GUIDE_SUBTITLE)}</p>
+      <p class="fg-note">{esc(AID_GUIDE_NOTE)}</p>
     </div>
   </section>
   <div class="fg-container fg-layout" data-fg>
     <aside class="fg-side">
 {tree}
-    </aside>
-    <div class="fg-panels">
-{chr(10).join(panels)}
-    </div>
-  </div>
-  <section class="fg-cta">
-    <div class="fg-container">
+      <section class="fg-cta">
       <h2>不確定哪一種適合？</h2>
       <p>歡迎帶家人到門市試坐、試用，或先打電話、傳 LINE 描述狀況。輪椅、電動床、助行器等也可以先租再決定。符合長照資格的家庭，購買或租賃前記得先申請<a href="/subsidy/guide/">長照輔具補助</a>，核定後再買。</p>
       <div class="fg-cta-btns">
@@ -3196,37 +3178,42 @@ def build_fall_guide_page():
         <a class="fg-btn fg-btn-line" href="https://line.me/ti/p/~{PHONE_TEL}" target="_blank" rel="noopener">LINE 詢問</a>
         <a class="fg-btn fg-btn-ghost" href="/rental/">看租借品項</a>
       </div>
+      </section>
+    </aside>
+    <div class="fg-panels">
+{chr(10).join(panels)}
     </div>
-  </section>
+  </div>
 </div>"""
 
     html_out = render_page(
-        title=f"家人跌倒後怎麼挑輔具？三個問題找到適合的輔具與居家改善 — {SITE_NAME}",
-        description="家人跌倒後還能不能站、能不能走、能不能走遠？依行動能力找出適合的電動床、輪椅、助行器、拐杖、便盆椅，"
+        title=f"{AID_GUIDE_QUERY}？{AID_GUIDE_TITLE}｜{AID_GUIDE_SUBTITLE} — {SITE_NAME}",
+        description=f"{AID_GUIDE_QUERY}？還能不能站、能不能走、能不能走遠，依行動能力找出適合的電動床、輪椅、助行器、拐杖、便盆椅，"
                     "以及扶手、斜坡等居家無障礙改善。台南東光醫療器材可租可買，歡迎到店試用。",
-        path="fall-guide/",
+        path="assistive-guide/",
         og_type="website",
         og_image=f"{BASE_URL}/assets/images/subsidy-guide/s-walk.webp",
         jsonld={"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "name": FALL_GUIDE_TITLE,
-             "url": BASE_URL + "/fall-guide/", "inLanguage": "zh-Hant"},
+            {"@type": "WebPage", "name": AID_GUIDE_TITLE, "alternateName": AID_GUIDE_QUERY,
+             "description": AID_GUIDE_SUBTITLE,
+             "url": BASE_URL + "/assistive-guide/", "inLanguage": "zh-Hant"},
             breadcrumb_jsonld(bc),
         ]},
         main_html=main,
-        active_url="/fall-guide/",
-        extra_css='<link rel="stylesheet" href="/assets/css/fall-guide.css?v='
-                  + _content_hash(["assets/css/fall-guide.css"]) + '">',
-        extra_js='  <script src="/assets/js/fall-guide.js?v='
-                 + _content_hash(["assets/js/fall-guide.js"]) + '" defer></script>\n',
+        active_url="/assistive-guide/",
+        extra_css='<link rel="stylesheet" href="/assets/css/assistive-guide.css?v='
+                  + _content_hash(["assets/css/assistive-guide.css"]) + '">',
+        extra_js='  <script src="/assets/js/assistive-guide.js?v='
+                 + _content_hash(["assets/js/assistive-guide.js"]) + '" defer></script>\n',
     )
-    out = ROOT / "fall-guide" / "index.html"
+    out = ROOT / "assistive-guide" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_out, encoding="utf-8")
 
 
 def build_sitemap(products, brand_slugs=(), articles=()):
     today = date.today().isoformat()
-    paths = ["", "category/", "rental/", "about/", "subsidy/", "subsidy/guide/", "fall-guide/", "articles/"]
+    paths = ["", "category/", "rental/", "about/", "subsidy/", "subsidy/guide/", "assistive-guide/", "articles/"]
     paths += [f"category/{c}/" for c in CATEGORY_NAMES]
     paths += [f"category/{c}/{sub}/"
               for c in CATEGORY_NAMES for sub in NAV_SUBS.get(c, [])]
@@ -3380,7 +3367,7 @@ def main():
 
     # 重建產出目錄（皆為純產生內容，可安全清除）
     for d in ("catalog", "category", "product", "rental", "brand", "subsidy",
-              "articles", "fall-guide"):
+              "articles", "assistive-guide"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
 
     build_home_page(products)
@@ -3391,7 +3378,7 @@ def main():
     build_rental_page(products)
     build_subsidy_page()
     build_subsidy_guide_page()
-    build_fall_guide_page()
+    build_aid_guide_page()
     brand_slugs = build_brand_pages(products, brands)
     build_product_pages(products)
     build_articles_page(articles)
