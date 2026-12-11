@@ -1,4 +1,4 @@
-/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側面板（預設顯示總共要付多少；點單子上的格子只顯示那一格的說明：身分、組別額度罐、品項上限、期限）、常見自付情況。
+/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側面板（預設顯示總共要付多少；點單子上的格子只顯示那一格的說明：身分、組別額度罐、品項上限、期限）。
    頁面 HTML 在 scripts/templates/subsidy-guide-calculate.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
@@ -138,17 +138,5 @@ function calc(){
     :'在期限內買好、交貨，店家才能幫你請款。單子快到期還沒決定買哪一款，先跟店家或個管師說。';
 }
 setPriceRange();calc();showPane('S');
-
-/* ---------- traps ---------- */
-const no='<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="var(--accent-danger)"/><path d="M19 19l18 18M37 19L19 37" stroke="var(--text-on-color)" stroke-width="6" stroke-linecap="round"/></svg>';
-const T=[
- ['價錢超過補助上限','超過的部分自己付。買之前先問清楚上限。'],
- ['3 年額度用完了','超過的部分自己付，要等 3 年後才補滿。'],
- ['買了核定單上沒有的','只有核定單上的項目能補助。'],
- ['過了有效期限才買','要在期限內買好，過期可能不能請款。'],
- ['身障補助已經領過同類','不能換名字、換款式重複申請。']
-];
-$('trapList').innerHTML=T.map(t=>`<button class="trap" aria-expanded="false">${no}<span><b>${t[0]}</b><span class="tap">點看怎麼辦</span><span class="a">${t[1]}</span></span></button>`).join('');
-$('trapList').onclick=e=>{const b=e.target.closest('.trap');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.querySelector('.tap').style.display=o?'':'none'};
 
 }

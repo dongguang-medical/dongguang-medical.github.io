@@ -26,10 +26,9 @@
 }
 .lt button{font:inherit;cursor:pointer}
 .lt .lead{font-size:var(--font-size-md)}
-.lt .facts svg,.lt .warn svg,.lt .trap svg{flex-shrink:0}
+.lt .facts svg,.lt .warn svg{flex-shrink:0}
 /* 官網 .aid-guide svg 固定 26px，這裡的插圖要自己決定大小 */
 .lt .jar{width:380px;max-width:100%;height:auto}
-.lt .traps{grid-template-columns:repeat(auto-fit,minmax(17em,1fr))}
 .lt .tag{justify-self:start}
 .lt .warnb{padding-block:8px}
 .lt .lead{color:var(--text-sub);margin:0 0 24px;font-size:var(--font-size-md)}
@@ -123,14 +122,6 @@
 .lt .rows{list-style:none;margin:12px 0 0;padding:0}
 .lt .rows li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-border)}
 .lt .rows li span:last-child{font-weight:700;white-space:nowrap}
-.lt .traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:14px}
-.lt .trap{text-align:start;border:1px solid var(--line-border);background:var(--bg-card);color:var(--text-main);border-radius:var(--radius-lg);padding:18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;min-height:120px}
-.lt .trap svg{width:56px;height:56px}
-.lt .trap b{font-size:var(--font-size-lg);display:block;line-height:1.35}
-.lt .trap .a{display:none;color:var(--text-sub);font-size:var(--font-size-md);margin-top:6px}
-.lt .trap[aria-expanded=true]{border-color:var(--accent)}
-.lt .trap[aria-expanded=true] .a{display:block}
-.lt .tap{font-size:var(--font-size-base);color:var(--text-accent);font-weight:700}
 .lt .search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .lt .search input{flex:1 1 14em;min-height:56px;font:inherit;font-size:var(--font-size-md);border:1px solid var(--line-border);border-radius:var(--radius-lg);padding:8px 16px;background:var(--bg-card);color:var(--text-main)}
 .lt .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px}

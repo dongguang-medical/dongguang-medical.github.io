@@ -16,7 +16,7 @@ build_catalog.py
   articles/<slug>/index.html    文章頁
   subsidy/guide/index.html      民眾版長照補助指南（總覽，三張小卡連到下面兩頁與輔具挑選指南）
   subsidy/guide/apply/index.html  長照補助指南：申請資格與流程
-  subsidy/guide/calculate/index.html  長照補助指南：金額與計算（三件事、可選的核定單與試算、常見自付情況、兩樣一起買的範例）
+  subsidy/guide/calculate/index.html  長照補助指南：金額與計算（三件事、可選的核定單與試算、兩樣一起買的範例）
   assistive-guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
   about/index.html              關於我們
 
