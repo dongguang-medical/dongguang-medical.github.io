@@ -3021,7 +3021,7 @@ AID_GUIDE_NAME = "輔具挑選指南"                     # 小標、麵包屑�
 AID_GUIDE_TITLE = "要怎麼挑選適合的輔具？"                  # 大標
 AID_GUIDE_QUERY = "要怎麼挑選最適合的輔具"          # 民眾搜尋用的問句：放在 <title>、描述與結構化資料
 AID_GUIDE_SUBTITLE = "回答三個問題，幫你找到最適合的輔具"  # 說明
-AID_GUIDE_NOTE = "本指南整理自東光店員多年長照經驗，僅供參考，詳細需求歡迎直接詢問。"
+AID_GUIDE_NOTE = "本指南整理自東光店員多年長照經驗，僅供參考。"
 
 # 每個品項：(名稱, 照片, 說明, 主分類, 子分類, 可租借)
 # 子分類有上架商品時連到子分類頁，否則連主分類頁（見 aid_guide_link()）
@@ -3149,7 +3149,6 @@ def build_aid_guide_page():
           <ul class="fg-cards fg-cards-home">
 {home}
           </ul>
-          <p class="page-note fg-panel-note">{esc(AID_GUIDE_NOTE)}</p>
         </section>""")
     ok_items = "\n".join(f"            <li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in AID_GUIDE_OK)
     ok_aids = "\n".join(card(n, img, d, aid_guide_link(c, s), rent)
@@ -3163,7 +3162,6 @@ def build_aid_guide_page():
           <ul class="fg-tips">
 {ok_items}
           </ul>
-          <p class="page-note fg-panel-note">{esc(AID_GUIDE_NOTE)}</p>
         </section>""")
 
     # 左欄：人字型樹狀圖（SVG）。每一題往下分成左「不能」、右「能」，
@@ -3211,6 +3209,7 @@ def build_aid_guide_page():
         "breadcrumb": breadcrumb(bc),
         "name": esc(AID_GUIDE_NAME),
         "title": esc(AID_GUIDE_TITLE),
+        "note": esc(AID_GUIDE_NOTE),
         "lead": esc(AID_GUIDE_SUBTITLE),
         "tree": tree,
         "panels": "\n".join(panels),
