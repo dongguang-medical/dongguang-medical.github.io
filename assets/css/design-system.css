@@ -244,7 +244,7 @@ a:focus-visible {
   color: var(--text-accent);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-tight);
+  line-height: var(--line-height-base);
   letter-spacing: .02em;
   margin-bottom: 14px;
 }
