@@ -13,11 +13,10 @@
 .dg-hero-photo img { position: absolute; width: max(1572.5px, 100%); min-width: 0; max-width: none; height: auto; top: 252.92564px; left: var(--hero-focus-x); transform: translate(calc(-1 * var(--hero-focus-x)), -68.0939227%); }
 .dg-hero-inner { width: calc(100% - 32px); max-width: var(--content-max-width); margin: auto; height: 100%; min-height: 0; display: flex; align-items: flex-start; padding: 25px 0; }
 .dg-hero-copy { width: 100%; }
-.dg-hero-eyebrow, .dg-hero h1, .dg-hero-sub { max-width: 48%; }
+.dg-hero .page-eyebrow, .dg-hero .page-title, .dg-hero-sub { max-width: 48%; }
 .dg-hero-sub span { display: inline-block; }
-.dg-hero-eyebrow { color: var(--text-accent); font-size: var(--font-size-base); font-weight: 500; letter-spacing: .02em; margin-bottom: 14px; border-left: 3px solid var(--accent); padding-left: 12px; }
-.dg-hero h1 { font-family: 'Dongguang Hero', var(--font-heading); font-synthesis: none; color: var(--text-main); font-size: 32px; line-height: 1.45; letter-spacing: .03em; margin-bottom: 12px; font-weight: var(--font-weight-bold); }
-.dg-hero-sub { color: var(--text-sub); font-size: var(--font-size-base); line-height: 1.85; }
+/* 小標、大標、說明的外觀用全站 .page-eyebrow / .page-title / .page-lead；首頁大標改用預載的子集字型（同為霞鶩文楷） */
+.dg-hero .page-title { font-family: 'Dongguang Hero', var(--font-display); font-synthesis: none; }
 .dg-hero .dg-hero-search { width: 100%; max-width: min(480px, 48%); margin: 26px 0 0; }
 .dg-hero-search input { min-height: 52px; font-size: var(--font-size-base); padding-right: 88px; }
 /* 搜尋鈕採實心橘底白字；位置沿用主圖文字下方。 */
@@ -118,9 +117,9 @@
   /* Align the window-shadow axis (50% of the photo) to the right of copy.
      Original mobile image scale; wall edge anchored to the mobile search center. */
   .dg-hero-photo img { width: max(1200px, 100%); min-width: 0; height: auto; top: 237.1px; left: 80%; transform: translate(-50%, -68.0939227%); }
-  .dg-hero-eyebrow { max-width: 100%; }
-  .dg-hero h1 { max-width: 232px; font-size: 28px; }
-  .dg-hero-sub { max-width: 232px; font-size: 14px; white-space: nowrap; }
+  .dg-hero .page-eyebrow { max-width: 100%; }
+  .dg-hero .page-title { max-width: 232px; }
+  .dg-hero-sub { max-width: 232px; }
   .dg-hero .dg-hero-search { position: relative; left: auto; right: auto; bottom: auto; width: 100%; max-width: none; margin: 26px 0 0; }
   .dg-hero-search input { min-height: 50px; padding-left: 38px; padding-right: 76px; }
   .dg-hero-search button { top: 3px; bottom: 3px; right: 3px; min-width: 64px; padding: 0 10px; }

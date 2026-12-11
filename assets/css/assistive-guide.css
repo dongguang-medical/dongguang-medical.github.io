@@ -4,12 +4,9 @@
 .fg-container { max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
 .fg a:focus-visible, .fg button:focus-visible { outline: 3px solid var(--line-focus); outline-offset: 3px; }
 
-/* 頁首區 */
+/* 頁首區：小標、大標、說明用全站 .page-eyebrow / .page-title / .page-lead */
 .fg-hero { padding: 24px 0 8px; }
 .fg-hero .cat-breadcrumb { color: var(--text-sub); margin-bottom: 24px; }
-.fg h1 { font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-3xl)); line-height: var(--line-height-tight); margin-bottom: 8px; }
-.fg-hero-lead { font-size: var(--font-size-md); max-width: 40em; }
-.fg-note { margin-top: 12px; max-width: 46em; font-size: var(--font-size-sm); color: var(--text-sub); }
 
 /* 左右兩欄：左邊樹狀圖與洽詢，右邊對應品項 */
 .fg-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start; padding-block: 24px 56px; }
@@ -59,6 +56,7 @@
 
 .fg-tips { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .fg-tips li { background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 14px 16px; font-size: var(--font-size-sm); }
+.fg-panel-note { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line-divider); }
 .fg-tips b { display: block; font-size: var(--font-size-md); margin-bottom: 4px; }
 .fg [hidden] { display: none; }
 
