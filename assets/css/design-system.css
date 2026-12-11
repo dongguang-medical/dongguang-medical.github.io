@@ -231,6 +231,7 @@ a:focus-visible {
 
 /* =====================================================
    頁首標題組：小標／大標／說明／備註（全站統一，命名見 CLAUDE.md）
+   外觀一律以首頁主視覺為準：要改就改這裡，首頁和其他頁會一起變。
    小標 .page-eyebrow：大標上方的橘色短字，左邊一條橘線
    大標 .page-title  ：頁面最主要的大字（通常是 h1），霞鶩文楷
    說明 .page-lead   ：大標下方的一句簡單說明
@@ -238,11 +239,11 @@ a:focus-visible {
    用了大標的頁面要在 <head> 載入 LXGW WenKai TC（首頁改用 assets/fonts 的子集字型）。
    ===================================================== */
 .page-eyebrow {
-  border-left: 4px solid var(--accent);
+  border-left: 3px solid var(--accent);
   padding-left: 12px;
   color: var(--text-accent);
   font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
   letter-spacing: .02em;
   margin-bottom: 14px;
@@ -251,16 +252,16 @@ a:focus-visible {
 .page-title {
   font-family: var(--font-display);
   font-weight: var(--font-weight-bold);
-  font-size: clamp(var(--font-size-xl), 4vw, var(--font-size-3xl));
-  line-height: 1.35;
-  letter-spacing: .02em;
+  font-size: var(--font-size-2xl);
+  line-height: 1.45;
+  letter-spacing: .03em;
   color: var(--text-main);
   margin-bottom: 12px;
 }
 
 .page-lead {
-  font-size: var(--font-size-md);
-  line-height: 1.8;
+  font-size: var(--font-size-base);
+  line-height: 1.85;
   color: var(--text-sub);
 }
 
@@ -270,8 +271,9 @@ a:focus-visible {
   color: var(--text-sub);
 }
 
-@media (max-width: 700px) {
-  .page-lead { font-size: var(--font-size-base); }
+@media (max-width: 600px) {
+  .page-title { font-size: var(--font-size-xl); }
+  .page-lead { font-size: var(--font-size-sm); }
 }
 
 /* =====================================================
