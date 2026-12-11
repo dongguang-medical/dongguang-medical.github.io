@@ -231,22 +231,31 @@ a:focus-visible {
 
 /* =====================================================
    頁首標題組：小標／大標／說明／備註（全站統一，命名見 CLAUDE.md）
-   外觀一律以首頁主視覺為準：要改就改這裡，首頁和其他頁會一起變。
-   小標 .page-eyebrow：大標上方的橘色短字，左邊一條橘線
+   外觀以首頁主視覺為準（小標例外，沿用關於我們的樣式）：要改就改這裡，首頁和其他頁會一起變。
+   小標 .page-eyebrow：大標上方的橘色粗體短字，左邊一條固定高度的橘色短條
    大標 .page-title  ：頁面最主要的大字（通常是 h1），霞鶩文楷
    說明 .page-lead   ：大標下方的一句簡單說明
    備註 .page-note   ：補充提醒的小字（例如資料來源、建議洽詢）
    用了大標的頁面要在 <head> 載入 LXGW WenKai TC（首頁改用 assets/fonts 的子集字型）。
    ===================================================== */
 .page-eyebrow {
-  border-left: 3px solid var(--accent);
-  padding-left: 12px;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
   color: var(--text-accent);
   font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-base);
-  letter-spacing: .02em;
   margin-bottom: 14px;
+}
+/* 小標左邊的橘色短條：固定 4×18px，和文字垂直置中（樣式沿用關於我們） */
+.page-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 18px;
+  background: var(--accent);
 }
 
 .page-title {
