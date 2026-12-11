@@ -269,8 +269,8 @@
 .lt .paper .sk i{font-style:normal;flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--text-on-color);display:grid;place-items:center;font-weight:700}
 .lt .paper .srow.on .sk{color:var(--text-main)}
 .lt .paper select{min-height:48px;font-weight:700;padding:6px 10px}
-.lt .slipin{margin-top:16px}
-.lt .slipin .field:last-child{margin-bottom:0}
+
+
 .lt .slipwrap{align-items:start}
 .lt #sexp{position:sticky;top:16px}
 .lt .vsum{font-size:var(--font-size-lg);font-weight:700;margin:14px 0 0;padding-bottom:14px;border-bottom:2px solid var(--line-border)}
@@ -306,3 +306,13 @@
 @media(max-width:480px){.lt .paper .srow{grid-template-columns:minmax(0,1fr)}}
 .lt .pane .rows li span:last-child{white-space:normal;text-align:right}
 .lt .pane .rows li span:first-child{white-space:nowrap}
+/* 單子下方「＝ 總共要付多少？」：和單子上的格子一樣可以點，選中時同樣外框 */
+.lt .sumbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;min-height:60px;padding:10px 18px;border:2px solid var(--bg-button);border-radius:var(--radius-lg);background:var(--bg-card);color:var(--text-accent);font-weight:700;font-size:var(--font-size-lg);text-align:start}
+.lt .sumbtn .eq{width:34px;height:34px;border-radius:50%;background:var(--bg-button);color:var(--text-on-color);display:grid;place-items:center;flex-shrink:0}
+.lt .sumbtn[aria-pressed=true]{background:var(--bg-button);color:var(--text-on-color)}
+.lt .sumbtn[aria-pressed=true] .eq{background:var(--bg-card);color:var(--text-accent)}
+.lt .sumbtn:hover{filter:var(--hover-darken)}
+.lt #paneS{padding-top:0}
+.lt .tosum{margin-top:18px;min-height:48px;padding:8px 18px;border-radius:var(--radius-lg);border:1px solid var(--line-border);background:var(--bg-tint);color:var(--text-accent);font-weight:700;font-size:var(--font-size-md)}
+.lt .tosum:hover{border-color:var(--accent)}
+.lt #pane0,.lt #pane1,.lt #pane2,.lt #pane3{padding-top:0}

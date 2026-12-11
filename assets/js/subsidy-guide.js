@@ -1,4 +1,4 @@
-/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側圖解（身分、組別額度罐、品項上限、期限）、常見自付情況、代碼查詢（打字時跨分類搜尋）。
+/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側面板（預設顯示總共要付多少；點單子上的格子只顯示那一格的說明：身分、組別額度罐、品項上限、期限）、常見自付情況、代碼查詢（打字時跨分類搜尋）。
    頁面 HTML 在 scripts/templates/subsidy-guide-calculate.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
@@ -69,8 +69,10 @@ const USED=[0,10000,30000];let used=0;
 $('usedOpts').innerHTML=USED.map((v,i)=>`<button class="opt" type="button" data-v="${v}" aria-pressed="${i===0}">${v?fmt(v)+' 元':'還沒用過'}</button>`).join('');
 $('usedOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;used=+b.dataset.v;press($('usedOpts'),b);calc()};
 const setPriceRange=()=>{const r=BY[$('sItem').value];const max=Math.max(2000,Math.ceil(r[2]*1.6/1000)*1000);$('price').max=max;$('price').step=max>20000?500:100;$('price').value=Math.round(r[2]*1.5/100)*100};
-let pane=0;
-const showPane=k=>{pane=k;$('paper').querySelectorAll('.srow').forEach(r=>{const on=+r.dataset.k===k;r.classList.toggle('on',on);r.querySelector('.sk').setAttribute('aria-pressed',on)});[0,1,2,3].forEach(i=>$('pane'+i).hidden=i!==k)};
+/* k＝0～3：只顯示核定單那一格的說明；k＝'S'：總共要付多少（售價、已用額度、誰付多少） */
+const showPane=k=>{$('paper').querySelectorAll('.srow').forEach(r=>{const on=+r.dataset.k===k;r.classList.toggle('on',on);r.querySelector('.sk').setAttribute('aria-pressed',on)});$('sumBtn').setAttribute('aria-pressed',k==='S');['S',0,1,2,3].forEach(i=>$('pane'+i).hidden=i!==k)};
+$('sumBtn').onclick=()=>showPane('S');
+$('sexp').addEventListener('click',e=>{if(e.target.closest('.tosum')){showPane('S');if(matchMedia('(max-width:760px)').matches)$('sexp').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('paper').addEventListener('click',e=>{const r=e.target.closest('.srow');if(r)showPane(+r.dataset.k)});
 $('paper').addEventListener('focusin',e=>{const r=e.target.closest('.srow');if(r&&e.target.tagName==='SELECT')showPane(+r.dataset.k)});
 ['sId','sGrp','sExp'].forEach(id=>$(id).onchange=calc);
@@ -107,9 +109,8 @@ function calc(){
 
   /* 1 長照身分 */
   $('p0rows').innerHTML=IDS.map(d=>`<li class="${d[2]===rate?'cur':''}"><span>${d[0]}${d[1]?'（'+d[1]+'）':''}</span><span>${d[2]?'自付 '+d[2]*10+' 成':'不用付'}</span></li>`).join('');
-  $('p0step').innerHTML=no?'這次不能補助，所以身分不影響，全部自己付。'
-    :ex?`這一項<b>免部分負擔</b>：補助範圍 <b>${fmt(covered)}</b> 元全部由政府付，不管哪一類身分都一樣。`
-    :`補助範圍 <b>${fmt(covered)}</b> 元 × ${rr?Math.round(rr*10)+' 成':'0'} ＝ 你付 <b>${fmt(me)}</b> 元，其餘 <b>${fmt(gov)}</b> 元政府付。`;
+  $('p0step').innerHTML=ex?`你選的「${r[1]}」<b>免部分負擔</b>：補助範圍內的錢全部由政府付，不管哪一類身分都一樣。`
+    :`以「${r[1]}」為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 你付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。`;
 
   /* 2 給付組別 */
   setJar(g);
@@ -118,22 +119,25 @@ function calc(){
   const before=Math.max(0,Q-used),after=before-covered;
   $('qBefore').style.width=before/Q*100+'%';$('qB').textContent=fmt(before)+' 元';
   $('qAfter').style.width=after/Q*100+'%';$('qUsed').style.width=covered/Q*100+'%';$('qA').textContent=fmt(after)+' 元';
+  $('p1step').innerHTML='每買一樣，就從額度扣掉補助範圍內的錢（政府付＋你的自付額），超過上限的部分不扣。選了組別，<b>3 年內不能換</b>。'
+    +(notG2?` 你選的「${r[1]}」<b>第二組不能用額度買</b>。`:'');
   let n=notG2?`第二組的一般輔具只能買便盆椅、沐浴椅、拐杖、助行器，<b>這一項不能用額度買</b>。`
+    :exp?'過了有效期限才買，不能請款。'
     :`這次從額度扣 <b>${fmt(covered)}</b> 元（政府付＋你的自付額），超過上限的部分不扣。`;
   if(g===2&&isF) n+=' 第二組的居家改善最多只能用 <b>2 萬</b>。';
   if(gapQ) n+=` 額度只剩 <b>${fmt(rem)}</b> 元，不夠的 <b>${fmt(gapQ)}</b> 元自己付。`;
-  $('p1step').innerHTML=n;
+  $('sNote').innerHTML=n;
 
   /* 3 核定項目 */
   const pic=PIC[r[0]]&&PIC[r[0]].startsWith('<img')?PIC[r[0]].replace('<img','<img class="th"'):'';
   $('p2item').innerHTML=`${pic}<div class="c">${r[0]}</div><h3>${r[1]}</h3><div class="p"><span>補助上限 <b>${fmt(cap)}</b></span></div>${r[4]?`<div style="color:var(--text-sub)">${r[4]} 年內不能再申請</div>`:''}${ex?'<span class="tag">免部分負擔</span>':''}${G2.includes(r[0])?'<span class="tag">兩組都能用</span>':''}`;
-  $('p2step').innerHTML=`售價 <b>${fmt(P)}</b> 元，上限 <b>${fmt(cap)}</b> 元：`+(P>cap?`超過的 <b>${fmt(P-cap)}</b> 元自己付，也不扣額度。`:'沒有超過上限。')+(notG2?' 但第二組不能用額度買這一項。':'');
+  $('p2step').innerHTML=`店家售價超過 <b>${fmt(cap)}</b> 元的部分自己付，也不扣額度。`+(notG2?' 第二組不能用額度買這一項。':'');
 
   /* 4 有效期限 */
-  $('p3step').innerHTML=exp?`過了期限才買，<b>不能請款</b>，<b>${fmt(P)}</b> 元全部自己付。要重新申請、重新核定後再買。`
+  $('p3step').innerHTML=exp?'過了期限才買，<b>不能請款</b>，全部自己付。要重新申請、重新核定後再買。'
     :'在期限內買好、交貨，店家才能幫你請款。單子快到期還沒決定買哪一款，先跟店家或個管師說。';
 }
-setPriceRange();calc();showPane(0);
+setPriceRange();calc();showPane('S');
 
 /* ---------- traps ---------- */
 const no='<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="var(--accent-danger)"/><path d="M19 19l18 18M37 19L19 37" stroke="var(--text-on-color)" stroke-width="6" stroke-linecap="round"/></svg>';
