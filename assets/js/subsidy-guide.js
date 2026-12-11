@@ -1,5 +1,5 @@
-/* 長照補助指南（/subsidy/guide/）：主頁＋三步驟切換、核定單說明、額度罐、自付試算、常見自付情況、代碼查詢。
-   頁面 HTML 在 scripts/templates/subsidy-guide.html；補助數字依 115 年 7 月 1 日新制。 */
+/* 長照補助指南的「金額與計算」頁（/subsidy/guide/after/）：核定單說明、額度罐、自付試算、常見自付情況、代碼查詢。
+   頁面 HTML 在 scripts/templates/subsidy-guide-after.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('zh-TW');
@@ -83,24 +83,6 @@ const ART={
 const img=n=>`<img src="/assets/images/subsidy-guide/${n}.webp" alt="" loading="lazy">`;
 const PIC={EB01:img('cane'),EB02:img('cane'),EB03:img('walker'),EB04:img('rollator'),EA01:img('stool'),EC01:img('wc'),EC02:img('wclight'),EC05:img('wcrecline'),EC12:ART.scooter,EC11:ART.scooter,EH01:img('bed'),EG01:img('mattress'),EG02:img('mattress'),ED01:img('belt'),ED02:ART.board,ED06:ART.turn,ED07:ART.lift,EH04:ART.stair,EH05:ART.stair,EE01:ART.phone,EE04:ART.bell,EE03:ART.fire,EE02:ART.phone,EE05:ART.bell,EF01:ART.sock,EF02:ART.spoon,EF03:ART.spoon,EG03:ART.cushion,EG04:ART.cushion,EG05:ART.cushion,EG06:ART.cushion,EG07:ART.cushion,EG08:ART.cushion,EG09:ART.cushion,FA22:ART.grab,FA23:ART.grab,FA24:img('rail'),FA35:ART.slip,FA34:ART.slip,FA25:ART.door,FA26:ART.ramp,FA27:ART.ramp,FA28:ART.ramp,FA29:ART.ramp,FA30:ART.door,FA41:ART.seat};
 
-/* ---------- needs: [title, scene, intro, items[[label, code(s), why, picOverride]]] ---------- */
-const N=[
- ['走路不穩',img('s-walk'),'怕跌倒、走一段就累。由輕到重：',[['拐杖','EB01','單手撐，還能自己走'],['助行器','EB03','兩手撐，比拐杖更穩'],['帶輪助步車','EB04','走累了可以坐下休息']]],
- ['洗澡、上廁所',img('s-bath'),'浴室最容易滑倒。',[['洗澡椅','EA01','坐著洗，不用久站'],['便盆椅','EA01','放床邊，晚上不用走去廁所',img('commode')],['浴室扶手','FA22','起身、坐下有地方抓']]],
- ['要坐輪椅',img('s-wc'),'走不遠，或出門要人推。',[['一般輪椅','EC01','在家、短程使用'],['輕量輪椅','EC02','好收、好搬上車'],['輪椅座墊','EG03','久坐防屁股壓傷']]],
- ['長期躺床',img('s-bed'),'大部分時間在床上。',[['居家照顧床','EH01','床可以升降、坐起'],['氣墊床','EG01','防止壓瘡（褥瘡）'],['床邊扶手','FA24','起身、翻身有地方抓']]],
- ['上下床、換位置',ART.board,'從床到輪椅需要人扶。由輕到重：',[['移位腰帶','ED01','照顧者抓腰帶，比較好施力'],['移位板','ED02','坐得穩但站不起來，從床滑到輪椅'],['移位機','ED07','完全站不起來，用機器吊起來']]],
- ['家門口有高低差',ART.ramp,'門檻、台階讓輪椅過不去。',[['斜坡板','FA26','台階放斜坡，輪椅能上下'],['門檻斜角','FA25','小門檻削成斜坡，不絆腳'],['爬梯機（租）','EH04','住樓上沒電梯，要上下樓']]]
-];
-const limTxt=r=>{const a=[];if(r[2])a.push(`<span style="white-space:nowrap">${r[0].startsWith('FA')?'補助上限':'買'} <b>${fmt(r[2])}</b></span>`);if(r[3])a.push(`<span style="white-space:nowrap">租 <b>${fmt(r[3])}</b>／${r[0]==='EH04'?'趟':'月'}</span>`);return a.join('　')};
-const est=r=>{const base=r[2]||r[3];if(r[6])return '<div class="est">上限內<b>免自付</b></div>';if(base<500)return '';return `<div class="est">一般戶大約自付 <span style="white-space:nowrap"><b>${fmt(Math.floor(base*.3))}</b> 元${r[2]?'':(r[0]==='EH04'?'／趟':'／月')}</span></div>`};
-$('needs').innerHTML=N.map((n,i)=>`<button class="need" data-i="${i}" aria-pressed="${i===0}">${n[1].replace('<img','<img class="ph"').replace('<svg','<svg class="ph"')}<span>${n[0]}</span></button>`).join('');
-const showN=i=>{const n=N[i];
- $('needs').querySelectorAll('.need').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- $('panel').innerHTML=`<h3>${n[0]}：常見會用到</h3><p>${n[2]}</p><div class="gear">${n[3].map(g=>{const r=BY[g[1]];const fa=g[1].startsWith('FA');return `<div class="g"><div class="pic">${g[3]||PIC[g[1]]||ART.grab}</div><div class="tx"><span class="kind">${fa?'居家改善':'輔具'}</span><h4>${g[0]}</h4><div class="why">${g[2]}</div><div class="lim">${limTxt(r)}</div>${est(r)}</div></div>`}).join('')}</div><p class="photo-note">金額是補助上限。照片與插圖為示意，實際款式以店內為準。</p>`};
-$('needs').onclick=e=>{const b=e.target.closest('.need');if(b)showN(+b.dataset.i)};
-
-
 /* ---------- calculator ---------- */
 const ids=[['第三類<small>一般戶　自付 3 成</small>',.3],['第二類<small>自付 1 成</small>',.1],['第一類<small>低收、中低收　免自付</small>',0]];
 let rate=.3;
@@ -140,7 +122,7 @@ function calc(){
   else if(!G2.includes(r[0])) n+=' 選第二組（6萬）的人<b>不能</b>用來買這項。';
   $('calcNote').innerHTML=n;
 }
-setPriceRange();calc();showN(0);
+setPriceRange();calc();
 
 /* ---------- traps ---------- */
 const no='<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="var(--accent-danger)"/><path d="M19 19l18 18M37 19L19 37" stroke="var(--text-on-color)" stroke-width="6" stroke-linecap="round"/></svg>';
@@ -165,10 +147,4 @@ function list(){
  $('items').innerHTML=rs.length?rs.map(r=>`<div class="item">${PIC[r[0]]&&PIC[r[0]].startsWith('<img')?PIC[r[0]].replace('<img','<img class="th"'):''}<div class="c">${r[0]}</div><h3>${r[1]}</h3><div class="p">${r[2]?`<span>買 <b>${fmt(r[2])}</b></span>`:''}${r[3]?`<span>租 <b>${fmt(r[3])}</b>／${r[0]==='EH04'?'趟':'月'}</span>`:''}</div>${r[4]?`<div style="font-size:var(--font-size-base);color:var(--text-sub)">${r[4]} 年內不能再申請</div>`:''}${r[6]?'<span class="tag">免自付額</span>':''}${G2.includes(r[0])?'<span class="tag">兩組都能用</span>':''}</div>`).join(''):'<p class="empty">找不到，換個字試試，或直接問店員。</p>';
 }
 list();
-/* ---------- views ---------- */
-const VIEWS=['home','apply','items','after'];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
- document.querySelectorAll('div[data-v]').forEach(m=>m.hidden=m.dataset.v!==v);
- window.scrollTo(0,0);}
-window.addEventListener('hashchange',route);route();
 }

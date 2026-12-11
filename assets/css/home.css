@@ -11,7 +11,7 @@
 /* Fill wider screens only when needed. Anchor scaling to the wall/floor
    boundary (493px down the 724px source) so that horizontal line stays level. */
 .dg-hero-photo img { position: absolute; width: max(1572.5px, 100%); min-width: 0; max-width: none; height: auto; top: 252.92564px; left: var(--hero-focus-x); transform: translate(calc(-1 * var(--hero-focus-x)), -68.0939227%); }
-.dg-hero-inner { width: calc(100% - 32px); max-width: var(--content-max-width); margin: auto; height: 100%; min-height: 0; display: flex; align-items: flex-start; padding: 25px 0; }
+.dg-hero-inner { width: calc(100% - 2 * var(--page-gutter)); max-width: var(--content-max-width); margin: auto; height: 100%; min-height: 0; display: flex; align-items: flex-start; padding: 25px 0; }
 .dg-hero-copy { width: 100%; }
 .dg-hero .page-eyebrow, .dg-hero .page-title, .dg-hero .page-lead { max-width: 48%; }
 .dg-hero .page-lead span { display: inline-block; }

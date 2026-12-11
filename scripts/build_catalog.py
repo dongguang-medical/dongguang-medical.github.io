@@ -14,7 +14,9 @@ build_catalog.py
   product/<slug>/index.html     商品頁（圖庫、價格、規格表、說明、CTA、麵包屑、相關商品）
   articles/index.html           文章列表（讀 content/articles/*.md，新的在前）
   articles/<slug>/index.html    文章頁
-  subsidy/guide/index.html      民眾版長照補助指南
+  subsidy/guide/index.html      民眾版長照補助指南（總覽，三張小卡連到下面兩頁與輔具挑選指南）
+  subsidy/guide/apply/index.html  長照補助指南：申請資格與流程
+  subsidy/guide/after/index.html  長照補助指南：金額與計算（核定單、額度、自付試算）
   assistive-guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
   about/index.html              關於我們
 
@@ -2962,8 +2964,9 @@ def build_subsidy_page():
 
 
 def build_subsidy_guide_page():
-    """民眾版指南：與試算頁分開，並隨目錄建置保留共用頁首頁尾。"""
-    bc = [("首頁", "/"), ("長照補助指南", None)]
+    """民眾版指南：與試算頁分開，並隨目錄建置保留共用頁首頁尾。
+    總覽頁＋兩個獨立子頁（申請資格與流程、金額與計算），範本各自在 scripts/templates/subsidy-guide*.html；
+    互動（額度罐、自付試算等）只在「金額與計算」頁，程式在 assets/js/subsidy-guide.js。"""
     paths = {
         "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 20 20 0 0 1-8.6-3.1 20 20 0 0 1-6-6A20 20 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
         "clipboard": '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6m-6 5h6"/>',
@@ -2982,31 +2985,52 @@ def build_subsidy_guide_page():
                 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
                 'aria-hidden="true" focusable="false">' + paths[match.group(1)] + '</svg>')
 
-    main = render_template("subsidy-guide.html", {"breadcrumb": breadcrumb(bc)})
-    main = re.sub(r"\{\{icon:([a-z-]+)\}\}", icon, main)
-    html_out = render_page(
-        title=f"台南長照補助指南｜資格、申請流程與自付費用 — {SITE_NAME}",
-        description="台南長照輔具及居家無障礙改善怎麼申請？用圖看懂申請資格、6步驟流程、4萬或6萬額度、自付多少錢與核定單怎麼看。先核定再購買、租賃或施工；核定後歡迎洽東光詢問品項與費用。",
-        path="subsidy/guide/",
-        og_type="website",
-        og_image=f"{BASE_URL}/assets/images/home-care.webp",
-        jsonld={"@context": "https://schema.org", "@graph": [
-            {"@type": "WebPage", "name": "台南長照補助指南",
-             "url": BASE_URL + "/subsidy/guide/", "dateModified": "2026-12-11",
-             "inLanguage": "zh-Hant"},
-            breadcrumb_jsonld(bc),
-        ]},
-        main_html=main,
-        active_url="/subsidy/guide/",
-        extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
-        extra_css='<link rel="stylesheet" href="/assets/css/subsidy-guide.css?v='
-                  + _content_hash(["assets/css/subsidy-guide.css"]) + '">',
-        extra_js='  <script src="/assets/js/subsidy-guide.js?v='
-                 + _content_hash(["assets/js/subsidy-guide.js"]) + '" defer></script>\n',
-    )
-    out = ROOT / "subsidy" / "guide" / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html_out, encoding="utf-8")
+    # (網址, 範本, 麵包屑最後一層, 頁面標題, 說明, 是否載入互動程式)
+    pages = [
+        ("subsidy/guide/", "subsidy-guide.html", None,
+         "台南長照補助指南｜資格、申請流程與自付費用",
+         "台南長照輔具及居家無障礙改善怎麼申請？看懂補助什麼、補助多少、怎麼開始，再連到申請資格與流程、金額與計算。先核定再購買、租賃或施工；核定後歡迎洽東光詢問品項與費用。",
+         False),
+        ("subsidy/guide/apply/", "subsidy-guide-apply.html", "申請資格與流程",
+         "長照補助申請資格與流程｜台南長照補助指南",
+         "台南長照輔具補助誰可以申請？住在台南、長照等級 2～8 級，加上符合身分就能申請。用圖看懂打 1966 到拿到輔具的 6 個步驟與要準備的資料。",
+         False),
+        ("subsidy/guide/after/", "subsidy-guide-after.html", "金額與計算",
+         "長照補助金額與自付計算｜台南長照補助指南",
+         "拿到長照核定單之後：看懂核定單、4 萬或 6 萬額度、自付多少錢的試算，以及哪些情況要自己付錢，並可用代碼查補助上限。",
+         True),
+    ]
+    css = ('<link rel="stylesheet" href="/assets/css/subsidy-guide.css?v='
+           + _content_hash(["assets/css/subsidy-guide.css"]) + '">')
+    js = ('  <script src="/assets/js/subsidy-guide.js?v='
+          + _content_hash(["assets/js/subsidy-guide.js"]) + '" defer></script>\n')
+    for path, tpl, crumb, title, desc, with_js in pages:
+        bc = [("首頁", "/"), ("長照補助指南", "/subsidy/guide/" if crumb else None)]
+        if crumb:
+            bc.append((crumb, None))
+        main = render_template(tpl, {"breadcrumb": breadcrumb(bc)})
+        main = re.sub(r"\{\{icon:([a-z-]+)\}\}", icon, main)
+        html_out = render_page(
+            title=f"{title} — {SITE_NAME}",
+            description=desc,
+            path=path,
+            og_type="website",
+            og_image=f"{BASE_URL}/assets/images/home-care.webp",
+            jsonld={"@context": "https://schema.org", "@graph": [
+                {"@type": "WebPage", "name": title.split("｜")[0],
+                 "url": BASE_URL + "/" + path, "dateModified": "2026-12-11",
+                 "inLanguage": "zh-Hant"},
+                breadcrumb_jsonld(bc),
+            ]},
+            main_html=main,
+            active_url="/subsidy/guide/",
+            extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
+            extra_css=css,
+            extra_js=js if with_js else "",
+        )
+        out = ROOT / path / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html_out, encoding="utf-8")
 
 
 # ── 輔具挑選指南（/assistive-guide/）─────────────────────────
@@ -3243,7 +3267,7 @@ def build_aid_guide_page():
 
 def build_sitemap(products, brand_slugs=(), articles=()):
     today = date.today().isoformat()
-    paths = ["", "category/", "rental/", "about/", "subsidy/", "subsidy/guide/", "assistive-guide/", "articles/"]
+    paths = ["", "category/", "rental/", "about/", "subsidy/", "subsidy/guide/", "subsidy/guide/apply/", "subsidy/guide/after/", "assistive-guide/", "articles/"]
     paths += [f"category/{c}/" for c in CATEGORY_NAMES]
     paths += [f"category/{c}/{sub}/"
               for c in CATEGORY_NAMES for sub in NAV_SUBS.get(c, [])]
@@ -3402,9 +3426,9 @@ def main():
     sync_admin_scripts()
 
     rentable = sum(1 for p in products if p["rentable"])
-    pages = 8 + len(CATEGORIES) + len(brand_slugs) + len(products) + len(articles)
+    pages = 10 + len(CATEGORIES) + len(brand_slugs) + len(products) + len(articles)
     print(f"✅ 產生完成：{pages} 個頁面（首頁 + 1 分類總覽 + 1 租賃專區 + 1 補助試算 + "
-          f"1 補助指南 + 1 輔具挑選 + 1 關於我們 + 1 文章列表 + {len(CATEGORIES)} 分類 + {len(brand_slugs)} 品牌 + "
+          f"3 補助指南 + 1 輔具挑選 + 1 關於我們 + 1 文章列表 + {len(CATEGORIES)} 分類 + {len(brand_slugs)} 品牌 + "
           f"{len(products)} 商品 + {len(articles)} 文章）、"
           "sitemap.xml、search-index.json")
     print(f"   其中可租賃 {rentable} 項")

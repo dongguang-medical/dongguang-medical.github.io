@@ -11,7 +11,7 @@
 }
 
 .cat-section {
-  padding: 36px 16px 56px;
+  padding: var(--page-top) var(--page-gutter) 56px;
 }
 
 .cat-container {
@@ -652,10 +652,6 @@
 
 /* ── Desktop enhancements ── */
 @media (min-width: 640px) {
-  .cat-section {
-    padding: 44px 24px 64px;
-  }
-
   .cat-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
