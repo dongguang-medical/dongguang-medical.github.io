@@ -154,18 +154,20 @@
 .lt .empty{color:var(--text-sub);padding:20px 0}
 @media(max-width:760px){.lt .hero,.lt .two,.lt .calc{grid-template-columns:minmax(0,1fr)}}
 /* 申請資格：3 個條件卡＋身分圖示 */
-.lt .elig { list-style: none; margin: 0; padding: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+.lt .elig { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .lt .ecard { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 22px 20px 20px 24px; }
 .lt .ecard .eic { width: 72px; height: 72px; }
 .lt .ecard b { display: block; font-size: var(--font-size-lg); line-height: 1.35; }
 .lt .ecard div > span { display: block; color: var(--text-sub); }
-.lt .en { position: absolute; top: -14px; left: -8px; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-button); color: var(--text-on-color); display: grid; place-items: center; font-weight: 700; }
+.lt .en { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--bg-button); color: var(--text-on-color); display: grid; place-items: center; font-weight: 700; } /* 打勾記號：放在卡片右上角內側，不會壓到上方的段落標籤 */
 .lt .ewide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
 .lt .efull { grid-column: 1 / -1; }
 .lt .en svg { width: 18px; height: 18px; }
+.lt .efull:has(.en) { padding-right: 60px; }
+.lt .ewide > div > b { padding-right: 44px; }
 /* 申請資格：分成「先自己看」（住在家裡、身分）和「再由專員評估」（長照等級）兩段 */
 .lt .estage { margin-top: 24px; }
-.lt .estage-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 6px; font-weight: 700; font-size: var(--font-size-md); color: var(--text-main); }
+.lt .estage-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; font-weight: 700; font-size: var(--font-size-md); color: var(--text-main); }
 .lt .estage-tag { display: inline-block; padding: 2px 14px; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-size: var(--font-size-base); }
 .lt .enext { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 24px 0 0; font-weight: 700; font-size: var(--font-size-md); color: var(--text-accent); }
 .lt .enext svg { width: 24px; height: 24px; }
