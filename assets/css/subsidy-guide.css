@@ -268,7 +268,11 @@
 .lt .paper .sk{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:var(--text-sub);font-weight:700;font-size:var(--font-size-md);text-align:start}
 .lt .paper .sk i{font-style:normal;flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--text-on-color);display:grid;place-items:center;font-weight:700}
 .lt .paper .srow.on .sk{color:var(--text-main)}
-.lt .paper select{min-height:48px;font-weight:700;padding:6px 10px}
+/* 單子上的下拉選單：看起來像填在表格上的字，只留小箭頭，選取時才出現橘色底線；選中時的外框由整列（.srow.on）負責，選單本身不再加框 */
+.lt .paper select{-webkit-appearance:none;appearance:none;width:100%;min-height:0;margin:0;padding:4px 26px 4px 0;border:0;border-bottom:1px solid transparent;border-radius:0;color:var(--text-main);font-weight:700;font-size:var(--font-size-md);cursor:pointer;text-overflow:ellipsis;
+  background:linear-gradient(45deg,transparent 50%,var(--text-sub) 50%) right 10px center/6px 6px no-repeat,linear-gradient(135deg,var(--text-sub) 50%,transparent 50%) right 4px center/6px 6px no-repeat,transparent}
+.lt .paper select:focus,.lt .paper select:focus-visible{outline:none;border-bottom-color:var(--accent)}
+.lt .paper .sk:focus-visible{outline:none}
 
 
 .lt .slipwrap{align-items:start}
@@ -303,7 +307,7 @@
 .lt .ftable th,.lt .ftable td,.lt .ftable tbody tr:last-child>*{padding:0;border:0}
 .lt .ftable tbody td:nth-child(2){margin:4px 0 2px}
 }
-@media(max-width:480px){.lt .paper .srow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.lt .paper .srow{grid-template-columns:minmax(0,1fr);gap:4px}.lt .paper select{padding-left:44px;background-position:right 10px center,right 4px center}}
 .lt .pane .rows li span:last-child{white-space:normal;text-align:right}
 .lt .pane .rows li span:first-child{white-space:nowrap}
 /* 單子下方「＝ 總共要付多少？」：和單子上的格子一樣可以點，選中時同樣外框 */
