@@ -1,5 +1,5 @@
-/* 長照補助指南的「金額與計算」頁（/subsidy/guide/cost/）：核定單說明、額度罐、自付試算、常見自付情況、代碼查詢。
-   頁面 HTML 在 scripts/templates/subsidy-guide-cost.html；補助數字依 115 年 7 月 1 日新制。 */
+/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：核定單說明、額度罐、自付試算、常見自付情況、代碼查詢。
+   頁面 HTML 在 scripts/templates/subsidy-guide-calculate.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('zh-TW');
