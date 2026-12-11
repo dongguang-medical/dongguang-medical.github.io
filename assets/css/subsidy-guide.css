@@ -171,6 +171,14 @@
 .lt .ecard div > span { display: block; color: var(--text-sub); }
 .lt .en { position: absolute; top: -14px; left: -8px; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-button); color: var(--text-on-color); display: grid; place-items: center; font-weight: 700; }
 .lt .ewide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+.lt .efull { grid-column: 1 / -1; }
+.lt .en svg { width: 18px; height: 18px; }
+/* 申請資格：分成「先自己看」（住在家裡、身分）和「再由專員評估」（長照等級）兩段 */
+.lt .estage { margin-top: 24px; }
+.lt .estage-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 6px; font-weight: 700; font-size: var(--font-size-md); color: var(--text-main); }
+.lt .estage-tag { display: inline-block; padding: 2px 14px; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-size: var(--font-size-base); }
+.lt .enext { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 24px 0 0; font-weight: 700; font-size: var(--font-size-md); color: var(--text-accent); }
+.lt .enext svg { width: 24px; height: 24px; }
 .lt .ids { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: 12px; }
 .lt .ids li { display: grid; justify-items: center; align-content: start; text-align: center; gap: 6px; padding: 16px 10px; border: 1px solid var(--line-border); border-radius: var(--radius-lg); background: var(--bg-card); }
 .lt .ids svg { width: 72px; height: 72px; }
