@@ -175,25 +175,34 @@
 .lt .ids small { color: var(--text-sub); font-size: var(--font-size-sm); }
 .lt #who .note { background: var(--bg-card); border: 1px solid var(--line-border); }
 /* 申請步驟：直式時間軸，全部顯示 */
-.lt .vsteps { list-style: none; margin: 0; padding: 0; max-width: 860px; }
-.lt .vsteps li { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding-bottom: 20px; }
-.lt .vsteps li:not(:last-child)::before { content: ""; position: absolute; left: 34px; top: 72px; bottom: 0; width: 4px; border-radius: 2px; background: var(--line-border); }
+/* 申請 4 步驟：電腦橫排、平板 2×2（圓形圖示連成一條線，下方卡片等高）；手機（≤600px）改直排，卡片樣式相同 */
+.lt .vsteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.lt .vsteps li { position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 16px; }
+.lt .vsteps li:not(:last-child)::before { content: ""; position: absolute; top: 34px; left: calc(50% + 44px); right: calc(-50% + 24px); height: 4px; border-radius: 2px; background: var(--line-border); }
 .lt .vdot { width: 72px; height: 72px; border-radius: 50%; background: var(--bg-card); border: 3px solid var(--accent); display: grid; place-items: center; }
 .lt .vdot svg { width: 36px; height: 36px; fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.lt .vtx { background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 14px 20px; }
+.lt .vtx { align-self: stretch; width: 100%; background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 18px 20px; }
 .lt .vn { font-size: var(--font-size-sm); font-weight: 700; color: var(--text-accent); }
-.lt .vtx b { display: block; font-size: var(--font-size-lg); line-height: 1.35; margin: 2px 0 4px; }
-.lt .vtx p { margin: 0; }
-.lt #flow .note { background: var(--bg-card); border: 1px solid var(--line-border); max-width: 860px; }
-.lt #flow .note a { color: var(--text-accent); text-decoration: underline; }
+.lt .vtx b { display: block; font-size: var(--font-size-lg); line-height: 1.35; margin: 2px 0 8px; }
+.lt .vtx p { margin: 0; color: var(--text-sub); }
+.lt .flow-src { margin-top: 28px; }
+.lt .flow-src a { color: var(--text-accent); text-decoration: underline; }
+@media (max-width: 900px) { /* 平板 4 欄太擠，改 2×2；每排最後一個不畫連接線 */
+  .lt .vsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .lt .vsteps li:nth-child(2n)::before { display: none; }
+}
+@media (max-width: 600px) {
+  .lt .vsteps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lt .vsteps li:nth-child(2n)::before { display: block; }
+  .lt .vsteps li { grid-template-rows: none; grid-template-columns: 52px minmax(0, 1fr); justify-items: stretch; gap: 12px; padding-bottom: 16px; }
+  .lt .vsteps li:not(:last-child)::before { top: 52px; bottom: 0; left: 24px; right: auto; width: 4px; height: auto; }
+  .lt .vdot { width: 52px; height: 52px; }
+  .lt .vdot svg { width: 28px; height: 28px; }
+}
 @media (max-width: 760px) {
   .lt .elig { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
-  .lt .vsteps li { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
-  .lt .vdot { width: 52px; height: 52px; }
-  .lt .vdot svg { width: 28px; height: 28px; }
-  .lt .vsteps li:not(:last-child)::before { left: 24px; top: 52px; }
   .lt .ids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
