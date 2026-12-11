@@ -3094,6 +3094,18 @@ def build_aid_guide_page():
               </div>
             </li>"""
 
+    # 右欄區塊小標：前面一個橘色圓形圖示
+    sub_icons = {
+        "aid": '<circle cx="12" cy="5" r="2"/><path d="M10 9h3l1 5h4l2 5"/><path d="M10 9v5a5 5 0 1 0 5 5"/>',
+        "home": '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+        "shield": '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    }
+
+    def sub(icon, text):
+        return (f'<h3 class="fg-sub"><span class="fg-sub-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" '
+                f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+                f'{sub_icons[icon]}</svg></span>{esc(text)}</h3>')
+
     # 右欄：每個結果一個面板
     panels = []
     for r in AID_GUIDE_RESULTS:
@@ -3101,18 +3113,18 @@ def build_aid_guide_page():
                          for n, img, d, c, s, rent in r["aids"])
         home = "\n".join(card(n, img, d) for n, img, d in r["home"])
         panels.append(f"""        <section class="fg-panel" id="{r['id']}" data-fg-panel>
-          <h3 class="fg-sub">適合的輔具</h3>
+          {sub("aid", "適合的輔具")}
           <ul class="fg-cards">
 {aids}
           </ul>
-          <h3 class="fg-sub">居家環境改善</h3>
+          {sub("home", "居家環境改善")}
           <ul class="fg-cards fg-cards-home">
 {home}
           </ul>
         </section>""")
     ok_items = "\n".join(f"            <li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in AID_GUIDE_OK)
     panels.append(f"""        <section class="fg-panel" id="ok" data-fg-panel>
-          <h3 class="fg-sub">居家安全重點</h3>
+          {sub("shield", "居家安全重點")}
           <ul class="fg-tips">
 {ok_items}
           </ul>
