@@ -141,7 +141,10 @@
 .lt .estage-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; font-weight: 700; font-size: var(--font-size-md); color: var(--text-main); }
 .lt .estage-tag { display: inline-block; padding: 2px 14px; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-size: var(--font-size-base); }
 .lt .enext { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 24px 0 0; font-weight: 700; font-size: var(--font-size-md); color: var(--text-accent); }
-.lt .enext svg { width: 24px; height: 24px; }
+.lt .enext svg { width: 24px; height: 24px; flex-shrink: 0; }
+.lt .enext .enext-ic { flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; background: var(--bg-tint); color: var(--text-accent); display: grid; place-items: center; } /* 電話圖示：跟總覽卡片「怎麼開始」同一款 */
+.lt .enext .enext-ic svg { width: 28px; height: 28px; }
+.lt .enext .enext-long { display: none; }
 /* 申請資格：左「先自己看」、中間箭頭、右「再由專員評估」；身分改成直列清單，前面用小圓點 */
 .lt .eflow { display: grid; grid-template-columns: minmax(0, 0.85fr) 190px minmax(0, 1fr); align-items: start; margin-top: 24px; }
 .lt .eflow .estage { margin-top: 0; }
@@ -149,7 +152,9 @@
 .lt .eflow .note { margin-top: 16px; }
 .lt .eflow .enext { flex-direction: column; text-align: center; margin: 0; padding-inline: 20px 8px; align-self: center; } /* 左側留空間給卡片右上角凸出的打勾 */
 .lt .eflow .warn { margin-top: 16px; }
-.lt .eflow .enext svg { transform: rotate(-90deg); }
+.lt .eflow .enext { gap: 10px; }
+.lt .eflow .enext .enext-down { display: none; }
+.lt .eflow .enext .enext-long { display: block; width: 120px; height: 24px; } /* 電腦版：電話圖示、文字，下面一條長箭頭指向右邊 */
 .lt .ids { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .lt .ids li { position: relative; padding-left: 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .lt .ids li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -194,7 +199,10 @@
 @media (max-width: 900px) {
   .lt .eflow { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .lt .eflow .enext { flex-direction: row; padding-inline: 0; }
-  .lt .eflow .enext svg { transform: none; }
+  .lt .eflow .enext .enext-down { display: block; }
+  .lt .eflow .enext .enext-long { display: none; }
+  .lt .eflow .enext .enext-ic { width: 44px; height: 44px; }
+  .lt .eflow .enext .enext-ic svg { width: 22px; height: 22px; }
   .lt .eflow .enext br { display: none; }
 }
 @media (max-width: 480px) {
