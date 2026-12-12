@@ -2021,7 +2021,7 @@ def build_rental_aid_pages(articles):
       <div class="cat-container">
         {breadcrumb(bc)}
         <header class="aid-head">
-{page_heading(eyebrow="租賃專區", title=esc(f"{kw}租賃"), lead=esc(aid["summary"]), indent="          ")}
+{page_heading(title=esc(f"{kw}租賃"), lead=esc(aid["summary"]), indent="          ")}
         </header>
         {rental_aid_detail(aid_id, aid, items, articles_by_slug)}
         <nav class="aid-others" aria-label="其他租賃輔具">
@@ -2157,7 +2157,7 @@ def build_rental_page(products, articles=()):
     # 彈出卡片的內容：每個輔具一個 <template>，內容與獨立頁相同（標題降一級）
     articles_by_slug = {a["slug"]: a for a in articles}
     aid_templates = "\n".join(
-        f'    <template id="aid-tpl-{aid_id}"><p class="page-eyebrow">租賃專區</p>'
+        f'    <template id="aid-tpl-{aid_id}">'
         f'<h2 class="aid-dialog-title" id="aid-dialog-title">{esc((aids[aid_id].get("keyword") or aids[aid_id]["name"]) + "租賃")}</h2>'
         f'{rental_aid_detail(aid_id, aids[aid_id], group, articles_by_slug, sec="h3")}</template>'
         for aid_id, group in rental_by_aid().items())
