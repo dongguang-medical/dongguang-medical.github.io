@@ -67,6 +67,7 @@
 @media(max-width:600px){.lt .stamp{top:6px;right:8px;font-size:var(--font-size-sm);padding:0 6px;border-width:2px}} /* 手機版縮小，不壓到單子標題 */
 .lt .sexp h3{font-size:var(--font-size-xl);margin:0 0 8px}
 .lt .sexp p{margin:0 0 10px;font-size:var(--font-size-md)}
+.lt .sexp .pane>:last-child{margin-bottom:0} /* 卡片上下留白一樣，最後一段不再多出下邊距 */
 .lt .quota{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .lt .rows.big li{font-size:var(--font-size-md)}
 .lt .est{font-size:var(--font-size-base);color:var(--text-sub)}
