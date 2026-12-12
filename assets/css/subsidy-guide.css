@@ -348,6 +348,7 @@
 /* 總共要付多少：上排標題＋售價拉桿，中間整排長條圖，下排左邊結果、右邊額度 */
 .lt .sumtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:center;margin-bottom:18px}
 .lt .sumtop .sumh{margin:0}
+.lt .sumh small{margin-left:10px;font-size:var(--font-size-sm);font-weight:400;color:var(--text-sub);white-space:nowrap}
 .lt .sumprice{display:grid;grid-template-columns:auto minmax(0,1fr) 7.5em;gap:16px;align-items:center}
 .lt .sumprice .q{margin:0;font-size:var(--font-size-md)}
 .lt .sumprice .price{font-size:var(--font-size-xl);font-weight:700;text-align:right;white-space:nowrap}
