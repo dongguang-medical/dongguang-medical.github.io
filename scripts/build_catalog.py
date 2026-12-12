@@ -1956,7 +1956,7 @@ def build_rental_page(products):
                 </div>
               </details>
             </div>
-            <p class="rental-identity-note">請依核定的長照身分選擇；列冊低收入戶和列冊中低收入戶都屬第一類。不確定可問個管師。</p>
+            <p class="rental-identity-note"><a href="/subsidy/guide/calculate/">補助怎麼算？看金額與計算 →</a></p>
             <div class="rental-help">
               <b>不確定怎麼選？</b>
               <a href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a>
