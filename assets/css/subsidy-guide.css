@@ -352,3 +352,9 @@
 .lt .sumprice input{grid-column:1/-1;grid-row:2}
 .lt .sumres .vsum{font-size:var(--font-size-lg)}
 }
+/* 組別說明：上排罐子＋金額，下排條件整排（電腦、手機一樣） */
+.lt .p1grid{grid-template-columns:96px minmax(0,1fr);grid-template-areas:'jar cap' 'rows rows';gap:4px 16px}
+.lt .p1grid .jar{width:96px}
+.lt .p1grid .jarcap{align-self:center}
+.lt .p1grid .rows{margin-top:10px}
+.lt .p1grid .jar text{display:none} /* 罐子縮小後字太小，下面的條件已寫明 */
