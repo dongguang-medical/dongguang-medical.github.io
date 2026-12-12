@@ -116,7 +116,7 @@ function calc(){
   const before=Math.max(0,Q-used),after=before-covered;
   $('qBefore').style.width=before/Q*100+'%';$('qB').textContent=fmt(before)+' 元';
   $('qAfter').style.width=after/Q*100+'%';$('qUsed').style.width=covered/Q*100+'%';$('qA').textContent=fmt(after)+' 元';
-  $('p1step').innerHTML='兩組只能選一組，選了 <b>3 年內不能換</b>。每買一樣，就從額度扣掉補助範圍內的錢（政府付＋你的自付額），超過上限的部分不扣。'
+  $('p1step').innerHTML='兩組只能選一組，選了 <b>3 年內不能換</b>。額度用完就沒了。'
     +(notG2?` 你選的「${r[1]}」<b>第二組不能用額度買</b>。`:'');
   let n=notG2?`第二組的一般輔具只能買便盆椅、沐浴椅、拐杖、助行器，<b>這一項不能用額度買</b>。`
     :`這次從額度扣 <b>${fmt(covered)}</b> 元（政府付＋你的自付額），超過上限的部分不扣。`;
