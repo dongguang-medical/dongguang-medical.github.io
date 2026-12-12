@@ -279,6 +279,8 @@
 .lt .ftable tbody tr:last-child{border-bottom:0}
 .lt .ftable th,.lt .ftable td,.lt .ftable tbody tr:last-child>*{padding:0;border:0}
 .lt .ftable tbody td:nth-child(2){margin:4px 0 2px}
+.lt .ftable td .sep{display:none}
+.lt .ftable td:last-child span:not(.sep){display:block}
 }
 @media(max-width:480px){.lt .paper .srow{grid-template-columns:minmax(0,1fr);gap:4px}.lt .paper select{padding-left:44px;background-position:right 10px center,right 4px center}.lt .paper .sv{padding-left:44px}}
 .lt .pane .rows li span:last-child{white-space:normal;text-align:right}
