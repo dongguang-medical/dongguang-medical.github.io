@@ -154,7 +154,8 @@
 .lt .eflow .warn { margin-top: 16px; }
 .lt .eflow .enext { gap: 10px; }
 .lt .eflow .enext .enext-down { display: none; }
-.lt .eflow .enext .enext-long { display: block; width: 120px; height: 24px; } /* 電腦版：電話圖示、文字，下面一條長箭頭指向右邊 */
+.lt .eflow .enext .enext-long { display: block; order: 1; width: 120px; height: 24px; } /* 電腦版由上而下：電話圖示、長箭頭、文字 */
+.lt .eflow .enext > span:not(.enext-ic) { order: 2; }
 .lt .ids { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .lt .ids li { position: relative; padding-left: 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .lt .ids li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
