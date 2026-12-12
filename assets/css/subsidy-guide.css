@@ -273,6 +273,7 @@
 .lt .pane .sn{font-size:var(--font-size-sm);width:1.6em;height:1.6em;margin-right:8px}
 .lt .pstep{font-size:var(--font-size-md);margin:12px 0 0}
 .lt .pstep a{color:var(--text-accent);font-weight:700}
+.lt .pane .pstep{padding-inline:10px} /* 跟上面列表、表格的文字對齊 */
 .lt .rows li.cur{background:var(--bg-tint);border-radius:var(--radius-md)}
 .lt .pane .rows li{padding-inline:10px} /* 每列都留同樣左右內距，選中時只加底色，文字不會跟著縮進 */
 .lt .rows li:not(.cur) span{color:var(--text-sub)}
