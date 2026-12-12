@@ -60,7 +60,7 @@ const img=n=>`<img src="/assets/images/subsidy-guide/${n}.webp" alt="" loading="
 const PIC={EB01:img('cane'),EB02:img('cane'),EB03:img('walker'),EB04:img('rollator'),EA01:img('stool'),EC01:img('wc'),EC02:img('wclight'),EC05:img('wcrecline'),EC12:ART.scooter,EC11:ART.scooter,EH01:img('bed'),EG01:img('mattress'),EG02:img('mattress'),ED01:img('belt'),ED02:ART.board,ED06:ART.turn,ED07:ART.lift,EH04:ART.stair,EH05:ART.stair,EE01:ART.phone,EE04:ART.bell,EE03:ART.fire,EE02:ART.phone,EE05:ART.bell,EF01:ART.sock,EF02:ART.spoon,EF03:ART.spoon,EG03:ART.cushion,EG04:ART.cushion,EG05:ART.cushion,EG06:ART.cushion,EG07:ART.cushion,EG08:ART.cushion,EG09:ART.cushion,FA22:ART.grab,FA23:ART.grab,FA24:img('rail'),FA35:ART.slip,FA34:ART.slip,FA25:ART.door,FA26:ART.ramp,FA27:ART.ramp,FA28:ART.ramp,FA29:ART.ramp,FA30:ART.door,FA41:ART.seat};
 
 /* ---------- 核定單＋計算：單子上的下拉選單決定數字，點哪一格，右邊就換成那一格的圖解 ---------- */
-const IDS=[['第三類','一般戶',.3],['第二類','',.1],['第一類','低收、中低收入戶',0]];
+const IDS=[['第三類','一般戶',.3],['第二類','領中低收老人津貼、身障生活補助',.1],['第一類','低收、中低收入戶',0]];
 const QR={1:[['能用在','一般輔具＋居家改善'],['居家改善','可以用到 4 萬'],['適合','大多數人']],2:[['能用在','智慧科技輔具（多為租用）'],['一般輔具','只能買便盆椅、沐浴椅、拐杖、助行器'],['居家改善','最多 2 萬']]};
 const opt=r=>`<option value="${r[0]}">${r[0]} ${r[1]}（上限 ${fmt(r[2])}）</option>`;
 $('sItem').innerHTML=`<optgroup label="輔具">${E.filter(r=>r[2]>0).map(opt).join('')}</optgroup><optgroup label="居家改善">${F.map(opt).join('')}</optgroup>`;
@@ -107,9 +107,9 @@ function calc(){
   $('vSum').innerHTML=`你總共付 <b>${fmt(you)} 元</b>${parts.length>1?`<small>${parts.join(' ＋ ')}</small>`:''}`;
 
   /* 1 長照身分 */
-  $('p0rows').innerHTML=IDS.map(d=>`<li class="${d[2]===rate?'cur':''}"><span>${d[0]}${d[1]?'（'+d[1]+'）':''}</span><span>${d[2]?'自付 '+d[2]*10+' 成':'不用付'}</span></li>`).join('');
-  $('p0step').innerHTML=ex?`你選的「${r[1]}」<b>免部分負擔</b>：補助範圍內的錢全部由政府付，不管哪一類身分都一樣。`
-    :`以「${r[1]}」為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 你付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。`;
+  $('p0rows').innerHTML=IDS.map(d=>`<li class="${d[2]===rate?'cur':''}"><span class="idn">${d[0]}<small>${d[1]}</small></span><span class="idr">${d[2]?'自付 '+d[2]*10+' 成':'不用付'}</span></li>`).join('');
+  $('p0step').innerHTML=ex?`你選的「${r[1]}」<b>免部分負擔</b>：補助範圍內的錢全部由政府付，不管哪一類身分都一樣。超過上限的部分另外自己付。`
+    :`以「${r[1]}」為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 你付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。售價超過上限的部分另外自己付。`;
 
   /* 2 給付組別 */
   setJar(g);

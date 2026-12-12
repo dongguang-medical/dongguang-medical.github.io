@@ -258,7 +258,8 @@
 .lt .pane .sn{font-size:var(--font-size-sm);width:1.6em;height:1.6em;margin-right:8px}
 .lt .pstep{font-size:var(--font-size-md);margin:12px 0 0}
 .lt .pstep a{color:var(--text-accent);font-weight:700}
-.lt .rows li.cur{background:var(--bg-tint);padding-inline:10px;border-radius:var(--radius-md)}
+.lt .rows li.cur{background:var(--bg-tint);border-radius:var(--radius-md)}
+.lt .pane .rows li{padding-inline:10px} /* 每列都留同樣左右內距，選中時只加底色，文字不會跟著縮進 */
 .lt .rows li:not(.cur) span{color:var(--text-sub)}
 .lt .pane .rows li{font-size:var(--font-size-md)}
 .lt .p1grid{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-areas:'jar cap' 'jar rows';gap:0 16px;align-items:center}
@@ -318,3 +319,9 @@
 @media(max-width:760px){.lt .exgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.lt .exstats{gap:8px}.lt .exstats li{padding:10px 12px}.lt .exstats b{font-size:var(--font-size-md)}}
 .lt .exyou b{white-space:nowrap}
+
+/* 長照身分面板：類別名稱一行，身分說明一行小字；比率不換行 */
+.lt #p0rows li{align-items:center}
+.lt #p0rows .idn{white-space:normal}
+.lt #p0rows .idn small{display:block;font-size:var(--font-size-sm);color:var(--text-sub);font-weight:400}
+.lt #p0rows .idr{white-space:nowrap}
