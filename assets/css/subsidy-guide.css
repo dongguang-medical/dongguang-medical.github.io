@@ -362,3 +362,12 @@
 .lt .slipL .paper .srow{border-bottom:0;position:relative}
 .lt .slipL .paper .srow+.srow::before{content:"";position:absolute;left:10px;right:10px;top:-7px;border-top:1px dashed var(--line-border);pointer-events:none}
 .lt .slipL .paper .srow.on{outline-offset:-3px}
+/* 組別對照表：選中的那一組底色標出 */
+.lt .gtable{grid-area:rows;width:100%;border-collapse:collapse;margin-top:12px;font-size:var(--font-size-base)}
+.lt .gtable th,.lt .gtable td{padding:9px 10px;border-bottom:1px solid var(--line-border);text-align:left;vertical-align:top}
+.lt .gtable thead th{font-size:var(--font-size-md);border-bottom:2px solid var(--line-border)}
+.lt .gtable tbody th{color:var(--text-sub);font-weight:400;white-space:nowrap}
+.lt .gtable td{color:var(--text-sub);width:40%}
+.lt .gtable .cur{background:var(--bg-tint);color:var(--text-main);font-weight:700}
+.lt .gtable thead .cur{color:var(--text-accent)}
+@media(max-width:600px){.lt .gtable{font-size:var(--font-size-sm)}.lt .gtable th,.lt .gtable td{padding:8px 6px}.lt .gtable tbody th{white-space:normal;width:5em}.lt .gtable td{width:auto}}
