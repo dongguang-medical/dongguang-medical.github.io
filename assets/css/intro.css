@@ -538,7 +538,8 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-infobar-status {
   /* 資訊橫條的營業狀態燈（只用在這裡）：營業中＝亮著的綠燈，休息中＝熄掉的暗燈 */
   --business-status-lit:  #D9FFE7;               /* 亮燈：燈面左上的反光 */
-  --business-status-glow: rgba(60, 240, 130, 0.7); /* 亮燈：燈外圍的綠色光暈 */
+  --business-status-mid:  #2EE57A;               /* 亮燈：反光到燈面邊緣之間的亮綠 */
+  --business-status-glow: rgba(6, 199, 85, 0.55); /* 亮燈：燈外圍淡淡的綠色光暈 */
   --business-status-off:  #9A4A1A;               /* 熄燈：暗棕色燈面，壓在品牌橘上看得出是關著的燈 */
   display: flex;
   align-items: center;
@@ -561,8 +562,8 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 }
 
 .intro-infobar-status[data-state="open"] .business-status-dot {
-  background: radial-gradient(circle at 35% 30%, var(--business-status-lit) 0 15%, var(--brand-line) 60%);
-  box-shadow: 0 0 6px 2px var(--business-status-glow);
+  background: radial-gradient(circle at 35% 30%, var(--business-status-lit) 0 15%, var(--business-status-mid) 45%, var(--brand-line) 100%);
+  box-shadow: 0 0 3px 1px var(--business-status-glow);
 }
 
 /* ── Hero ── */
