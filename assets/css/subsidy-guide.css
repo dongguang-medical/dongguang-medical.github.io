@@ -194,7 +194,7 @@
 }
 
 /* 說明（.page-lead）下方與內容的間距 */
-.lt .page-lead{max-width:40em;margin-bottom:22px}
+.lt .page-lead{margin-bottom:22px}
 
 /* 總覽頁三張圖卡（補助什麼／補助多少／怎麼開始）：整張卡片是連結 */
 .lt .gcards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -213,18 +213,9 @@
 @media(max-width:760px){.lt .gcards{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.lt .gcard,.lt .gcard-more span{transition:none}.lt .gcard:hover{transform:none}}
 
-/* 金額與計算頁：開頭接住總覽卡片（4 萬、3 成）→ 轉到核定單 */
-.lt .bridge-eg{font-size:var(--font-size-md);margin:20px 0 0}
-.lt .bridge-eg b{color:var(--text-accent)}
-.lt .bridge{margin-top:24px;background:var(--bg-card);border:1px solid var(--line-border);border-radius:var(--radius-lg);padding:clamp(18px,3vw,28px)}
-.lt .bridge-t{font-size:var(--font-size-lg);margin:0 0 16px;line-height:1.6}
-.lt .bridge-go{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.lt .bridge-go a{display:flex;flex-direction:column;gap:2px;height:100%;padding:14px 18px;border-radius:var(--radius-lg);background:var(--bg-tint);color:var(--text-main);text-decoration:none;border:1px solid transparent}
-.aid-guide .bridge-go a:hover{text-decoration:none;border-color:var(--accent)}
-.lt .bridge-go b{color:var(--text-accent);font-size:var(--font-size-md)}
-.lt .bridge-go b::after{content:" →"}
-.lt .bridge-go span{color:var(--text-sub)}
-@media(max-width:760px){.lt .bridge-go{grid-template-columns:minmax(0,1fr)}}
+/* 金額與計算頁：三件事表格下方一句轉折，帶到核定單與申請流程 */
+.lt .bridge{margin:20px 0 0;font-size:var(--font-size-md)}
+.lt .bridge a{color:var(--text-accent);font-weight:700;white-space:nowrap}
 /* 段落標題前的編號：對應核定單上的 1、2、3 */
 .lt .sn{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--accent);color:var(--text-on-color);font-family:var(--font-heading);font-size:.8em;font-weight:700;margin-right:10px;vertical-align:.1em;line-height:1}
 .lt #rate .two{align-items:center}
