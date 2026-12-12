@@ -274,9 +274,9 @@
 .lt .pstep{font-size:var(--font-size-md);margin:12px 0 0}
 .lt .pstep a{color:var(--text-accent);font-weight:700}
 .lt .pane .pstep{padding-inline:10px} /* 跟上面列表、表格的文字對齊 */
+.lt #p2step{padding-inline:0} /* 項目面板上面是有外框的卡片，說明跟卡片邊切齊 */
 .lt .rows li.cur{background:var(--bg-tint);border-radius:var(--radius-md)}
 .lt .pane .rows li{padding-inline:10px} /* 每列都留同樣左右內距，選中時只加底色，文字不會跟著縮進 */
-.lt .rows li:not(.cur) span{color:var(--text-sub)}
 .lt .pane .rows li{font-size:var(--font-size-md)}
 @media(max-width:600px){
 .lt .ftable thead{display:none}
@@ -368,8 +368,8 @@
 .lt .gtable{width:100%;border-collapse:collapse;margin-top:4px;font-size:var(--font-size-base)}
 .lt .gtable th,.lt .gtable td{padding:6px 10px;border-bottom:1px solid var(--line-border);text-align:left;vertical-align:top}
 .lt .gtable thead th{font-size:var(--font-size-md);border-bottom:2px solid var(--line-border)}
-.lt .gtable tbody th{color:var(--text-sub);font-weight:400;white-space:nowrap}
-.lt .gtable td{color:var(--text-sub);width:40%}
+.lt .gtable tbody th{color:var(--text-main);font-weight:700;white-space:nowrap} /* 主要文字一律主色，選中的那組只用底色＋粗體標出 */
+.lt .gtable td{color:var(--text-main);width:40%}
 .lt .gtable .cur{background:var(--bg-tint);color:var(--text-main);font-weight:700}
 .lt .gtable thead .cur{color:var(--text-accent)}
 @media(max-width:600px){.lt .gtable{font-size:var(--font-size-sm)}.lt .gtable th,.lt .gtable td{padding:8px 6px}.lt .gtable tbody th{white-space:normal;width:5em}.lt .gtable td{width:auto}}
