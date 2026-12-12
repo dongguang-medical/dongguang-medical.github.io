@@ -86,7 +86,7 @@
 .hb-link { margin-left: auto; font-size: var(--font-size-base); white-space: nowrap; } /* 顏色、粗細、底線用共用的 .link-more */
 .hb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--card-gap-row) var(--card-gap-col); }
 .hb-more { display: flex; justify-content: center; margin-top: 24px; }
-.hb-more button { min-height: 44px; padding: 0 26px; border: 1.5px solid var(--accent); border-radius: var(--radius-full); background: var(--bg-card); color: var(--text-accent); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: 600; cursor: pointer; }
+.hb-more button { min-height: 44px; padding: 0 26px; border: 1.5px solid var(--accent); border-radius: var(--radius-full); background: var(--bg-card); color: var(--text-accent); font-family: var(--font-primary); font-size: var(--font-size-base); font-weight: var(--font-weight-medium); cursor: pointer; }
 .hb-more button:hover { background: var(--bg-tint); }
 .hb-more button:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
 /* 窄螢幕：目錄改成排在上方、可換行的分類標籤 */

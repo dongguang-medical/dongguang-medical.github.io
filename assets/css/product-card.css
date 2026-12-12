@@ -83,7 +83,7 @@
 .cat-card-body h3 {
   font-family: var(--font-heading);
   font-size: var(--card-name-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   line-height: 1.5;
   color: var(--text-main);
   overflow-wrap: anywhere;
@@ -99,7 +99,7 @@
 
 .cat-card-price.cat-price-ask {
   font-size: var(--card-ask-size);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-sub);
 }
 

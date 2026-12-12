@@ -223,7 +223,7 @@
   border-radius: var(--radius-full);
   background: var(--bg-card);
   color: var(--text-accent);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
@@ -281,7 +281,7 @@
   padding: 8px 16px;
   border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   text-decoration: none;
   white-space: nowrap;
   transition: background var(--transition-fast), filter var(--transition-fast);
@@ -515,7 +515,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   height: 44px;
   border-radius: 999px;
   font-size: var(--font-size-base);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-on-color);
   text-decoration: none;
   transition: filter var(--transition-fast);
@@ -657,7 +657,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   padding: 12px 28px;
   border-radius: var(--radius-md);
   font-size: var(--font-size-base);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   text-decoration: none;
   transition: background var(--transition-fast), filter var(--transition-fast);
   box-shadow: 0 2px 6px rgba(var(--accent-rgb), 0.30);
@@ -722,7 +722,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-heading h2 {
   font-family: var(--font-heading);
   font-size: clamp(var(--font-size-lg), 3vw, var(--font-size-xl));
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-main);
   margin-bottom: 12px;
   line-height: 1.4;
@@ -837,7 +837,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-equipment-card h3 {
   font-family: var(--font-heading);
   font-size: var(--font-size-base);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   margin-bottom: 5px;
   color: var(--text-main);
 }
@@ -923,7 +923,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .intro-review-name {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-main);
 }
 
@@ -982,7 +982,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   padding: 0;
   font: inherit;
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--google-link);
   cursor: pointer;
 }
@@ -1095,7 +1095,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   align-items: center;
   gap: 7px;
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-accent);
   text-decoration: none;
   border: 1.5px solid var(--accent);
@@ -1223,7 +1223,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-footer-brand-name {
   font-family: var(--font-heading);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-on-color);
   line-height: 1.3;
 }
@@ -1325,7 +1325,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   display: inline-block;
   font-size: var(--font-size-sm);
   color: var(--text-accent);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   margin-top: 5px;
   opacity: 0;
   transition: opacity var(--transition-fast);
@@ -1339,7 +1339,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   display: block;
   margin-top: 10px;
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-accent);
   background: var(--bg-tint);
   border: 1px solid rgba(var(--accent-rgb), 0.30);
@@ -1406,7 +1406,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-equip-bc-parent {
   font-family: var(--font-heading);
   font-size: clamp(var(--font-size-md), 2.8vw, var(--font-size-xl));
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-sub);
   cursor: pointer;
   transition: color var(--transition-fast);
@@ -1425,7 +1425,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-equip-bc-current {
   font-family: var(--font-heading);
   font-size: clamp(var(--font-size-md), 2.8vw, var(--font-size-xl));
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-main);
 }
 
@@ -1524,7 +1524,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-cat-card h3 {
   font-family: var(--font-heading);
   font-size: var(--font-size-md);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-main);
   margin-bottom: 8px;
 }
@@ -1702,7 +1702,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   background: var(--bg-card);
   color: var(--text-accent);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   text-decoration: none;
   transition: border-color var(--transition-fast), background var(--transition-fast);
 }
@@ -1777,7 +1777,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .intro-backcta h2 {
   font-family: var(--font-heading);
   font-size: clamp(var(--font-size-md), 2.6vw, var(--font-size-lg));
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: var(--text-main);
   margin-bottom: 8px;
 }

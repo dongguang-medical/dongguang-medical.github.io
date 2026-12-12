@@ -238,7 +238,7 @@ a:focus-visible {
 
 .cat-breadcrumb .cat-bc-current {
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
 }
 
 /* =====================================================
