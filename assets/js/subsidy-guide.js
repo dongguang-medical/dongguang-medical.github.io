@@ -88,12 +88,12 @@ function calc(){
   const pc=x=>x/P*100;
   $('priceTxt').textContent=fmt(P)+' 元';
   const lab=(t,v,w,cls,min)=>`<div class="${cls}" style="flex-basis:${w}%">${w>=min?t+'<b>'+fmt(v)+'</b>':(w>=7?'<b>'+fmt(v)+'</b>':'')}</div>`;
-  $('topRow').innerHTML=(gov?lab('政府付',gov,pc(gov),'c-gov',16):'')+(you?lab('你付',you,pc(you),'c-you',16):'');
+  $('topRow').innerHTML=(gov?lab('補助',gov,pc(gov),'c-gov',16):'')+(you?lab('你付',you,pc(you),'c-you',16):'');
   const seg=(t,w,cls)=>w>0?`<div class="${cls}" style="flex-basis:${w}%">${w>=14?t:''}</div>`:'';
-  const gapT=no?'不能補助':(pc(gap)>=26&&!(gapCap&&gapQ)?(gapQ?'額度不夠':'超過上限'):'超過');
-  $('bar2').innerHTML=seg('政府',pc(gov),'s-gov')+seg(pc(me)>=24?'自付 '+Math.round(rr*10)+' 成':'自付',pc(me),'s-me')+seg(gapT,pc(gap),'s-gap');
+  const gapT=no?'不能補助':(pc(gap)>=26&&!(gapCap&&gapQ)?(gapQ?'額度不夠':'超額'):'超額');
+  $('bar2').innerHTML=seg('補助',pc(gov),'s-gov')+seg(pc(me)>=24?'自付 '+Math.round(rr*10)+' 成':'自付',pc(me),'s-me')+seg(gapT,pc(gap),'s-gap');
   $('botRow').innerHTML=(covered?lab('從額度扣',covered,pc(covered),'c-q',18):'')+(gap?lab('不扣額度',gap,pc(gap),'c-noq',18):'');
-  const parts=[];if(me)parts.push(`自付 ${Math.round(rr*10)} 成 ${fmt(me)}`);if(gapCap)parts.push(`超過上限 ${fmt(gapCap)}`);if(gapQ)parts.push(`額度不夠 ${fmt(gapQ)}`);if(no)parts.push('這組不能買');
+  const parts=[];if(me)parts.push(`自付 ${Math.round(rr*10)} 成 ${fmt(me)}`);if(gapCap)parts.push(`超額 ${fmt(gapCap)}`);if(gapQ)parts.push(`額度不夠 ${fmt(gapQ)}`);if(no)parts.push('這組不能買');
   $('vSum').innerHTML=`你總共付 <b>${fmt(you)} 元</b>${parts.length>1?`<small>${parts.join(' ＋ ')}</small>`:''}`;
 
   /* 1 長照身分 */
@@ -109,7 +109,7 @@ function calc(){
   $('p1step').innerHTML='兩組只能選一組，選了 <b>3 年內不能換</b>。額度用完就沒了。'
     +(notG2?`<br>${r[0]} ${r[1]} <b>不能</b>用第二組額度購買。`:'');
   let n=notG2?`第二組的一般輔具只能買便盆椅、沐浴椅、拐杖、助行器，<b>這一項不能用額度買</b>。`
-    :`這次從額度扣 <b>${fmt(covered)}</b> 元（政府付＋你的自付額），超過上限的部分不扣。`;
+    :`這次從額度扣 <b>${fmt(covered)}</b> 元（補助＋自付），超額不扣。`;
   if(g===2&&isF) n+=' 第二組的居家改善最多只能用 <b>2 萬</b>。';
   if(gapQ) n+=` 額度只剩 <b>${fmt(rem)}</b> 元，不夠的 <b>${fmt(gapQ)}</b> 元自己付。`;
   $('sNote').innerHTML=n;
