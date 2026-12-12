@@ -806,7 +806,7 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
-        <a class="intro-footer-subsidy" href="/subsidy/">長照輔具補助試算</a>
+        <a class="intro-footer-subsidy" href="/subsidy/">長照補助文件生成工具</a>
       </div>
       <div class="intro-footer-col">
         <h4 class="intro-footer-contact-h4">聯絡資訊</h4>
@@ -2818,7 +2818,6 @@ def build_subsidy_page():
 
           <header class="sub-intro">
             <h1>台南長照輔具補助試算</h1>
-            <p class="sub-guide-entry">還沒申請或不確定流程？<a href="/subsidy/guide/">先看長照補助指南 →</a></p>
             <label class="sub-kh"><input type="checkbox" id="sbKaohsiung"> 高雄購買（Word 檔「此致」改為「高雄 縣（市）政府」）</label>
             <p>依中央「長期照顧服務申請及給付辦法」試算長照輔具及居家無障礙環境改善服務（第一組 E、F 碼）的購買與修繕補助金額，並可產生台南市格式的「長照輔具服務給付證明暨契約書」Word 檔。</p>
             <div class="sub-basis">
