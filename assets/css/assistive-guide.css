@@ -45,6 +45,7 @@
 .fg-scene-tag { font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); color: var(--text-accent); }
 .fg-scene-title { font-size: var(--font-size-xl); line-height: var(--line-height-tight); margin: 4px 0 8px; }
 .fg-scene-lead { color: var(--text-sub); }
+.fg-scene-lead span { display: block; }   /* 說明照意思分兩行，一句一行 */
 .fg-sub { font-size: var(--font-size-md); margin: 28px 0 12px; padding-left: 10px; border-left: 4px solid var(--accent); line-height: var(--line-height-tight); }
 
 .fg-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
@@ -79,6 +80,11 @@
 .fg-btn-line { background: var(--brand-line); }
 .fg-btn-ghost { background: var(--bg-card); color: var(--text-accent); border-color: var(--line-border); }
 
+/* 平板：照片放右邊會把說明擠成三行，改成照片在上（壓扁一點）、說明全寬 */
+@media (max-width: 1200px) {
+  .fg-scene { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .fg-scene-img { order: 0; aspect-ratio: 3 / 1; }
+}
 @media (max-width: 860px) {
   .fg-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px 40px; }
   /* 上下排時：樹狀圖 → 對應品項 → 洽詢卡與備註（洽詢卡移到最下面） */

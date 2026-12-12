@@ -3054,7 +3054,7 @@ AID_GUIDE_RESULTS = [
     {
         "id": "no-stand",
         "scene": ("站不起來，大多躺在床上", "assets/images/subsidy-guide/s-bed.webp",
-                  "長輩大多時間在床上，照顧的重點是躺得舒服、不長壓瘡，照顧的人也要省力、不傷腰。"),
+                  ("長輩大多時間在床上。", "照顧重點是躺得舒服、不長壓瘡，照顧的人也省力、不傷腰。")),
         "aids": [
             ("電動照護床", "assets/images/subsidy-guide/bed.webp",
              "床頭、床腳和高度都能用遙控調，扶起身、換尿布、餵食都省力，兩側有床欄。",
@@ -3082,7 +3082,7 @@ AID_GUIDE_RESULTS = [
     {
         "id": "no-walk",
         "scene": ("能站，但沒辦法走", "assets/images/subsidy-guide/s-wc.webp",
-                  "扶著東西站得起來，移動多半靠輪椅。重點是安全地站起來，再移到輪椅、馬桶或椅子上。"),
+                  ("扶著東西站得起來，移動多半靠輪椅。", "重點是安全地站起來，再移到輪椅、馬桶或椅子上。")),
         "aids": [
             ("起身扶手", "assets/images/subsidy-guide/rail.webp",
              "夾在床墊下，從床上坐起、站起來時手有地方撐，也能當床邊護欄。",
@@ -3110,7 +3110,7 @@ AID_GUIDE_RESULTS = [
     {
         "id": "no-far",
         "scene": ("能走，但走不遠", "assets/images/subsidy-guide/s-walk.webp",
-                  "在家扶著還能走，出門走一段就累。家裡多一個支撐，出門備一台輪椅，就能放心出去走走。"),
+                  ("在家扶著還能走，出門走一段就累。", "家裡多一個支撐，出門備一台輪椅，就能放心出去走走。")),
         "aids": [
             ("四腳拐", "assets/images/subsidy-guide/cane.webp",
              "比單腳拐杖穩，適合一手需要扶、平衡稍差的人；拿在健側（比較有力的那一手）。",
@@ -3133,7 +3133,7 @@ AID_GUIDE_RESULTS = [
 
 # 三題都回答「能」：情境、輔具（格式同上）與居家安全重點
 AID_GUIDE_OK_SCENE = ("走得穩，能自己出門", "assets/images/assistive-guide/walk-out.webp",
-                      "行動還不錯！現在把家裡的防跌做好，就能繼續自在地過日子。")
+                      ("行動還不錯！", "現在把家裡的防跌做好，就能繼續自在地過日子。"))
 AID_GUIDE_OK_AIDS = [
     ("拐杖", "assets/images/subsidy-guide/s-walk.webp",
      "走得遠但偶爾會晃時，出門帶一支拐杖多一個支撐點；拿在比較有力的那一手。",
@@ -3167,13 +3167,13 @@ def build_aid_guide_page():
               </div>
             </li>"""
 
-    def scene(title, img, lead):
+    def scene(title, img, lead):   # lead：照意思分好的兩句，各佔一行
         return f"""          <div class="fg-scene">
             <img class="fg-scene-img" src="/{img}" alt="" loading="lazy" width="480" height="360">
             <div class="fg-scene-text">
               <p class="fg-scene-tag">依你的回答</p>
               <h2 class="fg-scene-title">{esc(title)}</h2>
-              <p class="fg-scene-lead">{esc(lead)}</p>
+              <p class="fg-scene-lead">{"".join(f'<span>{esc(t)}</span>' for t in lead)}</p>
             </div>
           </div>"""
 
