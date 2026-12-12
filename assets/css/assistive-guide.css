@@ -33,12 +33,19 @@
 .fg-t-leaf:hover rect { filter: drop-shadow(0 2px 4px rgba(var(--accent-rgb), 0.35)); }
 .fg-t-leaf[aria-current="true"] rect { fill: var(--bg-button); stroke: var(--bg-button); }
 .fg-tree-svg .fg-t-leaf[aria-current="true"] text { fill: var(--text-on-color); }
+.fg-tree-svg .fg-t-leaf .fg-t-cap, .fg-tree-svg .fg-t-leaf[aria-current="true"] .fg-t-cap { fill: var(--text-sub); font-size: 14px; font-weight: var(--font-weight-medium); }
 .fg-t-leaf:focus { outline: none; }
 .fg-t-leaf:focus-visible rect { stroke: var(--line-focus); stroke-width: 4; }
 
 /* 右欄面板 */
 .fg-panel { border: 1px solid var(--line-border); border-top: 4px solid var(--accent); background: var(--bg-card); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 28px); scroll-margin-top: calc(var(--header-height) + 52px); }
 .fg-panel > .fg-sub:first-child { margin-top: 0; }
+/* 面板開頭：情境照片＋你選的是哪一種狀況，讓左邊的選擇和右邊的品項接起來 */
+.fg-scene { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; align-items: center; margin-bottom: 8px; }
+.fg-scene-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
+.fg-scene-tag { font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); color: var(--text-accent); }
+.fg-scene-title { font-size: var(--font-size-xl); line-height: var(--line-height-tight); margin: 4px 0 8px; }
+.fg-scene-lead { color: var(--text-sub); }
 .fg-sub { font-size: var(--font-size-md); margin: 28px 0 12px; padding-left: 10px; border-left: 4px solid var(--accent); line-height: var(--line-height-tight); }
 
 .fg-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
@@ -86,4 +93,7 @@
 @media (max-width: 600px) {
   .fg-cards, .fg-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .fg-card-body { padding: 10px 12px 12px; }
+  .fg-scene { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .fg-scene-img { aspect-ratio: 16 / 9; }
+  .fg-scene-title { font-size: var(--font-size-lg); }
 }

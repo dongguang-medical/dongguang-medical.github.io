@@ -3045,7 +3045,7 @@ def build_subsidy_guide_page():
 AID_GUIDE_NAME = "輔具挑選指南"                     # 小標、麵包屑、頁尾連結
 AID_GUIDE_TITLE = "要怎麼選擇適合的輔具？"                  # 大標
 AID_GUIDE_QUERY = "要怎麼挑選最適合的輔具"          # 民眾搜尋用的問句：放在 <title>、描述與結構化資料
-AID_GUIDE_SUBTITLE = "回答三個問題，幫你找到最適合的輔具"  # 說明
+AID_GUIDE_SUBTITLE = "照長輩現在的狀況回答三個問題，幫你找到適合的輔具"  # 說明
 AID_GUIDE_NOTE = "本指南整理自東光店員多年長照經驗，僅供參考。"
 
 # 每個品項：(名稱, 照片, 說明, 主分類, 子分類, 可租借)
@@ -3053,6 +3053,8 @@ AID_GUIDE_NOTE = "本指南整理自東光店員多年長照經驗，僅供參�
 AID_GUIDE_RESULTS = [
     {
         "id": "no-stand",
+        "scene": ("站不起來，大多躺在床上", "assets/images/subsidy-guide/s-bed.webp",
+                  "長輩大多時間在床上，照顧的重點是躺得舒服、不長壓瘡，照顧的人也要省力、不傷腰。"),
         "aids": [
             ("電動照護床", "assets/images/subsidy-guide/bed.webp",
              "床頭、床腳和高度都能用遙控調，扶起身、換尿布、餵食都省力，兩側有床欄。",
@@ -3079,6 +3081,8 @@ AID_GUIDE_RESULTS = [
     },
     {
         "id": "no-walk",
+        "scene": ("能站，但沒辦法走", "assets/images/subsidy-guide/s-wc.webp",
+                  "扶著東西站得起來，移動多半靠輪椅。重點是安全地站起來，再移到輪椅、馬桶或椅子上。"),
         "aids": [
             ("起身扶手", "assets/images/subsidy-guide/rail.webp",
              "夾在床墊下，從床上坐起、站起來時手有地方撐，也能當床邊護欄。",
@@ -3105,6 +3109,8 @@ AID_GUIDE_RESULTS = [
     },
     {
         "id": "no-far",
+        "scene": ("能走，但走不遠", "assets/images/subsidy-guide/s-walk.webp",
+                  "在家扶著還能走，出門走一段就累。家裡多一個支撐，出門備一台輪椅，就能放心出去走走。"),
         "aids": [
             ("四腳拐", "assets/images/subsidy-guide/cane.webp",
              "比單腳拐杖穩，適合一手需要扶、平衡稍差的人；拿在健側（比較有力的那一手）。",
@@ -3125,7 +3131,9 @@ AID_GUIDE_RESULTS = [
     },
 ]
 
-# 三題都回答「能」：輔具（格式同上）與居家安全重點
+# 三題都回答「能」：情境、輔具（格式同上）與居家安全重點
+AID_GUIDE_OK_SCENE = ("走得穩，能自己出門", "assets/images/assistive-guide/walk-out.webp",
+                      "行動還不錯！現在把家裡的防跌做好，就能繼續自在地過日子。")
 AID_GUIDE_OK_AIDS = [
     ("拐杖", "assets/images/subsidy-guide/s-walk.webp",
      "走得遠但偶爾會晃時，出門帶一支拐杖多一個支撐點；拿在比較有力的那一手。",
@@ -3159,13 +3167,24 @@ def build_aid_guide_page():
               </div>
             </li>"""
 
-    # 右欄：每個結果一個面板
+    def scene(title, img, lead):
+        return f"""          <div class="fg-scene">
+            <img class="fg-scene-img" src="/{img}" alt="" loading="lazy" width="480" height="360">
+            <div class="fg-scene-text">
+              <p class="fg-scene-tag">依你的回答</p>
+              <h2 class="fg-scene-title">{esc(title)}</h2>
+              <p class="fg-scene-lead">{esc(lead)}</p>
+            </div>
+          </div>"""
+
+    # 右欄：每個結果一個面板，開頭先用情境照片和一句話說明是哪一種狀況
     panels = []
     for r in AID_GUIDE_RESULTS:
         aids = "\n".join(card(n, img, d, aid_guide_link(c, s), rent)
                          for n, img, d, c, s, rent in r["aids"])
         home = "\n".join(card(n, img, d) for n, img, d in r["home"])
         panels.append(f"""        <section class="fg-panel" id="{r['id']}" data-fg-panel>
+{scene(*r["scene"])}
           <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards">
 {aids}
@@ -3179,6 +3198,7 @@ def build_aid_guide_page():
     ok_aids = "\n".join(card(n, img, d, aid_guide_link(c, s), rent)
                         for n, img, d, c, s, rent in AID_GUIDE_OK_AIDS)
     panels.append(f"""        <section class="fg-panel" id="ok" data-fg-panel>
+{scene(*AID_GUIDE_OK_SCENE)}
           <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards fg-cards-home">
 {ok_aids}
@@ -3193,7 +3213,8 @@ def build_aid_guide_page():
     # 「不能」就是結果（可點），「能」往下接下一題；第 3 題的「能」也是結果。
     # 座標：第 i 題的中心 x = 100 + 70i、頂端 y = 176i；兩個答案在題目頂端下方 112px、左右各 70px。
     all_ids = "no-stand no-walk no-far ok"
-    questions = ["還能不能站？", "還能不能走？", "能不能走遠？"]
+    questions = ["能自己站起來嗎？", "能走幾步路嗎？", "能走到外面嗎？"]
+    captions = ["多半躺在床上", "移動靠輪椅", "走一段就累", "能自己出門"]   # 結果下方的小字
     no_ids = ["no-stand", "no-walk", "no-far"]
     yes_on = ["no-walk no-far ok", "no-far ok", "ok"]   # 走「能」這一支時要亮起的結果
     q_on = [all_ids, "no-walk no-far ok", "no-far ok"]
@@ -3209,22 +3230,23 @@ def build_aid_guide_page():
             parts.append(f'<path class="fg-t-line" data-on="{yes_on[i]}" d="M{rx} {py + 32} L{rx} {y + 176}"/>')
         parts.append(
             f'<g class="fg-t-q" data-on="{q_on[i]}">'
-            f'<rect x="{cx - 62}" y="{y}" width="124" height="52" rx="10"/>'
+            f'<rect x="{cx - 70}" y="{y}" width="140" height="52" rx="10"/>'
             f'<text x="{cx}" y="{y + 32}">{esc(q)}</text>'
-            f'<circle cx="{cx - 62}" cy="{y}" r="11"/><text class="fg-t-num" x="{cx - 62}" y="{y + 5}">{i + 1}</text></g>')
+            f'<circle cx="{cx - 70}" cy="{y}" r="11"/><text class="fg-t-num" x="{cx - 70}" y="{y + 5}">{i + 1}</text></g>')
 
-        def leaf(x, rid, label, w):
-            return (f'<a class="fg-t-leaf" href="#{rid}" data-fg-leaf="{rid}" aria-label="{label}：看適合的輔具">'
+        def leaf(x, rid, label, w, cap):
+            return (f'<a class="fg-t-leaf" href="#{rid}" data-fg-leaf="{rid}" aria-label="{label}，{cap}：看適合的輔具">'
                     f'<rect x="{x - w // 2}" y="{py}" width="{w}" height="32" rx="16"/>'
-                    f'<text x="{x}" y="{py + 21}">{label} ›</text></a>')
-        parts.append(leaf(lx, no_ids[i], "不能", 68))
+                    f'<text x="{x}" y="{py + 21}">{label} ›</text>'
+                    f'<text class="fg-t-cap" x="{x}" y="{py + 52}">{cap}</text></a>')
+        parts.append(leaf(lx, no_ids[i], "不能", 68, captions[i]))
         if i < 2:
             parts.append(f'<g class="fg-t-yes" data-on="{yes_on[i]}"><rect x="{rx - 24}" y="{py}" width="48" height="32" rx="16"/>'
                          f'<text x="{rx}" y="{py + 21}">能</text></g>')
         else:
-            parts.append(leaf(rx, "ok", "能", 56))
+            parts.append(leaf(rx, "ok", "能", 56, captions[3]))
     tree = f"""        <nav class="fg-tree" aria-label="判斷流程">
-          <svg class="fg-tree-svg" viewBox="-4 -14 348 516" role="group" aria-label="輔具挑選樹狀圖">
+          <svg class="fg-tree-svg" viewBox="-24 -14 388 540" role="group" aria-label="輔具挑選樹狀圖">
             {''.join(parts)}
           </svg>
         </nav>"""
