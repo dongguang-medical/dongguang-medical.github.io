@@ -1994,7 +1994,7 @@ def build_rental_page(products):
         ],
     }
     html_out = render_page(
-        title=f"醫療輔具租賃 — {SITE_NAME}",
+        title=f"台南輪椅、電動床、氣墊床租賃 — {SITE_NAME}",
         description=desc,
         path="rental/",
         og_type="website",
