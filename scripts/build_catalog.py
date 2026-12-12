@@ -3045,7 +3045,7 @@ def build_subsidy_guide_page():
 AID_GUIDE_NAME = "輔具挑選指南"                     # 小標、麵包屑、頁尾連結
 AID_GUIDE_TITLE = "要怎麼選擇適合的輔具？"                  # 大標
 AID_GUIDE_QUERY = "要怎麼挑選最適合的輔具"          # 民眾搜尋用的問句：放在 <title>、描述與結構化資料
-AID_GUIDE_SUBTITLE = "照長輩現在的狀況回答三個問題，幫你找到適合的輔具"  # 說明
+AID_GUIDE_SUBTITLE = "依使用者情況回答三個問題，幫你找到適合的輔具"  # 說明
 AID_GUIDE_NOTE = "本指南整理自東光店員多年長照經驗，僅供參考。"
 
 # 每個品項：(名稱, 照片, 說明, 主分類, 子分類, 可租借)
@@ -3214,13 +3214,13 @@ def build_aid_guide_page():
     # 座標：第 i 題的中心 x = 100 + 70i、頂端 y = 176i；兩個答案在題目頂端下方 112px、左右各 70px。
     all_ids = "no-stand no-walk no-far ok"
     questions = ["能自己站起來嗎？", "能走幾步路嗎？", "能走到外面嗎？"]
-    captions = ["多半躺在床上", "移動靠輪椅", "走一段就累", "能自己出門"]   # 結果下方的小字
     no_ids = ["no-stand", "no-walk", "no-far"]
     yes_on = ["no-walk no-far ok", "no-far ok", "ok"]   # 走「能」這一支時要亮起的結果
     q_on = [all_ids, "no-walk no-far ok", "no-far ok"]
     parts = []
     for i, q in enumerate(questions):
         cx, y = 100 + 70 * i, 176 * i
+        qw = 16 * len(q) + 32   # 題目框寬度跟著字數，左右各留 16px（字級 16px）
         py = y + 112   # 答案的頂端
         lx, rx = cx - 70, cx + 70
         parts.append(
@@ -3230,23 +3230,22 @@ def build_aid_guide_page():
             parts.append(f'<path class="fg-t-line" data-on="{yes_on[i]}" d="M{rx} {py + 32} L{rx} {y + 176}"/>')
         parts.append(
             f'<g class="fg-t-q" data-on="{q_on[i]}">'
-            f'<rect x="{cx - 70}" y="{y}" width="140" height="52" rx="10"/>'
+            f'<rect x="{cx - qw // 2}" y="{y}" width="{qw}" height="52" rx="10"/>'
             f'<text x="{cx}" y="{y + 32}">{esc(q)}</text>'
-            f'<circle cx="{cx - 70}" cy="{y}" r="11"/><text class="fg-t-num" x="{cx - 70}" y="{y + 5}">{i + 1}</text></g>')
+            f'<circle cx="{cx - qw // 2}" cy="{y}" r="11"/><text class="fg-t-num" x="{cx - qw // 2}" y="{y + 5}">{i + 1}</text></g>')
 
-        def leaf(x, rid, label, w, cap):
-            return (f'<a class="fg-t-leaf" href="#{rid}" data-fg-leaf="{rid}" aria-label="{label}，{cap}：看適合的輔具">'
+        def leaf(x, rid, label, w):
+            return (f'<a class="fg-t-leaf" href="#{rid}" data-fg-leaf="{rid}" aria-label="{label}：看適合的輔具">'
                     f'<rect x="{x - w // 2}" y="{py}" width="{w}" height="32" rx="16"/>'
-                    f'<text x="{x}" y="{py + 21}">{label} ›</text>'
-                    f'<text class="fg-t-cap" x="{x}" y="{py + 52}">{cap}</text></a>')
-        parts.append(leaf(lx, no_ids[i], "不能", 68, captions[i]))
+                    f'<text x="{x}" y="{py + 21}">{label} ›</text></a>')
+        parts.append(leaf(lx, no_ids[i], "不能", 68))
         if i < 2:
             parts.append(f'<g class="fg-t-yes" data-on="{yes_on[i]}"><rect x="{rx - 24}" y="{py}" width="48" height="32" rx="16"/>'
                          f'<text x="{rx}" y="{py + 21}">能</text></g>')
         else:
-            parts.append(leaf(rx, "ok", "能", 56, captions[3]))
+            parts.append(leaf(rx, "ok", "能", 56))
     tree = f"""        <nav class="fg-tree" aria-label="判斷流程">
-          <svg class="fg-tree-svg" viewBox="-24 -14 388 540" role="group" aria-label="輔具挑選樹狀圖">
+          <svg class="fg-tree-svg" viewBox="-4 -14 348 516" role="group" aria-label="輔具挑選樹狀圖">
             {''.join(parts)}
           </svg>
         </nav>"""
