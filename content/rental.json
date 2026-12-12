@@ -4,6 +4,7 @@
     {
       "name": "輪椅",
       "category": "行動輔具",
+      "aid": "wheelchair",
       "rent": 300,
       "unit": "月",
       "deposit": 1000,
@@ -14,6 +15,7 @@
     {
       "name": "輕量級輪椅",
       "category": "行動輔具",
+      "aid": "wheelchair-lightweight",
       "rent": 700,
       "unit": "月",
       "deposit": 2000,
@@ -24,6 +26,7 @@
     {
       "name": "骨科輪椅",
       "category": "行動輔具",
+      "aid": "wheelchair-orthopedic",
       "rent": 500,
       "unit": "月",
       "deposit": 1500,
@@ -34,6 +37,7 @@
     {
       "name": "躺式輪椅",
       "category": "行動輔具",
+      "aid": "wheelchair-reclining",
       "rent": 700,
       "unit": "月",
       "deposit": 2000,
@@ -44,6 +48,7 @@
     {
       "name": "電動床",
       "category": "個人照顧",
+      "aid": "electric-bed",
       "rent": 2000,
       "unit": "月",
       "deposit": 2000,
@@ -54,6 +59,7 @@
     {
       "name": "氧氣機（舊機）",
       "category": "呼吸與量測",
+      "aid": "oxygen-concentrator",
       "rent": 2500,
       "unit": "月",
       "deposit": 5000,
@@ -64,6 +70,7 @@
     {
       "name": "氧氣機（新機）",
       "category": "呼吸與量測",
+      "aid": "oxygen-concentrator",
       "rent": 3500,
       "unit": "月",
       "deposit": 5000,
@@ -74,6 +81,7 @@
     {
       "name": "氣動式噴霧器",
       "category": "呼吸與量測",
+      "aid": "nebulizer",
       "rent": 300,
       "unit": "月",
       "deposit": 1000,
@@ -84,6 +92,7 @@
     {
       "name": "單缸抽痰機",
       "category": "呼吸與量測",
+      "aid": "suction-machine",
       "rent": 500,
       "unit": "月",
       "deposit": 1000,
@@ -94,6 +103,7 @@
     {
       "name": "雙缸抽痰機",
       "category": "呼吸與量測",
+      "aid": "suction-machine",
       "rent": 800,
       "unit": "月",
       "deposit": 1000,
@@ -105,6 +115,7 @@
     {
       "name": "助行器",
       "category": "步行輔具",
+      "aid": "walker",
       "rent": 150,
       "unit": "月",
       "deposit": 300,
@@ -115,6 +126,7 @@
     {
       "name": "四腳拐",
       "category": "步行輔具",
+      "aid": "quad-cane",
       "rent": 100,
       "unit": "月",
       "deposit": 300,
@@ -125,6 +137,7 @@
     {
       "name": "腋下拐",
       "category": "步行輔具",
+      "aid": "underarm-crutches",
       "rent": 150,
       "unit": "月",
       "deposit": 300,
@@ -135,6 +148,7 @@
     {
       "name": "可折洗澡便器椅",
       "category": "個人照顧",
+      "aid": "commode-folding",
       "rent": 250,
       "unit": "月",
       "deposit": 1000,
@@ -145,6 +159,7 @@
     {
       "name": "有輪洗澡便器椅",
       "category": "個人照顧",
+      "aid": "commode-wheeled",
       "rent": 350,
       "unit": "月",
       "deposit": 1000,
@@ -155,6 +170,7 @@
     {
       "name": "有輪點滴架",
       "category": "個人照顧",
+      "aid": "iv-pole",
       "rent": 100,
       "unit": "月",
       "deposit": 500,
@@ -165,6 +181,7 @@
     {
       "name": "氣墊床",
       "category": "個人照顧",
+      "aid": "air-mattress",
       "rent": 1000,
       "unit": "月",
       "deposit": 2000,
@@ -176,6 +193,7 @@
     {
       "name": "血氧機",
       "category": "呼吸與量測",
+      "aid": "pulse-oximeter",
       "rent": 500,
       "unit": "月",
       "deposit": 2000,
@@ -186,6 +204,7 @@
     {
       "name": "躺椅",
       "category": "個人照顧",
+      "aid": "recliner",
       "rent": 50,
       "unit": "日",
       "deposit": 300,
@@ -197,6 +216,7 @@
     {
       "name": "十全小蜜蜂攜帶式氧氣機",
       "category": "呼吸與量測",
+      "aid": "portable-oxygen-concentrator",
       "rent": 6000,
       "unit": "月",
       "deposit": 10000,

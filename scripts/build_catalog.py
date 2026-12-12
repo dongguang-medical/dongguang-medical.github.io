@@ -18,12 +18,14 @@ build_catalog.py
   subsidy/guide/apply/index.html  長照補助指南：申請資格與流程
   subsidy/guide/calculate/index.html  長照補助指南：金額與計算（三件事、可選的核定單與試算、兩樣一起買的範例）
   assistive/guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
+  rental/index.html             租賃專區（點品項跳出介紹卡片）
+  rental/<代稱>/index.html       租賃輔具介紹頁（與彈出卡片同一份內容，讀 content/aids.json＋content/rental.json）
   subsidy/tool/index.html       長照補助文件生成工具（試算＋產生給付證明暨契約書）
   about/index.html              關於我們
 
 版面固定的頁面（首頁、關於我們、補助指南、輔具挑選指南）的 HTML 在 scripts/templates/，
 見下方「範本與頁首標題組」。
-  sitemap.xml                   首頁 + 分類 + 品牌 + 商品頁 + 文章
+  sitemap.xml                   首頁 + 分類 + 品牌 + 商品頁 + 文章 + 租賃輔具介紹頁
 
 用法：
   python3 scripts/build_catalog.py        # 在 repo 任意位置執行皆可
@@ -1860,10 +1862,212 @@ def build_subcategory_pages(products):
             out.write_text(html_out, encoding="utf-8")
 
 
-def build_rental_page(products):
-    """獨立租賃價目表，不混用販售商品的價格與 rentable 標記。"""
-    rental_data = json.loads((ROOT / "content/rental.json").read_text(encoding="utf-8"))
-    items = rental_data["items"]
+# ── 輔具介紹資料庫（content/aids.json）與租賃輔具介紹頁 ─────────────
+#
+# content/aids.json 是輔具介紹資料庫，輔具挑選指南與租賃介紹共用（欄位說明見該檔開頭 _說明）。
+# content/rental.json 的租賃品項用 aid 指到資料庫的代稱；同一個輔具可以有多個租賃品項
+# （例如製氧機的新機、舊機），介紹頁會把它們列在同一張價目表。
+# 介紹內容同一份 HTML 用在兩個地方：
+#   /rental/<代稱>/      獨立頁（給搜尋引擎、分享連結、沒有 JS 的瀏覽器）
+#   租賃專區的彈出卡片   <template> 裡放同樣的內容，assets/js/rental.js 點卡片時打開，網址列同步換成獨立頁網址
+# 樣式在 assets/css/rental.css 的「輔具介紹」區塊。
+
+_AIDS = None
+_RENTAL_ITEMS = None
+
+
+def load_aids():
+    global _AIDS
+    if _AIDS is None:
+        data = json.loads((ROOT / "content/aids.json").read_text(encoding="utf-8"))
+        _AIDS = data["aids"]
+        for aid_id, aid in _AIDS.items():
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", aid_id):
+                raise ValueError(f"content/aids.json 的代稱只能用小寫英文、數字與連字號：{aid_id}")
+            if not aid.get("name") or not aid.get("summary"):
+                raise ValueError(f"content/aids.json 的 {aid_id} 缺少 name 或 summary")
+            img = aid.get("guide_image")
+            if img and not (ROOT / img).is_file():
+                raise ValueError(f"content/aids.json 的 {aid_id} 找不到照片：{img}")
+    return _AIDS
+
+
+def load_rental_items():
+    global _RENTAL_ITEMS
+    if _RENTAL_ITEMS is None:
+        _RENTAL_ITEMS = json.loads((ROOT / "content/rental.json").read_text(encoding="utf-8"))["items"]
+        aids = load_aids()
+        for item in _RENTAL_ITEMS:
+            if item.get("aid") not in aids:
+                raise ValueError(f'content/rental.json 的「{item["name"]}」aid 欄位要填 content/aids.json 裡的代稱'
+                                 f'（目前是 {item.get("aid")!r}）')
+    return _RENTAL_ITEMS
+
+
+def rental_by_aid():
+    """{輔具代稱: [租賃品項, …]}，依 rental.json 的順序。"""
+    out = {}
+    for item in load_rental_items():
+        out.setdefault(item["aid"], []).append(item)
+    return out
+
+
+def rental_self_pay(item, pct):
+    """每月自付金額（算法同 assets/js/rental.js）；沒有補助時回傳 None。"""
+    cap = item.get("subsidy")
+    if cap is None:
+        return None
+    base = min(item["rent"], cap)
+    gov = base if item.get("subsidy_note") == "免部分負擔" else base - (base * pct // 100)
+    return item["rent"] - gov
+
+
+def rental_aid_faq(aid, items):
+    """常見問題：資料庫寫的題目，加上依 rental.json 自動產生的租金、長照補助兩題。"""
+    kw = aid.get("keyword") or aid["name"]
+    period = "一天" if all(i["unit"] == "日" for i in items) else "一個月"
+    prices = "、".join(f'{i["name"]}每{i["unit"]} {i["rent"]:,} 元（押金 {i["deposit"]:,} 元）' for i in items)
+    faq = [(f"台南租{kw}{period}多少錢？",
+            f"東光醫療器材（台南市立醫院對面）{prices}。租期、配件與運送費用請洽門市確認。")]
+    capped = [i for i in items if i.get("subsidy") is not None]
+    if capped:
+        free = [i for i in capped if i.get("subsidy_note") == "免部分負擔"]
+        paid = [i for i in capped if i not in free]
+        rules = []
+        if paid:
+            rules.append("、".join(f'{i["name"]}每月補助上限 {i["subsidy"]:,} 元' for i in paid)
+                         + "，上限內依身分自付 0%、10% 或 30%")
+        if free:
+            rules.append("、".join(f'{i["name"]}每月補助上限 {i["subsidy"]:,} 元' for i in free)
+                         + "，上限內全額補助、不用部分負擔")
+        pays = "、".join(f'{i["name"]}每月約自付 {rental_self_pay(i, 30):,} 元' for i in capped)
+        faq.append((f"租{kw}可以申請長照補助嗎？",
+                    "可以。須先由照管專員到府評估，核定為長照失能等級 2～8 級，才能用長照額度補助輔具租賃"
+                    f"（還沒申請可撥長照專線 1966）。{'；'.join(rules)}；超過上限的租金自付。"
+                    f"以一般戶為例，{pays}。實際金額以核定結果為準。"))
+    else:
+        faq.append((f"租{kw}可以申請長照補助嗎？", "這項租賃目前沒有長照補助，租金需自付。"))
+    return [tuple(q) for q in aid.get("faq", [])] + faq
+
+
+def rental_aid_detail(aid_id, aid, items, articles_by_slug, sec="h2"):
+    """介紹內容（獨立頁與彈出卡片共用）。sec：段落標題的層級（獨立頁 h2、彈出卡片 h3）。"""
+    first = items[0]
+    illus = "器材示意圖" if first.get("illustration") else ""
+    rows = []
+    for i in items:
+        cap = i.get("subsidy")
+        cap_txt = (f'每月最高 {cap:,} 元' + ("<small>免部分負擔</small>" if i.get("subsidy_note") == "免部分負擔" else "")
+                   if cap is not None else "無")
+        rows.append(f'<tr><th scope="row">{esc(i["name"])}</th>'
+                    f'<td><strong>{i["rent"]:,}</strong> 元／{esc(i["unit"])}</td>'
+                    f'<td>{i["deposit"]:,} 元</td><td>{cap_txt}</td></tr>')
+    forms = "".join(
+        f'<a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(i["name"]))}" target="_blank" rel="noopener" '
+        f'aria-label="填寫預約表單：{esc(i["name"])}（開啟 Google 表單，新視窗）">'
+        f'{"填寫預約表單" if len(items) == 1 else "預約" + esc(i["name"])}<span aria-hidden="true">↗</span></a>'
+        for i in items)
+
+    def ul(lines):
+        return '<ul class="aid-list">' + "".join(f"<li>{esc(t)}</li>" for t in lines) + "</ul>"
+
+    parts = [f'''<div class="aid-top">
+  <figure class="aid-photo"><img src="/{esc(first["image"])}" alt="{esc(first["name"])}{illus}" width="400" height="300" loading="lazy" decoding="async">{f"<figcaption>{illus}</figcaption>" if illus else ""}</figure>
+  <div class="aid-info">
+    <p class="aid-intro">{esc(aid.get("intro") or aid["summary"])}</p>
+    <table class="aid-price">
+      <thead><tr><th scope="col">品項</th><th scope="col">租金</th><th scope="col">押金</th><th scope="col">長照補助</th></tr></thead>
+      <tbody>{"".join(rows)}</tbody>
+    </table>
+    <p class="aid-price-note">租期、配件與運送費用請洽門市確認；長照補助須先經評估核定。<a class="link-text" href="/subsidy/guide/calculate/">補助怎麼算</a></p>
+    <div class="aid-actions">{forms}<a class="aid-call" href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a></div>
+  </div>
+</div>''']
+    if aid.get("who"):
+        parts.append(f'<section class="aid-sec"><{sec}>適合誰</{sec}>{ul(aid["who"])}</section>')
+    if aid.get("tips"):
+        parts.append(f'<section class="aid-sec"><{sec}>挑選與使用重點</{sec}>{ul(aid["tips"])}</section>')
+    faq = "".join(f'<details class="aid-faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
+                  for q, a in rental_aid_faq(aid, items))
+    parts.append(f'<section class="aid-sec"><{sec}>常見問題</{sec}>{faq}</section>')
+    more = []
+    for slug in aid.get("articles", []):
+        art = articles_by_slug.get(slug)
+        if art:
+            more.append(f'<li><a class="link-text" href="/articles/{slug}/">{esc(art["title"])}</a></li>')
+    if aid.get("products"):
+        more.append(f'<li><a class="link-text" href="{aid_guide_link(*aid["products"])}">'
+                    f'看{esc(aid["products"][-1])}相關商品</a></li>')
+    if more:
+        parts.append(f'<section class="aid-sec"><{sec}>延伸閱讀</{sec}><ul class="aid-list">{"".join(more)}</ul></section>')
+    return f'<div class="aid-detail">\n' + "\n".join(parts) + "\n</div>"
+
+
+def build_rental_aid_pages(articles):
+    """每個有租賃品項的輔具一頁 /rental/<代稱>/；回傳代稱清單（給 sitemap）。"""
+    aids, groups = load_aids(), rental_by_aid()
+    articles_by_slug = {a["slug"]: a for a in articles}
+    for aid_id, items in groups.items():
+        aid = aids[aid_id]
+        kw = aid.get("keyword") or aid["name"]
+        bc = [("首頁", "/"), ("租賃專區", "/rental/"), (f"{kw}租賃", None)]
+        others = "".join(
+            f'<li><a href="/rental/{o}/">{esc(aids[o].get("keyword") or aids[o]["name"])}</a></li>'
+            for o in groups if o != aid_id)
+        main = f"""    <div class="cat-section rental-page aid-page">
+      <div class="cat-container">
+        {breadcrumb(bc)}
+        <header class="aid-head">
+{page_heading(eyebrow="租賃專區", title=esc(f"{kw}租賃"), lead=esc(aid["summary"]), indent="          ")}
+        </header>
+        {rental_aid_detail(aid_id, aid, items, articles_by_slug)}
+        <nav class="aid-others" aria-label="其他租賃輔具">
+          <h2>其他租賃輔具</h2>
+          <ul>{others}</ul>
+          <p><a class="link-more" href="/rental/">← 回租賃專區</a></p>
+        </nav>
+      </div>
+    </div>
+"""
+        low = min(i["rent"] for i in items)
+        unit = items[0]["unit"]
+        desc = (f"台南{kw}出租：{aid['summary']}東光醫療器材租金每{unit} {low:,} 元起"
+                + ("，可用長照補助" if any(i.get("subsidy") is not None for i in items) else "")
+                + f"。台南市立醫院對面，電話 {PHONE_DISPLAY}。")
+        faq = rental_aid_faq(aid, items)
+        url = f"{BASE_URL}/rental/{aid_id}/"
+        jsonld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "name": f"{kw}租賃", "url": url, "description": desc, "inLanguage": "zh-Hant"},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+            breadcrumb_jsonld(bc),
+        ]}
+        html_out = render_page(
+            title=(f"台南{kw}租賃｜租金、押金與長照補助 — {SITE_NAME}"
+                   if any(i.get("subsidy") is not None for i in items)
+                   else f"台南{kw}租賃｜租金與押金 — {SITE_NAME}"),
+            description=desc,
+            path=f"rental/{aid_id}/",
+            extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
+            og_type="website",
+            og_image=f"{BASE_URL}/{items[0]['image']}",
+            jsonld=jsonld,
+            main_html=main,
+            active_url="/rental/",
+            extra_css=(f'  <link rel="stylesheet" href="/assets/css/rental.css?v='
+                       f'{_content_hash(("assets/css/rental.css",))}">'),
+        )
+        out = ROOT / "rental" / aid_id / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html_out, encoding="utf-8")
+    return list(groups)
+
+
+def build_rental_page(products, articles=()):
+    """獨立租賃價目表，不混用販售商品的價格與 rentable 標記。
+    點品項名稱或「看介紹」會跳出該輔具的介紹卡片（內容同 /rental/<代稱>/，見 build_rental_aid_pages）。"""
+    items = load_rental_items()
+    aids = load_aids()
     # 租賃分類（依此順序顯示）
     categories = ["行動輔具", "步行輔具", "個人照顧", "呼吸與量測"]
     # 分類錨點代稱：租賃頁分類連結為 /rental/#代稱，分享出去的連結靠它，定了就不要改；
@@ -1916,15 +2120,17 @@ def build_rental_page(products):
             stock_txt = f"尚有 {stock} 件" if stock > 0 else "暫無庫存"
             # 庫存標籤疊在照片左上角
             figure = figure.replace("</figure>", f'<span class="rental-stock">{stock_txt}</span></figure>')
+            aid_url = f'/rental/{item["aid"]}/'
             cards.append(f'''<article class="rental-card{'' if stock else ' is-out'}"{attrs}>
                 <div class="rental-card-title">
-                  <h3>{esc(item["name"])}</h3>
+                  <h3><a href="{aid_url}" data-aid="{item["aid"]}">{esc(item["name"])}</a></h3>
                 </div>
                 {figure}
                 <div class="rental-card-body">
                   <p class="rental-price"><span class="rental-price-label js-label">原租金</span><strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}</small></p>
                   <p class="rental-calc">{calc}</p>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
+                  <a class="rental-card-more link-more" href="{aid_url}" data-aid="{item["aid"]}">看介紹與常見問題 →</a>
                   <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="填寫預約表單：{esc(item["name"])}（開啟 Google 表單，新視窗）">填寫預約表單<span aria-hidden="true">↗</span></a>
                 </div>
               </article>''')
@@ -1943,6 +2149,13 @@ def build_rental_page(products):
     id_list = ("<li>第一類：自付 0%（含列冊低收入戶、列冊中低收入戶）</li>"
                "<li>第二類：自付 10%</li><li>第三類（一般戶）：自付 30%</li>")
     footnote = "圖片為示意，租期、配件與運送費用請洽門市確認。"
+    # 彈出卡片的內容：每個輔具一個 <template>，內容與獨立頁相同（標題降一級）
+    articles_by_slug = {a["slug"]: a for a in articles}
+    aid_templates = "\n".join(
+        f'    <template id="aid-tpl-{aid_id}"><p class="page-eyebrow">租賃專區</p>'
+        f'<h2 class="aid-dialog-title" id="aid-dialog-title">{esc((aids[aid_id].get("keyword") or aids[aid_id]["name"]) + "租賃")}</h2>'
+        f'{rental_aid_detail(aid_id, aids[aid_id], group, articles_by_slug, sec="h3")}</template>'
+        for aid_id, group in rental_by_aid().items())
     bc = [("首頁", "/"), ("租賃專區", None)]
     main = f"""    <div class="cat-section rental-page">
       <div class="cat-container">
@@ -1978,6 +2191,13 @@ def build_rental_page(products):
         </div>
       </div>
     </div>
+    <dialog class="aid-dialog" id="aid-dialog" aria-labelledby="aid-dialog-title">
+      <button type="button" class="aid-dialog-close" aria-label="關閉介紹">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="aid-dialog-body"></div>
+    </dialog>
+{aid_templates}
 """
     desc = (f"台南東光醫療器材租賃專區：{len(items)} 項輪椅、電動床、氣墊床、氧氣機、抽痰機等"
             "輔具的租金、押金與長照補助試算，可線上預約詢問或來電確認庫存。")
@@ -3056,30 +3276,15 @@ AID_GUIDE_QUERY = "要怎麼挑選最適合的輔具"          # 民眾搜尋用
 AID_GUIDE_SUBTITLE = "依使用者情況回答三個問題，幫你找到適合的輔具"  # 說明
 AID_GUIDE_NOTE = "本指南整理自東光店員多年長照經驗，僅供參考。"
 
-# 每個品項：(名稱, 照片, 說明, 主分類, 子分類, 可租借)
-# 子分類有上架商品時連到子分類頁，否則連主分類頁（見 aid_guide_link()）
+# aids：輔具代稱，名稱、照片、說明、相關商品分類都在 content/aids.json（與租賃介紹共用）；
+# 有租賃品項的輔具會加「可租借」標籤，連到該輔具的租賃介紹頁。
+# 相關商品：子分類有上架商品時連到子分類頁，否則連主分類頁（見 aid_guide_link()）
 AID_GUIDE_RESULTS = [
     {
         "id": "no-stand",
         "scene": ("站不起來，大多躺在床上", "assets/images/subsidy-guide/s-bed.webp",
                   ("使用者大多時間在床上。", "照顧重點是躺得舒服、不長壓瘡，照顧的人也省力、不傷腰。")),
-        "aids": [
-            ("電動照護床", "assets/images/subsidy-guide/bed.webp",
-             "床頭、床腳和高度都能用遙控調，扶起身、換尿布、餵食都省力，兩側有床欄。",
-             "臥床照護", "電動照護床", True),
-            ("氣墊床", "assets/images/subsidy-guide/mattress.webp",
-             "長時間躺床容易壓瘡，氣墊會輪流充氣分散壓力，鋪在床墊上就能用。",
-             "臥床照護", "氣墊床", True),
-            ("移位腰帶", "assets/images/subsidy-guide/belt.webp",
-             "從床移到輪椅、便盆椅時繫在腰上，照顧者有地方抓，比拉手臂安全。",
-             "臥床照護", "移位輔具", False),
-            ("躺式輪椅", "assets/images/subsidy-guide/wcrecline.webp",
-             "坐不穩、需要半躺的人外出就醫用，椅背和腳靠都能調角度。",
-             "行動輔具", "輪椅", True),
-            ("便盆椅（有輪）", "assets/images/products/bathroom-commode-wheeled.jpg",
-             "放在床邊就能如廁，有輪子的款式還能直接推進浴室坐著洗澡。",
-             "衛浴與居家安全", "便盆椅", True),
-        ],
+        "aids": ["electric-bed", "air-mattress", "transfer-belt", "wheelchair-reclining", "commode-wheeled"],
         "home": [
             ("移除門檻、架斜坡", "assets/images/assistive-guide/ramp.webp",
              "房間、浴室、大門的門檻是輪椅和便盆椅最大的阻礙，可以拆除、墊平或加斜坡板。"),
@@ -3091,23 +3296,7 @@ AID_GUIDE_RESULTS = [
         "id": "no-walk",
         "scene": ("能站，但沒辦法走", "assets/images/subsidy-guide/s-wc.webp",
                   ("扶著東西站得起來，移動多半靠輪椅。", "重點是安全地站起來，再移到輪椅、馬桶或椅子上。")),
-        "aids": [
-            ("起身扶手", "assets/images/subsidy-guide/rail.webp",
-             "夾在床墊下，從床上坐起、站起來時手有地方撐，也能當床邊護欄。",
-             "臥床照護", "床邊配件", False),
-            ("助行器", "assets/images/subsidy-guide/walker.webp",
-             "四支腳著地最穩，用來練習站立、在房間內短距離移動。",
-             "行動輔具", "助行器", True),
-            ("輪椅", "assets/images/subsidy-guide/wc.webp",
-             "移動主要靠輪椅；站得起來的人可以自己從輪椅轉到馬桶、椅子。",
-             "行動輔具", "輪椅", True),
-            ("便盆椅", "assets/images/subsidy-guide/commode.webp",
-             "放床邊，半夜不用摸黑走去廁所。",
-             "衛浴與居家安全", "便盆椅", True),
-            ("洗澡椅", "assets/images/subsidy-guide/stool.webp",
-             "坐著洗澡，避免在濕滑的浴室裡久站。",
-             "衛浴與居家安全", "洗澡椅", False),
-        ],
+        "aids": ["bed-rail", "walker", "wheelchair", "commode-folding", "shower-chair"],
         "home": [
             ("馬桶、浴室加裝扶手", "assets/images/subsidy-guide/s-bath.webp",
              "馬桶旁、淋浴區裝牢固的扶手，坐下和站起時有地方抓；毛巾架、門把不能代替扶手。"),
@@ -3119,17 +3308,7 @@ AID_GUIDE_RESULTS = [
         "id": "no-far",
         "scene": ("能走，但走不遠", "assets/images/subsidy-guide/s-walk.webp",
                   ("在家扶著還能走，出門走一段就累。", "家裡多一個支撐，出門備一台輪椅，就能放心出去走走。")),
-        "aids": [
-            ("四腳拐", "assets/images/subsidy-guide/cane.webp",
-             "比單腳拐杖穩，適合一手需要扶、平衡稍差的人；拿在健側（比較有力的那一手）。",
-             "行動輔具", "拐杖", True),
-            ("助行車", "assets/images/subsidy-guide/rollator.webp",
-             "有輪子、手煞車和座椅，推著走比較省力，走累了可以就地坐下休息。",
-             "行動輔具", "助行車", False),
-            ("輕量輪椅", "assets/images/subsidy-guide/wclight.webp",
-             "就醫、出遊等遠距離時用，重量輕、好收折，放得進汽車後車廂。",
-             "行動輔具", "輪椅", True),
-        ],
+        "aids": ["quad-cane", "rollator", "wheelchair-lightweight"],
         "home": [
             ("樓梯、走道加扶手", "assets/images/assistive-guide/stair-rail.webp",
              "樓梯兩側和常走的走道裝連續扶手，走累時隨時有地方扶。"),
@@ -3142,11 +3321,7 @@ AID_GUIDE_RESULTS = [
 # 三題都回答「能」：情境、輔具（格式同上）與居家安全重點
 AID_GUIDE_OK_SCENE = ("走得穩，能自己出門", "assets/images/assistive-guide/walk-out.webp",
                       ("行動還不錯！", "現在把家裡的防跌做好，就能繼續自在地過日子。"))
-AID_GUIDE_OK_AIDS = [
-    ("拐杖", "assets/images/subsidy-guide/s-walk.webp",
-     "走得遠但偶爾會晃時，出門帶一支拐杖多一個支撐點；拿在比較有力的那一手。",
-     "行動輔具", "拐杖", False),
-]
+AID_GUIDE_OK_AIDS = ["cane"]
 AID_GUIDE_OK = [
     ("地面保持乾燥、不堆雜物", "浴室鋪防滑墊，走道上的電線、地毯邊角、雜物收好。"),
     ("夜間留一盞燈", "床邊到廁所的路線裝小夜燈或感應燈，起夜時看得清楚。"),
@@ -3154,8 +3329,8 @@ AID_GUIDE_OK = [
 ]
 
 
-def aid_guide_link(cat, sub):
-    if sub in NAV_SUBS.get(cat, []):
+def aid_guide_link(cat, sub=""):
+    if sub and sub in NAV_SUBS.get(cat, []):
         return url_path(f"category/{cat}/{sub}/")
     return url_path(f"category/{cat}/")
 
@@ -3163,8 +3338,18 @@ def aid_guide_link(cat, sub):
 def build_aid_guide_page():
     bc = [("首頁", "/"), (AID_GUIDE_NAME, None)]
 
-    def card(name, img, desc, link=None, rentable=False):
-        badge = ('<a class="fg-card-badge" href="/rental/">可租借</a>' if rentable else "")
+    aids, rental = load_aids(), rental_by_aid()
+
+    def aid_card(aid_id):
+        aid = aids[aid_id]
+        if not aid.get("guide_image"):
+            raise ValueError(f"content/aids.json 的 {aid_id} 缺少 guide_image（輔具挑選指南要用）")
+        return card(aid["name"], aid["guide_image"], aid["summary"],
+                    aid_guide_link(*aid["products"]) if aid.get("products") else None,
+                    f"/rental/{aid_id}/" if aid_id in rental else None)
+
+    def card(name, img, desc, link=None, rental_url=None):
+        badge = (f'<a class="fg-card-badge" href="{rental_url}">可租借</a>' if rental_url else "")
         more = (f'<a class="fg-card-link link-more" href="{link}">看相關商品 →</a>' if link else "")
         return f"""            <li class="fg-card">
               <div class="fg-card-img"><img src="/{img}" alt="{esc(name)}" loading="lazy" width="360" height="270"></div>
@@ -3188,14 +3373,13 @@ def build_aid_guide_page():
     # 右欄：每個結果一個面板，開頭先用情境照片和一句話說明是哪一種狀況
     panels = []
     for r in AID_GUIDE_RESULTS:
-        aids = "\n".join(card(n, img, d, aid_guide_link(c, s), rent)
-                         for n, img, d, c, s, rent in r["aids"])
+        aid_cards = "\n".join(aid_card(a) for a in r["aids"])
         home = "\n".join(card(n, img, d) for n, img, d in r["home"])
         panels.append(f"""        <section class="fg-panel" id="{r['id']}" data-fg-panel>
 {scene(*r["scene"])}
           <h3 class="fg-sub">適合的輔具</h3>
           <ul class="fg-cards">
-{aids}
+{aid_cards}
           </ul>
           <h3 class="fg-sub">居家環境改善</h3>
           <ul class="fg-cards fg-cards-home">
@@ -3203,8 +3387,7 @@ def build_aid_guide_page():
           </ul>
         </section>""")
     ok_items = "\n".join(f"            <li><b>{esc(t)}</b>{esc(d)}</li>" for t, d in AID_GUIDE_OK)
-    ok_aids = "\n".join(card(n, img, d, aid_guide_link(c, s), rent)
-                        for n, img, d, c, s, rent in AID_GUIDE_OK_AIDS)
+    ok_aids = "\n".join(aid_card(a) for a in AID_GUIDE_OK_AIDS)
     panels.append(f"""        <section class="fg-panel" id="ok" data-fg-panel>
 {scene(*AID_GUIDE_OK_SCENE)}
           <h3 class="fg-sub">適合的輔具</h3>
@@ -3295,7 +3478,7 @@ def build_aid_guide_page():
     out.write_text(html_out, encoding="utf-8")
 
 
-def build_sitemap(products, brand_slugs=(), articles=()):
+def build_sitemap(products, brand_slugs=(), articles=(), rental_aids=()):
     today = date.today().isoformat()
     paths = ["", "category/", "rental/", "about/", "subsidy/tool/", "subsidy/guide/", "subsidy/guide/apply/", "subsidy/guide/calculate/", "assistive/guide/", "articles/"]
     paths += [f"category/{c}/" for c in CATEGORY_NAMES]
@@ -3304,6 +3487,7 @@ def build_sitemap(products, brand_slugs=(), articles=()):
     paths += [f"brand/{s}/" for s in brand_slugs]
     paths += [f"product/{p['slug']}/" for p in products]
     paths += [f"articles/{a['slug']}/" for a in articles]
+    paths += [f"rental/{a}/" for a in rental_aids]
     entries = "\n".join(
         f"  <url>\n    <loc>{BASE_URL}{url_path(p) if p else '/'}</loc>\n"
         f"    <lastmod>{today}</lastmod>\n  </url>"
@@ -3440,7 +3624,8 @@ def main():
     build_categories_page(products)
     build_category_pages(products)
     build_subcategory_pages(products)
-    build_rental_page(products)
+    build_rental_page(products, articles)
+    rental_aids = build_rental_aid_pages(articles)
     build_subsidy_page()
     build_subsidy_guide_page()
     build_aid_guide_page()
@@ -3450,16 +3635,16 @@ def main():
     build_articles_page(articles)
     build_article_pages(articles, products)
     build_search_index(products)
-    build_sitemap(products, brand_slugs, articles)
+    build_sitemap(products, brand_slugs, articles, rental_aids)
     build_robots()
     build_admin_preview_constants()
     sync_admin_scripts()
 
     rentable = sum(1 for p in products if p["rentable"])
-    pages = 10 + len(CATEGORIES) + len(brand_slugs) + len(products) + len(articles)
+    pages = 10 + len(CATEGORIES) + len(brand_slugs) + len(products) + len(articles) + len(rental_aids)
     print(f"✅ 產生完成：{pages} 個頁面（首頁 + 1 分類總覽 + 1 租賃專區 + 1 補助試算 + "
           f"3 補助指南 + 1 輔具挑選 + 1 關於我們 + 1 文章列表 + {len(CATEGORIES)} 分類 + {len(brand_slugs)} 品牌 + "
-          f"{len(products)} 商品 + {len(articles)} 文章）、"
+          f"{len(products)} 商品 + {len(articles)} 文章 + {len(rental_aids)} 租賃輔具介紹）、"
           "sitemap.xml、search-index.json")
     print(f"   其中可租賃 {rentable} 項")
 

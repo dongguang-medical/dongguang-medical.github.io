@@ -1,5 +1,7 @@
 /* 租賃專區
    1. 分類目錄：一次只顯示一類（同首頁「全部商品」）。手機（≤760px）與停用 JS 時全部列出，目錄是頁內錨點。
+   3. 輔具介紹：點品項名稱或「看介紹」跳出介紹卡片，網址列同步換成 /rental/<代稱>/（那是真的獨立頁，
+      重新整理或分享出去都打得開）；按上一頁或關閉就回到租賃專區。不支援 <dialog> 的瀏覽器直接開獨立頁。
    2. 補助身分：依所選身分試算補助與自付；預設「全額自費」，不套補助。
       算法同 build_catalog.py 註解：核定範圍 = min(租金, 上限)；自付 = floor(核定範圍 × 比率)。 */
 (function () {
@@ -55,6 +57,39 @@
         explain.open = false;
         explain.querySelector('summary').focus();
       }
+    });
+  }
+
+  // 輔具介紹彈出卡片
+  var dlg = document.getElementById('aid-dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    var body = dlg.querySelector('.aid-dialog-body');
+    var opener = null;
+    var openAid = function (aid, push) {
+      var tpl = document.getElementById('aid-tpl-' + aid);
+      if (!tpl) return false;
+      body.innerHTML = '';
+      body.appendChild(tpl.content.cloneNode(true));
+      if (!dlg.open) dlg.showModal();
+      body.scrollTop = 0;
+      if (push) { try { history.pushState({ aid: aid }, '', '/rental/' + aid + '/'); } catch (err) {} }
+      return true;
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-aid]');
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (openAid(a.dataset.aid, true)) { e.preventDefault(); opener = a; }
+    });
+    dlg.querySelector('.aid-dialog-close').addEventListener('click', function () { dlg.close(); });
+    // 點卡片外面的遮罩就關閉
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () {
+      if (history.state && history.state.aid) history.back();
+      if (opener) { opener.focus(); opener = null; }
+    });
+    window.addEventListener('popstate', function (e) {
+      if (e.state && e.state.aid) openAid(e.state.aid, false);
+      else if (dlg.open) dlg.close();
     });
   }
 

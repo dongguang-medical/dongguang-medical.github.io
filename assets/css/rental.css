@@ -43,6 +43,9 @@
 .rental-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
 .rental-card-title { align-self: end; padding: 16px 16px 0; }
 .rental-card h3 { font-size: var(--font-size-lg); font-weight: 700; line-height: 1.4; }
+.rental-card h3 a { color: inherit; text-decoration: none; }
+.rental-card h3 a:hover { color: var(--text-accent); }
+.rental-card-more { margin-top: 6px; font-size: var(--font-size-sm); }
 .rental-card-image { position: relative; aspect-ratio: 4 / 3; margin: 8px 0; padding: 0 12px; overflow: hidden; }
 .rental-card-image img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease; }
 .rental-card:hover .rental-card-image img { transform: scale(1.04); }
@@ -62,6 +65,56 @@
 .rental-card-link { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 44px; margin-top: 12px; border: 1px solid var(--accent); border-radius: var(--radius-lg); color: var(--text-accent); font-size: var(--font-size-base); font-weight: 700; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .rental-card-link:hover, .rental-card-link:focus-visible { background: var(--bg-button); border-color: var(--bg-button); color: var(--text-on-color); }
 .rental-footnote { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line-divider); color: var(--text-sub); font-size: var(--font-size-sm); }
+
+/* =====================================================
+   輔具介紹：/rental/<代稱>/ 獨立頁與租賃專區的彈出卡片共用 .aid-detail
+   ===================================================== */
+.aid-head { margin-bottom: 24px; }
+.aid-detail { max-width: 960px; }
+.aid-top { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.aid-photo { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 14px; background: var(--bg-card); box-shadow: var(--shadow-card); overflow: hidden; }
+.aid-photo img { display: block; width: 100%; height: 100%; padding: 12px; object-fit: contain; }
+.aid-photo figcaption { position: absolute; right: 12px; bottom: 6px; color: var(--text-sub); font-size: var(--font-size-sm); }
+.aid-intro { line-height: var(--line-height-base); }
+.aid-price { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: var(--font-size-base); font-variant-numeric: tabular-nums; }
+.aid-price th, .aid-price td { padding: 10px 8px; border-bottom: 1px solid var(--line-divider); text-align: left; vertical-align: top; }
+.aid-price thead th { background: var(--bg-tint); color: var(--text-sub); font-size: var(--font-size-sm); font-weight: 700; }
+.aid-price tbody th { font-weight: 700; }
+.aid-price strong { color: var(--text-accent); font-size: var(--font-size-md); }
+.aid-price small { display: block; color: var(--text-sub); font-size: var(--font-size-sm); }
+.aid-price-note { margin-top: 8px; color: var(--text-sub); font-size: var(--font-size-sm); }
+.aid-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.aid-actions .rental-card-link { align-self: auto; margin-top: 0; padding: 0 18px; }
+.aid-call { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: var(--radius-lg); background: var(--bg-button); color: var(--text-on-color); font-weight: 700; }
+.aid-call:hover, .aid-call:focus-visible { filter: var(--hover-darken); }
+.aid-sec { margin-top: 32px; }
+.aid-sec h2, .aid-sec h3 { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line-divider); font-size: var(--font-size-lg); font-weight: 700; }
+.aid-list { padding-left: 1.2em; list-style: disc; line-height: var(--line-height-base); }
+.aid-list li + li { margin-top: 4px; }
+.aid-list li::marker { color: var(--accent); }
+.aid-faq { border-bottom: 1px solid var(--line-divider); }
+.aid-faq summary { position: relative; padding: 12px 32px 12px 0; font-weight: 700; cursor: pointer; list-style: none; }
+.aid-faq summary::-webkit-details-marker { display: none; }
+.aid-faq summary::after { content: "+"; position: absolute; right: 6px; top: 10px; color: var(--text-accent); font-size: var(--font-size-lg); line-height: 1; }
+.aid-faq[open] summary::after { content: "−"; }
+.aid-faq p { padding: 0 0 14px; color: var(--text-main); line-height: var(--line-height-base); }
+.aid-others { max-width: 960px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-divider); }
+.aid-others h2 { margin-bottom: 12px; font-size: var(--font-size-md); }
+.aid-others ul { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.aid-others ul a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-border); border-radius: var(--radius-full); background: var(--bg-card); color: var(--text-main); font-size: var(--font-size-sm); }
+.aid-others ul a:hover { border-color: var(--accent); color: var(--text-accent); }
+
+/* 彈出卡片：點租賃品項時打開，網址列同步換成 /rental/<代稱>/（assets/js/rental.js） */
+html:has(.aid-dialog[open]) { overflow: hidden; }
+.aid-dialog { width: min(880px, calc(100% - 2 * var(--page-gutter))); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0; border-radius: 14px; background: var(--bg-card); box-shadow: var(--shadow-hover); color: var(--text-main); overflow: hidden; }
+.aid-dialog::backdrop { background: var(--bg-scrim); }
+.aid-dialog[open] { display: flex; flex-direction: column; }
+.aid-dialog-body { padding: 28px 32px 32px; overflow-y: auto; overscroll-behavior: contain; }
+.aid-dialog-title { margin: 0 48px 20px 0; font-size: var(--font-size-xl); font-weight: 700; line-height: 1.35; }
+.aid-dialog .aid-top { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; }
+.aid-dialog-close { position: absolute; right: 12px; top: 12px; z-index: 1; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-full); background: var(--bg-card); color: var(--text-sub); cursor: pointer; }
+.aid-dialog-close:hover { color: var(--text-accent); }
+.aid-dialog-close:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .rental-side, .rental-card, .rental-card-image img, .rental-card-link { transition: none; }
@@ -97,7 +150,16 @@
   .rental-panel + .rental-panel { margin-top: 28px; }
   .rental-panel-title.visually-hidden { position: static; width: auto; height: auto; margin: 0 0 12px; overflow: visible; clip: auto; white-space: normal; font-size: var(--font-size-md); }
 }
+@media (max-width: 760px) {
+  .aid-top, .aid-dialog .aid-top { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .aid-photo { max-width: 400px; }
+}
 @media (max-width: 600px) {
+  .aid-dialog { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 14px 14px 0 0; }
+  .aid-dialog-body { padding: 20px 16px 24px; }
+  .aid-dialog-title { font-size: var(--font-size-lg); }
+  .aid-price th, .aid-price td { padding: 8px 4px; font-size: var(--font-size-sm); }
+  .aid-actions > a { flex: 1 1 100%; }
   .rental-identity select { min-width: 0; }
   .rental-card { border-radius: 12px; }
   .rental-card-title { padding: 12px 10px 0; }
