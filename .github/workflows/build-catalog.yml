@@ -9,6 +9,7 @@ on:
       - 'assets/uploads/**'  # 商品圖片變更
       - 'scripts/**'         # 產生器變更
       - 'admin/*.js'         # 後台自製 JS 變更（更新 admin/index.html 的版本號）
+      - '.github/workflows/build-catalog.yml'  # 建置流程本身變更
 
 permissions:
   contents: write            # 需要寫入產出的靜態頁面
