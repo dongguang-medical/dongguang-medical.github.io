@@ -384,3 +384,4 @@
 .lt .gtable .cur{background:var(--bg-tint);color:var(--text-main);font-weight:700}
 .lt .gtable thead .cur{color:var(--text-accent)}
 @media(max-width:600px){.lt .gtable{font-size:var(--font-size-sm)}.lt .gtable th,.lt .gtable td{padding:8px 6px}.lt .gtable tbody th{white-space:normal;width:5em}.lt .gtable td{width:auto}}
+.lt .pstep .no{color:var(--text-accent)} /* 「不能」用橘色粗體強調 */
