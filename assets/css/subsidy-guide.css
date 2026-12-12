@@ -332,7 +332,7 @@
 /* 格子之間拉開距離，但每一格本身不撐高；選中時外框左右放寬、上下貼近文字 */
 .lt .slipL .paper{display:flex;flex-direction:column;gap:12px}
 .lt .slipL .paper .srow{padding:8px 14px;margin-inline:-10px;width:auto}
-@media(max-width:760px){.lt .slipwrap{grid-template-areas:'L' 'R' 'S'}.lt .slipL .paper{gap:4px}}
+@media(max-width:760px){.lt .slipwrap{grid-template-areas:'L' 'R' 'S'}.lt .slipL .paper{gap:10px}.lt .slipL .paper .srow+.srow::before{top:-6px}}
 /* 總共要付多少：上排標題＋售價拉桿，中間整排長條圖，下排左邊結果、右邊額度 */
 .lt .sumtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:center;margin-bottom:18px}
 .lt .sumtop .sumh{margin:0}
@@ -352,3 +352,13 @@
 .lt .sumprice input{grid-column:1/-1;grid-row:2}
 .lt .sumres .vsum{font-size:var(--font-size-lg)}
 }
+/* 組別說明：上排罐子＋金額，下排條件整排（電腦、手機一樣） */
+.lt .p1grid{grid-template-columns:96px minmax(0,1fr);grid-template-areas:'jar cap' 'rows rows';gap:4px 16px}
+.lt .p1grid .jar{width:96px}
+.lt .p1grid .jarcap{align-self:center}
+.lt .p1grid .rows{margin-top:10px}
+.lt .p1grid .jar text{display:none} /* 罐子縮小後字太小，下面的條件已寫明 */
+/* 格子之間的虛線放在間隔正中間（不屬於格子本身），選中的外框畫在格子內側，兩者不會疊在一起 */
+.lt .slipL .paper .srow{border-bottom:0;position:relative}
+.lt .slipL .paper .srow+.srow::before{content:"";position:absolute;left:10px;right:10px;top:-7px;border-top:1px dashed var(--line-border);pointer-events:none}
+.lt .slipL .paper .srow.on{outline-offset:-3px}
