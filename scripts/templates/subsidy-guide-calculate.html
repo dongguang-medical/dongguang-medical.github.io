@@ -93,28 +93,40 @@
   說明: 核定單上常常不只一樣。以第三類（自付 3 成）、第一組（4 萬），買照顧床和氣墊床為例（售價是舉例）：
   層級: h2
   }}
-  <div class="card extable-wrap">
-   <table class="extable">
-    <thead><tr><th scope="col"></th><th scope="col">照顧床 EH01</th><th scope="col">氣墊床 A款 EG01</th></tr></thead>
-    <tbody>
-     <tr><th scope="row">店家售價</th><td>12,000</td><td>9,000</td></tr>
-     <tr><th scope="row"><span class="sn">3</span>項目上限</th><td>8,000</td><td>8,000</td></tr>
-     <tr><th scope="row"><span class="sn">2</span>剩下的額度</th><td>40,000</td><td>32,000<small>扣掉照顧床的 8,000</small></td></tr>
-     <tr class="hl"><th scope="row">補助範圍<small>售價、上限、額度取最小的</small></th><td>8,000</td><td>8,000</td></tr>
-     <tr><th scope="row">超過上限，自己付</th><td>4,000</td><td>1,000</td></tr>
-     <tr><th scope="row"><span class="sn">1</span>部分負擔</th><td>8,000 × 3 成 ＝ 2,400</td><td>免部分負擔 0</td></tr>
-     <tr><th scope="row">政府付</th><td>5,600</td><td>8,000</td></tr>
-     <tr class="sum"><th scope="row">自己付</th><td>6,400<small>4,000 ＋ 2,400</small></td><td>1,000</td></tr>
-    </tbody>
-   </table>
+  <div class="exgrid">
+   <div class="card excard">
+    <p class="exhead"><b>照顧床 EH01</b><span>售價 <b>12,000</b> 元</span></p>
+    <div class="bar2 exbar" aria-hidden="true"><div class="s-gov" style="flex-basis:46.67%">政府</div><div class="s-me" style="flex-basis:20%">自付</div><div class="s-gap" style="flex-basis:33.33%">超過</div></div>
+    <ol class="exsteps">
+     <li><span class="k s-gap"></span><span>上限 8,000 元，超過的 <b>4,000</b> 元自己付</span></li>
+     <li><span class="k s-me"></span><span>剩下的 8,000 元，自付 3 成 <b>2,400</b> 元</span></li>
+     <li><span class="k s-gov"></span><span>其餘 <b>5,600</b> 元政府付</span></li>
+    </ol>
+    <p class="exyou">你付 4,000 ＋ 2,400 ＝ <b>6,400 元</b></p>
+    <p class="exq">從額度扣 8,000 元</p>
+   </div>
+   <div class="card excard">
+    <p class="exhead"><b>氣墊床 A款 EG01</b><span>售價 <b>9,000</b> 元</span></p>
+    <div class="bar2 exbar" aria-hidden="true"><div class="s-gov" style="flex-basis:88.89%">政府</div><div class="s-gap" style="flex-basis:11.11%"></div></div>
+    <ol class="exsteps">
+     <li><span class="k s-gap"></span><span>上限 8,000 元，超過的 <b>1,000</b> 元自己付</span></li>
+     <li><span class="k s-me"></span><span>氣墊床<b>免部分負擔</b>，自付 0 元</span></li>
+     <li><span class="k s-gov"></span><span>剩下的 <b>8,000</b> 元全部政府付</span></li>
+    </ol>
+    <p class="exyou">你付 <b>1,000 元</b></p>
+    <p class="exq">從額度扣 8,000 元</p>
+   </div>
   </div>
-  <ul class="rows big extotal">
-   <li><span>兩樣售價合計</span><span>21,000 元</span></li>
-   <li><span>政府付</span><span>13,600 元</span></li>
-   <li><span>自己付</span><span class="big">7,400 元</span></li>
-   <li><span>額度還剩</span><span>40,000 − 8,000 − 8,000 ＝ 24,000 元</span></li>
+  <div class="card exquota">
+   <p class="exhead"><b>4 萬額度怎麼扣</b><span>還剩 <b>24,000</b> 元</span></p>
+   <div class="qsplit" aria-hidden="true"><i class="q1" style="flex-basis:20%">照顧床</i><i class="q2" style="flex-basis:20%">氣墊床</i><i class="q3" style="flex-basis:60%">還剩 24,000</i></div>
+   <p class="pstep">兩樣各扣 8,000 元。扣的是補助範圍（政府付＋你的自付額），所以照顧床扣 8,000，不是政府付的 5,600；超過上限的錢不扣。額度不夠時，不夠的部分也要自己付。</p>
+  </div>
+  <ul class="exstats">
+   <li><span>兩樣售價</span><b>21,000 元</b></li>
+   <li><span>政府付</span><b>13,600 元</b></li>
+   <li class="you"><span>你付</span><b>7,400 元</b></li>
   </ul>
-  <div class="note">照顧床從額度扣的是補助範圍 <b>8,000</b> 元，不是政府付的 5,600 元。售價是舉例，實際依店家報價。</div>
  </div>
 </section>
 </div>
