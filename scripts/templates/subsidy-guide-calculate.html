@@ -22,8 +22,12 @@
 </section>
 <section class="aid-section" id="slip">
  <div class="aid-container">
-  <h2 class="aid-title">看懂核定單，算出你要付多少</h2>
-  <p class="lead">剛才說的三件事，就寫在單子上的 1、2、3。用下拉選單把單子選成跟你的一樣：點每一格看它是什麼意思，點「總共要付多少」看算出來的金額。</p>
+  {{heading
+  小標: 看懂核定單
+  大標: 算算你要付多少
+  說明: 剛才說的三件事，就寫在單子上的 1、2、3。用下拉選單把單子選成跟你的一樣：點每一格看它是什麼意思，點「總共要付多少」看算出來的金額。
+  層級: h2
+  }}
   <div class="slipwrap">
    <div>
     <div class="paper" id="paper">
@@ -35,7 +39,7 @@
      <div class="srow" data-k="2"><button class="sk" type="button" aria-pressed="false" aria-controls="sexp"><i>3</i><span>核定項目</span></button>
       <select id="sItem" aria-label="核定項目"></select></div>
      <div class="srow" data-k="3"><button class="sk" type="button" aria-pressed="false" aria-controls="sexp"><i>4</i><span>有效期限</span></button>
-      <select id="sExp" aria-label="有效期限"><option value="0">116 年 3 月 31 日（還沒過期）</option><option value="1">已經過期才買</option></select></div>
+      <span class="sv">125 年 6 月 30 日<small>台南原則上是核定後 6 個月內</small></span></div>
      <p class="stamp">示意</p>
     </div>
     <p class="photo-note">示意圖，實際表單格式依各縣市而不同。</p>
@@ -62,7 +66,6 @@
      <h3><span class="sn">1</span>長照身分：決定自己付幾成</h3>
      <ul class="rows" id="p0rows"></ul>
      <p class="pstep" id="p0step"></p>
-     <button class="tosum" type="button">看總共要付多少 →</button>
     </div>
     <div class="pane" id="pane1" hidden>
      <h3><span class="sn">2</span>給付組別：3 年總共能補多少</h3>
@@ -88,18 +91,15 @@
       <ul class="rows" id="qrows"></ul>
      </div>
      <p class="pstep" id="p1step"></p>
-     <button class="tosum" type="button">看總共要付多少 →</button>
     </div>
     <div class="pane" id="pane2" hidden>
      <h3><span class="sn">3</span>核定項目：這一樣最多補多少</h3>
      <div class="item" id="p2item"></div>
      <p class="pstep" id="p2step"></p>
-     <button class="tosum" type="button">看總共要付多少 →</button>
     </div>
     <div class="pane" id="pane3" hidden>
      <h3><span class="sn">4</span>有效期限：要在期限內買好</h3>
      <p class="pstep" id="p3step"></p>
-     <button class="tosum" type="button">看總共要付多少 →</button>
     </div>
    </div>
   </div>

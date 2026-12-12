@@ -242,6 +242,9 @@
   background:linear-gradient(45deg,transparent 50%,var(--text-sub) 50%) right 10px center/6px 6px no-repeat,linear-gradient(135deg,var(--text-sub) 50%,transparent 50%) right 4px center/6px 6px no-repeat,transparent}
 .lt .paper select:focus,.lt .paper select:focus-visible{outline:none;border-bottom-color:var(--accent)}
 .lt .paper .sk:focus-visible{outline:none}
+/* 有效期限只是寫在單子上的字，不能選 */
+.lt .paper .sv{display:block;padding:4px 0;font-weight:700;font-size:var(--font-size-md);color:var(--text-main)}
+.lt .paper .sv small{display:block;font-weight:400;font-size:var(--font-size-sm);color:var(--text-sub)}
 
 
 .lt .slipwrap{align-items:start}
@@ -276,7 +279,7 @@
 .lt .ftable th,.lt .ftable td,.lt .ftable tbody tr:last-child>*{padding:0;border:0}
 .lt .ftable tbody td:nth-child(2){margin:4px 0 2px}
 }
-@media(max-width:480px){.lt .paper .srow{grid-template-columns:minmax(0,1fr);gap:4px}.lt .paper select{padding-left:44px;background-position:right 10px center,right 4px center}}
+@media(max-width:480px){.lt .paper .srow{grid-template-columns:minmax(0,1fr);gap:4px}.lt .paper select{padding-left:44px;background-position:right 10px center,right 4px center}.lt .paper .sv{padding-left:44px}}
 .lt .pane .rows li span:last-child{white-space:normal;text-align:right}
 .lt .pane .rows li span:first-child{white-space:nowrap}
 /* 單子下方「＝ 總共要付多少？」：和單子上的格子一樣可以點，選中時同樣外框 */
@@ -286,8 +289,6 @@
 .lt .sumbtn[aria-pressed=true] .eq{background:var(--bg-card);color:var(--text-accent)}
 .lt .sumbtn:hover{filter:var(--hover-darken)}
 .lt #paneS{padding-top:0}
-.lt .tosum{margin-top:18px;min-height:48px;padding:8px 18px;border-radius:var(--radius-lg);border:1px solid var(--line-border);background:var(--bg-tint);color:var(--text-accent);font-weight:700;font-size:var(--font-size-md)}
-.lt .tosum:hover{border-color:var(--accent)}
 .lt #pane0,.lt #pane1,.lt #pane2,.lt #pane3{padding-top:0}
 
 /* 兩樣一起買的範例：每樣一張卡（長條＋三步驟），再一張額度卡和合計 */

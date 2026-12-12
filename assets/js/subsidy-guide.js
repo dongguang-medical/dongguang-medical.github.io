@@ -72,10 +72,9 @@ const setPriceRange=()=>{const r=BY[$('sItem').value];const max=Math.max(2000,Ma
 /* k＝0～3：只顯示核定單那一格的說明；k＝'S'：總共要付多少（售價、已用額度、誰付多少） */
 const showPane=k=>{$('paper').querySelectorAll('.srow').forEach(r=>{const on=+r.dataset.k===k;r.classList.toggle('on',on);r.querySelector('.sk').setAttribute('aria-pressed',on)});$('sumBtn').setAttribute('aria-pressed',k==='S');['S',0,1,2,3].forEach(i=>$('pane'+i).hidden=i!==k)};
 $('sumBtn').onclick=()=>showPane('S');
-$('sexp').addEventListener('click',e=>{if(e.target.closest('.tosum')){showPane('S');if(matchMedia('(max-width:760px)').matches)$('sexp').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('paper').addEventListener('click',e=>{const r=e.target.closest('.srow');if(r)showPane(+r.dataset.k)});
 $('paper').addEventListener('focusin',e=>{const r=e.target.closest('.srow');if(r&&e.target.tagName==='SELECT')showPane(+r.dataset.k)});
-['sId','sGrp','sExp'].forEach(id=>$(id).onchange=calc);
+['sId','sGrp'].forEach(id=>$(id).onchange=calc);
 $('sItem').onchange=()=>{setPriceRange();calc()};
 $('price').oninput=calc;
 const setJar=g=>{
@@ -87,13 +86,13 @@ const setJar=g=>{
   $('lblB').setAttribute('opacity',g===2?1:0);
 };
 function calc(){
-  const rate=+$('sId').value,g=+$('sGrp').value,exp=$('sExp').value==='1';
+  const rate=+$('sId').value,g=+$('sGrp').value;
   const r=BY[$('sItem').value],P=+$('price').value,cap=r[2],ex=!!r[6],isF=r[0].startsWith('FA');
   const Q=g===1?40000:60000;
   let rem=Math.max(0,Q-used);
   if(g===2&&isF) rem=Math.min(rem,20000);
   const notG2=g===2&&!isF&&!G2.includes(r[0]);
-  const no=exp||notG2; // 這次完全不能補助
+  const no=notG2; // 這次完全不能補助
   const inCap=Math.min(P,cap),covered=no?0:Math.min(inCap,rem),rr=ex?0:rate;
   const me=Math.floor(covered*rr),gov=covered-me,gapCap=no?0:P-inCap,gapQ=no?0:inCap-covered,gap=P-covered,you=P-gov;
   const pc=x=>x/P*100;
@@ -104,7 +103,7 @@ function calc(){
   const gapT=no?'不能補助':(pc(gap)>=26&&!(gapCap&&gapQ)?(gapQ?'額度不夠':'超過上限'):'超過');
   $('bar2').innerHTML=seg('政府',pc(gov),'s-gov')+seg(pc(me)>=24?'自付 '+Math.round(rr*10)+' 成':'自付',pc(me),'s-me')+seg(gapT,pc(gap),'s-gap');
   $('botRow').innerHTML=(covered?lab('從額度扣',covered,pc(covered),'c-q',18):'')+(gap?lab('不扣額度',gap,pc(gap),'c-noq',18):'');
-  const parts=[];if(me)parts.push(`自付 ${Math.round(rr*10)} 成 ${fmt(me)}`);if(gapCap)parts.push(`超過上限 ${fmt(gapCap)}`);if(gapQ)parts.push(`額度不夠 ${fmt(gapQ)}`);if(no)parts.push(exp?'過期不能補助':'這組不能買');
+  const parts=[];if(me)parts.push(`自付 ${Math.round(rr*10)} 成 ${fmt(me)}`);if(gapCap)parts.push(`超過上限 ${fmt(gapCap)}`);if(gapQ)parts.push(`額度不夠 ${fmt(gapQ)}`);if(no)parts.push('這組不能買');
   $('vSum').innerHTML=`你總共付 <b>${fmt(you)} 元</b>${parts.length>1?`<small>${parts.join(' ＋ ')}</small>`:''}`;
 
   /* 1 長照身分 */
@@ -122,7 +121,6 @@ function calc(){
   $('p1step').innerHTML='每買一樣，就從額度扣掉補助範圍內的錢（政府付＋你的自付額），超過上限的部分不扣。選了組別，<b>3 年內不能換</b>。'
     +(notG2?` 你選的「${r[1]}」<b>第二組不能用額度買</b>。`:'');
   let n=notG2?`第二組的一般輔具只能買便盆椅、沐浴椅、拐杖、助行器，<b>這一項不能用額度買</b>。`
-    :exp?'過了有效期限才買，不能請款。'
     :`這次從額度扣 <b>${fmt(covered)}</b> 元（政府付＋你的自付額），超過上限的部分不扣。`;
   if(g===2&&isF) n+=' 第二組的居家改善最多只能用 <b>2 萬</b>。';
   if(gapQ) n+=` 額度只剩 <b>${fmt(rem)}</b> 元，不夠的 <b>${fmt(gapQ)}</b> 元自己付。`;
@@ -134,8 +132,7 @@ function calc(){
   $('p2step').innerHTML=`店家售價超過 <b>${fmt(cap)}</b> 元的部分自己付，也不扣額度。`+(notG2?' 第二組不能用額度買這一項。':'');
 
   /* 4 有效期限 */
-  $('p3step').innerHTML=exp?'過了期限才買，<b>不能請款</b>，全部自己付。要重新申請、重新核定後再買。'
-    :'在期限內買好、交貨，店家才能幫你請款。單子快到期還沒決定買哪一款，先跟店家或個管師說。';
+  $('p3step').innerHTML='單子上會寫有效期限，要在期限內買好、交貨，店家才能幫你請款。台南原則上是<b>核定後 6 個月內</b>，實際以單子上寫的為準。過了期限才買，不能請款，要重新申請、重新核定後再買。';
 }
 setPriceRange();calc();showPane('S');
 
