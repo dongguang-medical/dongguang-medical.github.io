@@ -99,7 +99,7 @@ function calc(){
   /* 1 長照身分 */
   $('p0rows').innerHTML=IDS.map(d=>`<li class="${d[2]===rate?'cur':''}"><span class="idn">${d[0]}<small>${d[1]}</small></span><span class="idr">${d[2]?'自付 '+d[2]*10+' 成':'不用付'}</span></li>`).join('');
   $('p0step').innerHTML=ex?`${r[0]} ${r[1]} <b>免部分負擔</b>：補助範圍內的錢全部由政府付，不管哪一類身分都一樣。超過上限的部分另外自己付。`
-    :`以 ${r[0]} ${r[1]} 為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 你付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。售價超過上限的部分另外自己付。`;
+    :`以 ${r[0]} ${r[1]} 為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 自付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。`;
 
   /* 2 給付組別 */
   $('qrows').innerHTML=`<thead><tr><th></th><th class="${g===1?'cur':''}">第一組</th><th class="${g===2?'cur':''}">第二組</th></tr></thead><tbody>`+QR.map(x=>`<tr><th scope="row">${x[0]}</th><td class="${g===1?'cur':''}">${x[1]}</td><td class="${g===2?'cur':''}">${x[2]}</td></tr>`).join('')+'</tbody>';
