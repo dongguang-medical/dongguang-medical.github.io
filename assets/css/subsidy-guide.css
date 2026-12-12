@@ -286,12 +286,6 @@
 .lt .pane .rows li span:last-child{white-space:normal;text-align:right}
 .lt .pane .rows li span:first-child{white-space:nowrap}
 /* 單子下方「＝ 總共要付多少？」：和單子上的格子一樣可以點，選中時同樣外框 */
-.lt .sumbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;min-height:60px;padding:10px 18px;border:2px solid var(--bg-button);border-radius:var(--radius-lg);background:var(--bg-card);color:var(--text-accent);font-weight:700;font-size:var(--font-size-lg);text-align:start}
-.lt .sumbtn .eq{width:34px;height:34px;border-radius:50%;background:var(--bg-button);color:var(--text-on-color);display:grid;place-items:center;flex-shrink:0}
-.lt .sumbtn[aria-pressed=true]{background:var(--bg-button);color:var(--text-on-color)}
-.lt .sumbtn[aria-pressed=true] .eq{background:var(--bg-card);color:var(--text-accent)}
-.lt .sumbtn:hover{filter:var(--hover-darken)}
-.lt #paneS{padding-top:0}
 .lt #pane0,.lt #pane1,.lt #pane2,.lt #pane3{padding-top:0}
 
 /* 兩樣一起買的範例：每樣一張卡（長條＋三步驟），再一張額度卡和合計 */
@@ -327,3 +321,12 @@
 .lt #p0rows .idn{white-space:normal}
 .lt #p0rows .idn small{display:block;font-size:var(--font-size-sm);color:var(--text-sub);font-weight:400}
 .lt #p0rows .idr{white-space:nowrap}
+
+/* 核定單區：左上單子、左下「總共要付多少」（一直展開），右邊是點選格子的說明；手機依序 單子 → 說明 → 總共要付多少 */
+.lt .slipwrap{grid-template-areas:'L R' 'S R'}
+.lt .slipL{grid-area:L}
+.lt #sexp{grid-area:R}
+.lt .sumcard{grid-area:S}
+.lt .sumh{font-size:var(--font-size-lg);margin:0 0 12px}
+@media(max-width:760px){.lt .slipwrap{grid-template-areas:'L' 'R' 'S'}}
+.lt .sumcard .vsum{border-bottom:0;padding-bottom:0}

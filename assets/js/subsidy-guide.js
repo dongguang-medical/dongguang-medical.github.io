@@ -1,4 +1,4 @@
-/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側面板（預設顯示總共要付多少；點單子上的格子只顯示那一格的說明：身分、組別額度罐、品項上限、期限）。
+/* 長照補助指南的「金額與計算」頁（/subsidy/guide/calculate/）：可選的核定單＋右側說明（點單子上的格子只顯示那一格：身分、組別額度罐、品項上限、期限）＋單子下方一直展開的「總共要付多少」。
    頁面 HTML 在 scripts/templates/subsidy-guide-calculate.html；補助數字依 115 年 7 月 1 日新制。 */
 {
 const $=id=>document.getElementById(id);
@@ -65,13 +65,10 @@ const QR={1:[['能用在','一般輔具＋居家改善'],['居家改善','可以
 const opt=r=>`<option value="${r[0]}">${r[0]} ${r[1]}（上限 ${fmt(r[2])}）</option>`;
 $('sItem').innerHTML=`<optgroup label="輔具">${E.filter(r=>r[2]>0).map(opt).join('')}</optgroup><optgroup label="居家改善">${F.map(opt).join('')}</optgroup>`;
 $('sItem').value='EH01';
-const USED=[0,10000,30000];let used=0;
-$('usedOpts').innerHTML=USED.map((v,i)=>`<button class="opt" type="button" data-v="${v}" aria-pressed="${i===0}">${v?fmt(v)+' 元':'還沒用過'}</button>`).join('');
-$('usedOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;used=+b.dataset.v;press($('usedOpts'),b);calc()};
+const used=0; // 試算一律當作 3 年內還沒用過額度
 const setPriceRange=()=>{const r=BY[$('sItem').value];const max=Math.max(2000,Math.ceil(r[2]*1.6/1000)*1000);$('price').max=max;$('price').step=max>20000?500:100;$('price').value=Math.round(r[2]*1.5/100)*100};
-/* k＝0～3：只顯示核定單那一格的說明；k＝'S'：總共要付多少（售價、已用額度、誰付多少） */
-const showPane=k=>{$('paper').querySelectorAll('.srow').forEach(r=>{const on=+r.dataset.k===k;r.classList.toggle('on',on);r.querySelector('.sk').setAttribute('aria-pressed',on)});$('sumBtn').setAttribute('aria-pressed',k==='S');['S',0,1,2,3].forEach(i=>$('pane'+i).hidden=i!==k)};
-$('sumBtn').onclick=()=>showPane('S');
+/* 點核定單哪一格，右邊只顯示那一格的說明；單子下方的「總共要付多少」一直展開 */
+const showPane=k=>{$('paper').querySelectorAll('.srow').forEach(r=>{const on=+r.dataset.k===k;r.classList.toggle('on',on);r.querySelector('.sk').setAttribute('aria-pressed',on)});[0,1,2,3].forEach(i=>$('pane'+i).hidden=i!==k)};
 $('paper').addEventListener('click',e=>{const r=e.target.closest('.srow');if(r)showPane(+r.dataset.k)});
 $('paper').addEventListener('focusin',e=>{const r=e.target.closest('.srow');if(r&&e.target.tagName==='SELECT')showPane(+r.dataset.k)});
 ['sId','sGrp'].forEach(id=>$(id).onchange=calc);
@@ -137,6 +134,6 @@ function calc(){
 /* 有效期限：示意日期＝今天加 6 個月（換成民國年）；月底遇到較短的月份就取那個月最後一天。沒有 JS 時顯示「核定日起 6 個月內」 */
 {const t=new Date(),d=new Date(t.getFullYear(),t.getMonth()+6,1),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
  $('sExpDate').textContent=`${d.getFullYear()-1911} 年 ${d.getMonth()+1} 月 ${Math.min(t.getDate(),last)} 日`;}
-setPriceRange();calc();showPane('S');
+setPriceRange();calc();showPane(0);
 
 }

@@ -89,7 +89,7 @@
 
   <link rel="stylesheet" href="/assets/css/catalog.css?v=06a4d5df5d">
   <link rel="stylesheet" href="/assets/css/product-card.css?v=06a4d5df5d">
-<link rel="stylesheet" href="/assets/css/subsidy-guide.css?v=512b690e81">
+<link rel="stylesheet" href="/assets/css/subsidy-guide.css?v=2386ae3875">
 </head>
 <body>
 
@@ -201,7 +201,7 @@
   <h2 class="page-title">算算你要付多少</h2>
   <p class="page-lead">照你的情況選，馬上算出要付多少。</p>
   <div class="slipwrap">
-   <div>
+   <div class="slipL">
     <div class="paper" id="paper">
      <div class="ph">長期照顧服務 照顧計畫</div>
      <div class="srow" data-k="0"><button class="sk" type="button" aria-pressed="false" aria-controls="sexp"><i>1</i><span>長照身分</span></button>
@@ -215,26 +215,9 @@
      <p class="stamp">示意</p>
     </div>
     <p class="photo-note">示意圖，實際表單格式依各縣市而不同。</p>
-    <button class="sumbtn" id="sumBtn" type="button" aria-pressed="true" aria-controls="sexp"><span class="eq">＝</span>總共要付多少？</button>
    </div>
    <div class="card viz sexp" id="sexp" aria-live="polite">
-    <div class="pane" id="paneS">
-     <div class="field"><p class="q">店家售價 <span class="price" id="priceTxt"></span></p>
-      <input type="range" id="price" min="500" max="20000" step="100" aria-label="店家售價"></div>
-     <div class="field"><p class="q">3 年內已經用掉的額度 <small>（不在核定單上，可以問個管師）</small></p>
-      <div class="seg" id="usedOpts"></div></div>
-     <p class="vt">售價 <b id="vP"></b> 元，誰付多少？</p>
-     <div class="brow top" id="topRow"></div>
-     <div class="bar2" id="bar2"></div>
-     <div class="brow bot" id="botRow"></div>
-     <p class="vsum" id="vSum"></p>
-     <div class="quota2"><p class="q" style="margin:0 0 8px">額度</p>
-      <div class="qm"><span>買之前</span><div class="qbar"><i id="qBefore"></i></div><b id="qB"></b></div>
-      <div class="qm"><span>買之後</span><div class="qbar"><i id="qAfter"></i><i class="used" id="qUsed"></i></div><b id="qA"></b></div>
-     </div>
-     <p class="pstep" id="sNote"></p>
-    </div>
-    <div class="pane" id="pane0" hidden>
+    <div class="pane" id="pane0">
      <h3><span class="sn">1</span>長照身分：決定自己付幾成</h3>
      <ul class="rows" id="p0rows"></ul>
      <p class="pstep" id="p0step"></p>
@@ -273,6 +256,21 @@
      <h3><span class="sn">4</span>有效期限：要在期限內買好</h3>
      <p class="pstep" id="p3step"></p>
     </div>
+   </div>
+   <div class="card viz sumcard" id="sumCard" aria-live="polite">
+    <h3 class="sumh">總共要付多少</h3>
+    <div class="field"><p class="q">店家售價 <span class="price" id="priceTxt"></span></p>
+     <input type="range" id="price" min="500" max="20000" step="100" aria-label="店家售價"></div>
+    <p class="vt">售價 <b id="vP"></b> 元，誰付多少？</p>
+    <div class="brow top" id="topRow"></div>
+    <div class="bar2" id="bar2"></div>
+    <div class="brow bot" id="botRow"></div>
+    <p class="vsum" id="vSum"></p>
+    <div class="quota2"><p class="q" style="margin:0 0 8px">額度</p>
+     <div class="qm"><span>買之前</span><div class="qbar"><i id="qBefore"></i></div><b id="qB"></b></div>
+     <div class="qm"><span>買之後</span><div class="qbar"><i id="qAfter"></i><i class="used" id="qUsed"></i></div><b id="qA"></b></div>
+    </div>
+    <p class="pstep" id="sNote"></p>
    </div>
   </div>
  </div>
@@ -452,7 +450,7 @@
     }, { passive: true });
   </script>
   <script src="/assets/js/analytics.js?v=756979c189" defer></script>
-  <script src="/assets/js/subsidy-guide.js?v=fb60ebb71f" defer></script>
+  <script src="/assets/js/subsidy-guide.js?v=c3cb0e4131" defer></script>
   <script src="/assets/js/rag-widget.js?v=1325132967" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>
