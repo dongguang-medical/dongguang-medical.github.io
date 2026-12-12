@@ -140,7 +140,7 @@
 .lt .ecard b { display: block; font-size: var(--font-size-lg); line-height: 1.35; }
 .lt .ecard div > span { display: block; color: var(--text-sub); }
 .lt .en { position: absolute; top: -14px; right: -10px; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-button); color: var(--text-on-color); display: grid; place-items: center; font-weight: 700; } /* 打勾記號：凸出在卡片右上角外側（段落標籤在左邊，不會重疊） */
-.lt .ewide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+.lt .ewide { grid-template-columns: minmax(0, 1fr); }
 .lt .efull { grid-column: 1 / -1; }
 .lt .en svg { width: 18px; height: 18px; }
 /* 申請資格：分成「先自己看」（住在家裡、身分）和「再由專員評估」（長照等級）兩段 */
@@ -149,10 +149,17 @@
 .lt .estage-tag { display: inline-block; padding: 2px 14px; border-radius: var(--radius-full); background: var(--bg-button); color: var(--text-on-color); font-size: var(--font-size-base); }
 .lt .enext { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 24px 0 0; font-weight: 700; font-size: var(--font-size-md); color: var(--text-accent); }
 .lt .enext svg { width: 24px; height: 24px; }
-.lt .ids { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: 12px; }
-.lt .ids li { display: grid; justify-items: center; align-content: start; text-align: center; gap: 6px; padding: 16px 10px; border: 1px solid var(--line-border); border-radius: var(--radius-lg); background: var(--bg-card); }
-.lt .ids svg { width: 72px; height: 72px; }
-.lt .ids b { font-size: var(--font-size-md); line-height: 1.35; }
+/* 申請資格：左「先自己看」、中間箭頭、右「再由專員評估」；身分改成直列清單，前面用小圓點 */
+.lt .eflow { display: grid; grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr); align-items: start; margin-top: 24px; }
+.lt .eflow .estage { margin-top: 0; }
+.lt .eflow .elig { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.lt .eflow .note { margin-top: 16px; }
+.lt .eflow .enext { flex-direction: column; text-align: center; margin: 0; align-self: center; }
+.lt .eflow .enext svg { transform: rotate(-90deg); }
+.lt .ids { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.lt .ids li { position: relative; padding-left: 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.lt .ids li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.lt .ids b { font-size: var(--font-size-md); line-height: 1.5; }
 .lt .ids small { color: var(--text-sub); font-size: var(--font-size-sm); }
 .lt #who .note { background: var(--bg-card); border: 1px solid var(--line-border); }
 /* 申請步驟：直式時間軸，全部顯示 */
@@ -189,8 +196,14 @@
 @media (max-width: 760px) {
   .lt .elig { grid-template-columns: minmax(0, 1fr); }
 }
+/* 平板以下：申請資格改回上下排，箭頭朝下 */
+@media (max-width: 900px) {
+  .lt .eflow { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lt .eflow .enext { flex-direction: row; }
+  .lt .eflow .enext svg { transform: none; }
+  .lt .eflow .enext br { display: none; }
+}
 @media (max-width: 480px) {
-  .lt .ids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* 說明（.page-lead）下方與內容的間距 */
