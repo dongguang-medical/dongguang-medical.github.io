@@ -155,9 +155,8 @@
 
 .cat-cat-more {
   flex-shrink: 0;
-  font-size: var(--font-size-sm);
   white-space: nowrap;
-} /* 顏色、粗細、底線用共用的 .link-more */
+} /* 字級、顏色、粗細、底線用共用的 .link-more */
 
 /* ── Product grid & cards ── */
 .cat-grid {

@@ -58,7 +58,7 @@
 .fg-card-badge { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); color: var(--text-accent); border: 1px solid var(--accent); border-radius: var(--radius-full); padding: 0 8px; text-decoration: none; line-height: 1.6; }
 .fg-card-badge:hover { background: var(--bg-tint); }
 .fg-card-desc { font-size: var(--font-size-sm); color: var(--text-main); flex: 1; }
-.fg-card-link { font-size: var(--font-size-sm); align-self: flex-start; } /* 顏色、粗細、底線用共用的 .link-more */
+.fg-card-link { align-self: flex-start; } /* 字級、顏色、粗細、底線用共用的 .link-more */
 
 .fg-tips { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .fg-tips li { background: var(--bg-card); border: 1px solid var(--line-border); border-radius: var(--radius-lg); padding: 14px 16px; font-size: var(--font-size-sm); }

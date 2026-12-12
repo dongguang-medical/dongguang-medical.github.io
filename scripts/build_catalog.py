@@ -1965,7 +1965,7 @@ def build_rental_page(products):
                 </div>
               </details>
             </div>
-            <p class="rental-identity-note"><a class="link-more" href="/subsidy/guide/calculate/">補助怎麼算？看金額與計算 →</a></p>
+            <p class="rental-identity-note"><a class="link-more" href="/subsidy/guide/calculate/">查看補助金額與計算 →</a></p>
             <div class="rental-help">
               <b>不確定怎麼選？</b>
               <a class="link-text" href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a>
