@@ -62,7 +62,7 @@ const PIC={EB01:img('cane'),EB02:img('cane'),EB03:img('walker'),EB04:img('rollat
 /* ---------- 核定單＋計算：單子上的下拉選單決定數字，點哪一格，右邊就換成那一格的圖解 ---------- */
 const IDS=[['第三類','一般戶',.3],['第二類','領中低收老人津貼、身障生活補助',.1],['第一類','低收、中低收入戶',0]];
 /* 兩組對照：同樣的項目並排，選中的那組標出來（衛福部：第二組 6 萬含居家改善最多 2 萬、智慧科技輔具全租賃；兩組擇一） */
-const QR=[['一般輔具','都能用','只能買便盆椅、沐浴椅、拐杖、助行器'],['智慧科技輔具','不包含','可以用（都是租的）'],['居家改善','可以用到 4 萬','最多 2 萬']];
+const QR=[['3 年額度','4 萬','6 萬'],['一般輔具','都能用','只能買便盆椅、沐浴椅、拐杖、助行器'],['智慧科技輔具','不包含','可以用（都是租的）'],['居家改善','可以用到 4 萬','最多 2 萬']];
 const opt=r=>`<option value="${r[0]}">${r[0]} ${r[1]}（上限 ${fmt(r[2])}）</option>`;
 $('sItem').innerHTML=`<optgroup label="輔具">${E.filter(r=>r[2]>0).map(opt).join('')}</optgroup><optgroup label="居家改善">${F.map(opt).join('')}</optgroup>`;
 $('sItem').value='EH01';
@@ -102,7 +102,7 @@ function calc(){
     :`以「${r[1]}」為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 你付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。售價超過上限的部分另外自己付。`;
 
   /* 2 給付組別 */
-  $('qrows').innerHTML=`<thead><tr><th></th><th class="${g===1?'cur':''}">第一組 4 萬</th><th class="${g===2?'cur':''}">第二組 6 萬</th></tr></thead><tbody>`+QR.map(x=>`<tr><th scope="row">${x[0]}</th><td class="${g===1?'cur':''}">${x[1]}</td><td class="${g===2?'cur':''}">${x[2]}</td></tr>`).join('')+'</tbody>';
+  $('qrows').innerHTML=`<thead><tr><th></th><th class="${g===1?'cur':''}">第一組</th><th class="${g===2?'cur':''}">第二組</th></tr></thead><tbody>`+QR.map(x=>`<tr><th scope="row">${x[0]}</th><td class="${g===1?'cur':''}">${x[1]}</td><td class="${g===2?'cur':''}">${x[2]}</td></tr>`).join('')+'</tbody>';
   const before=Math.max(0,Q-used),after=before-covered;
   $('qBefore').style.width=before/Q*100+'%';$('qB').textContent=fmt(before)+' 元';
   $('qAfter').style.width=after/Q*100+'%';$('qUsed').style.width=covered/Q*100+'%';$('qA').textContent=fmt(after)+' 元';
