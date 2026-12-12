@@ -248,7 +248,6 @@
 
 
 .lt .slipwrap{align-items:start}
-.lt #sexp{position:sticky;top:16px}
 .lt .vsum{font-size:var(--font-size-lg);font-weight:700;margin:14px 0 0;padding-bottom:14px;border-bottom:2px solid var(--line-border)}
 .lt .vsum b{color:var(--text-accent)}
 .lt .vsum small{display:block;font-size:var(--font-size-base);font-weight:400;color:var(--text-sub)}
@@ -269,7 +268,6 @@
 .lt .p1grid .jarcap .big{font-size:var(--font-size-2xl)}
 .lt .p1grid .rows{margin-top:6px}
 .lt .p1grid .rows li{font-size:var(--font-size-base)}
-@media(max-width:760px){.lt #sexp{position:static}}
 @media(max-width:600px){
 .lt .p1grid{grid-template-columns:110px minmax(0,1fr);grid-template-areas:'jar cap' 'rows rows'}
 .lt .p1grid .jar{width:110px}.lt .p1grid .jarcap{align-self:center}
@@ -323,10 +321,20 @@
 .lt #p0rows .idr{white-space:nowrap}
 
 /* 核定單區：左上單子、左下「總共要付多少」（一直展開），右邊是點選格子的說明；手機依序 單子 → 說明 → 總共要付多少 */
-.lt .slipwrap{grid-template-areas:'L R' 'S R'}
+.lt .slipwrap{grid-template-areas:'L R' 'S S';align-items:stretch}
 .lt .slipL{grid-area:L}
 .lt #sexp{grid-area:R}
 .lt .sumcard{grid-area:S}
 .lt .sumh{font-size:var(--font-size-lg);margin:0 0 12px}
 @media(max-width:760px){.lt .slipwrap{grid-template-areas:'L' 'R' 'S'}}
 .lt .sumcard .vsum{border-bottom:0;padding-bottom:0}
+/* 電腦版：單子和右邊說明同高並排（單子拉長、格子間距加大），「總共要付多少」整排橫放在下方 */
+.lt .slipL{display:flex;flex-direction:column}
+.lt .slipL .paper{flex:1;display:flex;flex-direction:column}
+.lt .slipL .paper .srow{flex:1;padding-block:18px}
+.lt .sumgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);align-items:start}
+.lt .sumA .vsum{margin-top:8px;font-size:var(--font-size-xl)}
+.lt .sumB .quota2{margin-top:16px}
+@media(max-width:760px){.lt .slipwrap{grid-template-areas:'L' 'R' 'S'}.lt .sumgrid{grid-template-columns:minmax(0,1fr);gap:0}.lt .slipL .paper .srow{padding-block:10px}.lt .sumA .vsum{font-size:var(--font-size-lg)}}
+/* 手機版：售價 → 誰付多少 → 你總共付 → 額度 */
+@media(max-width:760px){.lt .sumgrid{display:flex;flex-direction:column;align-items:stretch}.lt .sumA,.lt .sumB{display:contents}.lt .sumgrid #vSum{order:1;margin-top:14px}.lt .sumgrid .quota2,.lt .sumgrid #sNote{order:2}}
