@@ -93,7 +93,7 @@ function calc(){
   const inCap=Math.min(P,cap),covered=no?0:Math.min(inCap,rem),rr=ex?0:rate;
   const me=Math.floor(covered*rr),gov=covered-me,gapCap=no?0:P-inCap,gapQ=no?0:inCap-covered,gap=P-covered,you=P-gov;
   const pc=x=>x/P*100;
-  $('priceTxt').textContent=fmt(P)+' 元';$('vP').textContent=fmt(P);
+  $('priceTxt').textContent=fmt(P)+' 元';
   const lab=(t,v,w,cls,min)=>`<div class="${cls}" style="flex-basis:${w}%">${w>=min?t+'<b>'+fmt(v)+'</b>':(w>=7?'<b>'+fmt(v)+'</b>':'')}</div>`;
   $('topRow').innerHTML=(gov?lab('政府付',gov,pc(gov),'c-gov',16):'')+(you?lab('你付',you,pc(you),'c-you',16):'');
   const seg=(t,w,cls)=>w>0?`<div class="${cls}" style="flex-basis:${w}%">${w>=14?t:''}</div>`:'';

@@ -89,7 +89,7 @@
 
   <link rel="stylesheet" href="/assets/css/catalog.css?v=06a4d5df5d">
   <link rel="stylesheet" href="/assets/css/product-card.css?v=06a4d5df5d">
-<link rel="stylesheet" href="/assets/css/subsidy-guide.css?v=e8eb666b2f">
+<link rel="stylesheet" href="/assets/css/subsidy-guide.css?v=29b70db0dc">
 </head>
 <body>
 
@@ -258,22 +258,18 @@
     </div>
    </div>
    <div class="card viz sumcard" id="sumCard" aria-live="polite">
-    <h3 class="sumh">總共要付多少</h3>
-    <div class="sumgrid">
-     <div class="sumA">
-      <div class="field"><p class="q">店家售價 <span class="price" id="priceTxt"></span></p>
-       <input type="range" id="price" min="500" max="20000" step="100" aria-label="店家售價"></div>
-      <p class="vsum" id="vSum"></p>
-     </div>
-     <div class="sumB">
-      <p class="vt">售價 <b id="vP"></b> 元，誰付多少？</p>
-      <div class="brow top" id="topRow"></div>
-      <div class="bar2" id="bar2"></div>
-      <div class="brow bot" id="botRow"></div>
-      <div class="quota2"><p class="q" style="margin:0 0 8px">額度</p>
-       <div class="qm"><span>買之前</span><div class="qbar"><i id="qBefore"></i></div><b id="qB"></b></div>
-       <div class="qm"><span>買之後</span><div class="qbar"><i id="qAfter"></i><i class="used" id="qUsed"></i></div><b id="qA"></b></div>
-      </div>
+    <div class="sumtop">
+     <h3 class="sumh">總共要付多少</h3>
+     <div class="sumprice"><span class="q">店家售價</span><input type="range" id="price" min="500" max="20000" step="100" aria-label="店家售價"><span class="price" id="priceTxt"></span></div>
+    </div>
+    <div class="brow top" id="topRow"></div>
+    <div class="bar2" id="bar2"></div>
+    <div class="brow bot" id="botRow"></div>
+    <div class="sumbot">
+     <div class="sumres"><p class="vsum" id="vSum"></p></div>
+     <div class="quota2"><p class="q">額度</p>
+      <div class="qm"><span>買之前</span><div class="qbar"><i id="qBefore"></i></div><b id="qB"></b></div>
+      <div class="qm"><span>買之後</span><div class="qbar"><i id="qAfter"></i><i class="used" id="qUsed"></i></div><b id="qA"></b></div>
       <p class="pstep" id="sNote"></p>
      </div>
     </div>
@@ -456,7 +452,7 @@
     }, { passive: true });
   </script>
   <script src="/assets/js/analytics.js?v=756979c189" defer></script>
-  <script src="/assets/js/subsidy-guide.js?v=c3cb0e4131" defer></script>
+  <script src="/assets/js/subsidy-guide.js?v=f35f0c652d" defer></script>
   <script src="/assets/js/rag-widget.js?v=1325132967" data-api="https://tainan-aid-rag.onrender.com" defer></script>
 </body>
 </html>
