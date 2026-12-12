@@ -99,7 +99,7 @@ function calc(){
   /* 1 長照身分 */
   $('p0rows').innerHTML=IDS.map(d=>`<li class="${d[2]===rate?'cur':''}"><span class="idn">${d[0]}<small>${d[1]}</small></span><span class="idr">${d[2]?'自付 '+d[2]*10+' 成':'不用付'}</span></li>`).join('');
   $('p0step').innerHTML=ex?`${r[0]} ${r[1]} <b>免部分負擔</b>：補助範圍內的錢全部由政府付，不管哪一類身分都一樣。`
-    :`以 ${r[0]} ${r[1]} 為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 自付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。`;
+    :`以 ${r[0]} ${r[1]} 為例，補助上限 ${fmt(cap)} 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 自付 ${fmt(Math.floor(cap*rate))} 元，其餘 ${fmt(cap-Math.floor(cap*rate))} 元政府付。`;
 
   /* 2 給付組別 */
   $('qrows').innerHTML=`<thead><tr><th></th><th class="${g===1?'cur':''}">第一組</th><th class="${g===2?'cur':''}">第二組</th></tr></thead><tbody>`+QR.map(x=>`<tr><th scope="row">${x[0]}</th><td class="${g===1?'cur':''}">${x[1]}</td><td class="${g===2?'cur':''}">${x[2]}</td></tr>`).join('')+'</tbody>';
@@ -109,15 +109,15 @@ function calc(){
   $('p1step').innerHTML='兩組只能選一組，選了 <b>3 年內不能換</b>。額度用完就沒了。'
     +(notG2?`<br>${r[0]} ${r[1]} <b>不能</b>用第二組額度購買。`:'');
   let n=notG2?`第二組的一般輔具只能買便盆椅、沐浴椅、拐杖、助行器，<b>這一項不能用額度買</b>。`
-    :`這次從額度扣 <b>${fmt(covered)}</b> 元（補助＋自付），超額不扣。`;
+    :`這次從額度扣 ${fmt(covered)} 元（補助＋自付），超額不扣。`;
   if(g===2&&isF) n+=' 第二組的居家改善最多只能用 <b>2 萬</b>。';
-  if(gapQ) n+=` 額度只剩 <b>${fmt(rem)}</b> 元，不夠的 <b>${fmt(gapQ)}</b> 元自己付。`;
+  if(gapQ) n+=` 額度只剩 ${fmt(rem)} 元，不夠的 ${fmt(gapQ)} 元自己付。`;
   $('sNote').innerHTML=n;
 
   /* 3 核定項目 */
   const pic=PIC[r[0]]&&PIC[r[0]].startsWith('<img')?PIC[r[0]].replace('<img','<img class="th"'):'';
   $('p2item').innerHTML=`${pic}<div class="c">${r[0]}</div><h3>${r[1]}</h3><div class="p"><span>補助上限 <b>${fmt(cap)}</b></span></div>${r[4]?`<div style="color:var(--text-sub)">${r[4]} 年內不能再申請</div>`:''}${ex?'<span class="tag">免部分負擔</span>':''}${G2.includes(r[0])?'<span class="tag">兩組都能用</span>':''}`;
-  $('p2step').innerHTML=`店家售價超過 <b>${fmt(cap)}</b> 元的部分自己付，也不扣額度。`+(notG2?`<br>${r[0]} ${r[1]} <b>不能</b>用第二組額度購買。`:'');
+  $('p2step').innerHTML=`店家售價超過 ${fmt(cap)} 元的部分自己付，也不扣額度。`+(notG2?`<br>${r[0]} ${r[1]} <b>不能</b>用第二組額度購買。`:'');
 
   /* 4 有效期限 */
   $('p3step').innerHTML='單子上會寫有效期限，要在期限內買好、交貨，店家才能幫你請款。台南原則上是<b>核定後 6 個月內</b>，實際以單子上寫的為準。過了期限才買，不能請款，要重新申請、重新核定後再買。';

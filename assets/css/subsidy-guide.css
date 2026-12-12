@@ -329,6 +329,7 @@
 .lt #p0rows .idn{white-space:normal}
 .lt #p0rows .idn small{display:block;font-size:var(--font-size-sm);color:var(--text-sub);font-weight:400}
 .lt #p0rows .idr{white-space:nowrap}
+.lt #p0rows li:not(.cur) .idr{font-weight:400} /* 只有選中的身分比率用粗體 */
 
 /* 核定單區：左上單子、左下「總共要付多少」（一直展開），右邊是點選格子的說明；手機依序 單子 → 說明 → 總共要付多少 */
 .lt .slipwrap{grid-template-areas:'L R' 'S S';align-items:start}
