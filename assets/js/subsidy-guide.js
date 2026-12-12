@@ -75,14 +75,6 @@ $('paper').addEventListener('focusin',e=>{const r=e.target.closest('.srow');if(r
 ['sId','sGrp'].forEach(id=>$(id).onchange=calc);
 $('sItem').onchange=()=>{setPriceRange();calc()};
 $('price').oninput=calc;
-const setJar=g=>{
-  // 罐子內部 y 90..360（270px）：6 萬＝滿，4 萬＝2/3
-  $('fillA').style.transform=`translateY(${g===1?360-270*(4/6):92}px)`;
-  $('fillB').style.transform=g===2?`translateY(${360-270*(2/6)}px)`:'translateY(400px)';
-  $('lblA').setAttribute('y',g===1?285:200);
-  $('lblA').textContent=g===1?'輔具＋居改':'智慧輔具＋4種';
-  $('lblB').setAttribute('opacity',g===2?1:0);
-};
 function calc(){
   const rate=+$('sId').value,g=+$('sGrp').value;
   const r=BY[$('sItem').value],P=+$('price').value,cap=r[2],ex=!!r[6],isF=r[0].startsWith('FA');
@@ -110,14 +102,12 @@ function calc(){
     :`以「${r[1]}」為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 你付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。售價超過上限的部分另外自己付。`;
 
   /* 2 給付組別 */
-  setJar(g);
-  $('jarcap').innerHTML=`<div class="big">${fmt(Q)} 元</div><div>每 3 年</div>`;
   $('qrows').innerHTML=`<thead><tr><th></th><th class="${g===1?'cur':''}">第一組</th><th class="${g===2?'cur':''}">第二組</th></tr></thead><tbody>`+QR.map(x=>`<tr><th scope="row">${x[0]}</th><td class="${g===1?'cur':''}">${x[1]}</td><td class="${g===2?'cur':''}">${x[2]}</td></tr>`).join('')+'</tbody>';
   const before=Math.max(0,Q-used),after=before-covered;
   $('qBefore').style.width=before/Q*100+'%';$('qB').textContent=fmt(before)+' 元';
   $('qAfter').style.width=after/Q*100+'%';$('qUsed').style.width=covered/Q*100+'%';$('qA').textContent=fmt(after)+' 元';
   $('p1step').innerHTML='兩組只能選一組，選了 <b>3 年內不能換</b>。額度用完就沒了。'
-    +(notG2?` 你選的「${r[1]}」<b>第二組不能用額度買</b>。`:'');
+    +(notG2?`<br>${r[0]} ${r[1]} <b>不能</b>用第二組額度購買。`:'');
   let n=notG2?`第二組的一般輔具只能買便盆椅、沐浴椅、拐杖、助行器，<b>這一項不能用額度買</b>。`
     :`這次從額度扣 <b>${fmt(covered)}</b> 元（政府付＋你的自付額），超過上限的部分不扣。`;
   if(g===2&&isF) n+=' 第二組的居家改善最多只能用 <b>2 萬</b>。';
@@ -127,7 +117,7 @@ function calc(){
   /* 3 核定項目 */
   const pic=PIC[r[0]]&&PIC[r[0]].startsWith('<img')?PIC[r[0]].replace('<img','<img class="th"'):'';
   $('p2item').innerHTML=`${pic}<div class="c">${r[0]}</div><h3>${r[1]}</h3><div class="p"><span>補助上限 <b>${fmt(cap)}</b></span></div>${r[4]?`<div style="color:var(--text-sub)">${r[4]} 年內不能再申請</div>`:''}${ex?'<span class="tag">免部分負擔</span>':''}${G2.includes(r[0])?'<span class="tag">兩組都能用</span>':''}`;
-  $('p2step').innerHTML=`店家售價超過 <b>${fmt(cap)}</b> 元的部分自己付，也不扣額度。`+(notG2?'<br>第二組<b class="no">不能</b>用額度買這一項。':'');
+  $('p2step').innerHTML=`店家售價超過 <b>${fmt(cap)}</b> 元的部分自己付，也不扣額度。`+(notG2?`<br>${r[0]} ${r[1]} <b>不能</b>用第二組額度購買。`:'');
 
   /* 4 有效期限 */
   $('p3step').innerHTML='單子上會寫有效期限，要在期限內買好、交貨，店家才能幫你請款。台南原則上是<b>核定後 6 個月內</b>，實際以單子上寫的為準。過了期限才買，不能請款，要重新申請、重新核定後再買。';
