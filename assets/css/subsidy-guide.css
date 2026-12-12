@@ -194,7 +194,6 @@
   .lt .vcurve, .lt .vcurve-head { display: none; }
 }
 .lt .flow-src { margin-top: 28px; }
-.lt .flow-src a { color: var(--text-accent); text-decoration: underline; }
 @media (max-width: 760px) {
   .lt .elig { grid-template-columns: minmax(0, 1fr); }
 }
@@ -225,7 +224,7 @@
 .lt .gcard-q{font-size:var(--font-size-base);font-weight:700;color:var(--text-accent);letter-spacing:.06em}
 .lt .gcard-a{font-size:var(--font-size-lg);line-height:1.4}
 .lt .gcard-d{color:var(--text-sub);line-height:1.7;margin-bottom:18px}
-.lt .gcard-more{margin-top:auto;padding-top:18px;align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line-border);font-weight:700;color:var(--text-accent);line-height:1.4}
+.lt .gcard-more{margin-top:auto;padding-top:18px;align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line-border);font-weight:600;color:var(--text-accent);line-height:1.4}
 .lt .gcard-more span{transition:transform .2s}
 .lt .gcard:hover .gcard-more span{transform:translateX(4px)}
 @media(max-width:760px){.lt .gcards{grid-template-columns:minmax(0,1fr)}}
@@ -233,7 +232,7 @@
 
 /* 金額與計算頁：三件事表格下方一句轉折，帶到核定單與申請流程 */
 .lt .bridge{margin:20px 0 0;font-size:var(--font-size-md)}
-.lt .bridge a{color:var(--text-accent);font-weight:700;white-space:nowrap}
+.lt .bridge a{white-space:nowrap} /* 顏色、粗細、底線用共用的 .link-more */
 /* 段落標題前的編號：對應核定單上的 1、2、3 */
 .lt .sn{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--accent);color:var(--text-on-color);font-family:var(--font-heading);font-size:.8em;font-weight:700;margin-right:10px;vertical-align:.1em;line-height:1}
 .lt #rate .two{align-items:center}

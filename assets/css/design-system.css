@@ -185,6 +185,15 @@ a:focus-visible {
   border-radius: var(--radius-sm);
 }
 
+/* ── 連結（全站共用，各頁不要另外設顏色、粗細、底線） ──
+   .link-more：獨立一行的「看更多」連結，文字結尾寫 →（返回用 ← 放前面）；平常沒底線，滑過才出現
+   .link-text：句子中間的連結，一直有底線
+   .link-ext ：開新分頁的外部連結，文字後面自動加 ↗（報讀軟體不唸） */
+.link-more { color: var(--text-accent); font-weight: 600; text-decoration: none; }
+.link-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link-text { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }
+.link-ext::after { content: "↗"; content: "↗" / ""; display: inline-block; margin-left: .15em; text-decoration: none; }
+
 /* Utility */
 .hidden, [hidden] {
   display: none !important;

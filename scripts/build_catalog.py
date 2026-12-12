@@ -359,8 +359,16 @@ def _inline(text):
     out = _ITALIC_RE.sub(r"<em>\2</em>", out)
     # 圖片要比連結先換：![說明](網址) 去掉驚嘆號後就是連結的寫法
     out = _IMG_ESC_RE.sub(r'<img src="\2" alt="\1" loading="lazy" decoding="async">', out)
-    out = _LINK_RE.sub(r'<a href="\2">\1</a>', out)
+    out = _LINK_RE.sub(_md_link, out)
     return out
+
+
+def _md_link(m):
+    """Markdown 連結：句中連結一律 .link-text；外部網址另外開新分頁並加 ↗（.link-ext）。"""
+    text, href = m.group(1), m.group(2)
+    if href.startswith(("http://", "https://")):
+        return f'<a class="link-text link-ext" href="{href}" target="_blank" rel="noopener">{text}</a>'
+    return f'<a class="link-text" href="{href}">{text}</a>'
 
 
 def md_to_html(md, min_heading=3):
@@ -1540,7 +1548,7 @@ def category_cards(products):
     return "\n".join(f"""          <a class="intro-cat-card" href="{url_path(f"category/{name}/")}">
             <h3>{cat_icon_sm(name)}{esc(name)}<span class="intro-cat-count">{counts[name]} 項</span></h3>
             {cat_chips(name)}
-            <span class="intro-cat-more">瀏覽商品 →</span>
+            <span class="intro-cat-more link-more">瀏覽商品 →</span>
           </a>""" for name, _desc in CATEGORIES)
 
 
@@ -1568,7 +1576,7 @@ def home_category_browser(products):
               <div class="hb-panel-head">
                 <h3>{esc(name)}</h3>
                 {f'<span class="hb-subs">{subs}</span>' if subs else ''}
-                <a class="hb-link" href="{cat_url}">前往分類頁 →</a>
+                <a class="hb-link link-more" href="{cat_url}">前往分類頁 →</a>
               </div>
               <div class="hb-grid">
 {cards}
@@ -1708,7 +1716,7 @@ def build_catalog_redirect():
   <link rel="canonical" href="{BASE_URL}/">
 </head>
 <body>
-  <p>商品目錄已併入首頁，<a href="/">點此前往</a>。</p>
+  <p>商品目錄已併入首頁，<a class="link-text" href="/">點此前往</a>。</p>
 </body>
 </html>
 """
@@ -1733,7 +1741,7 @@ def build_category_pages(products):
                 blocks.append(f"""<section class="cat-cat-block" id="{esc(sub)}">
   <div class="cat-cat-head">
     <h2><a href="{sub_url}">{esc(sub)}</a><span class="cat-cat-sub">{len(sub_items)} 項</span></h2>
-    <a class="cat-cat-more" href="{sub_url}">查看全部 →</a>
+    <a class="cat-cat-more link-more" href="{sub_url}">查看全部 →</a>
   </div>
   <div class="carousel-wrap">
     <button class="car-prev" aria-label="上一批">‹</button>
@@ -1764,7 +1772,7 @@ def build_category_pages(products):
                        + "</div>")
         else:
             content = (f'<div class="cat-empty">此分類商品陸續上架中，門市備有多款現貨。<br>'
-                       f'歡迎來電 <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> 洽詢庫存與租賃方案。</div>')
+                       f'歡迎來電 <a class="link-text" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> 洽詢庫存與租賃方案。</div>')
 
         bc = [("商品分類", "/category/"), (cat_name, None)]
         main = f"""    <div class="cat-section">
@@ -1957,10 +1965,10 @@ def build_rental_page(products):
                 </div>
               </details>
             </div>
-            <p class="rental-identity-note"><a href="/subsidy/guide/calculate/">補助怎麼算？看金額與計算 →</a></p>
+            <p class="rental-identity-note"><a class="link-more" href="/subsidy/guide/calculate/">補助怎麼算？看金額與計算 →</a></p>
             <div class="rental-help">
               <b>不確定怎麼選？</b>
-              <a href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a>
+              <a class="link-text" href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a>
             </div>
           </aside>
           <div class="rental-main">
@@ -2750,7 +2758,7 @@ def build_article_pages(articles, products):
           </div>
           {article_updated(a)}
         </article>
-        <div class="art-back"><a href="/articles/">← 回{ARTICLES_TITLE}</a></div>
+        <div class="art-back"><a class="link-more" href="/articles/">← 回{ARTICLES_TITLE}</a></div>
         </div>
         <aside class="art-rail art-rail-r">
           {article_products(a, products_by_slug)}
@@ -3157,7 +3165,7 @@ def build_aid_guide_page():
 
     def card(name, img, desc, link=None, rentable=False):
         badge = ('<a class="fg-card-badge" href="/rental/">可租借</a>' if rentable else "")
-        more = (f'<a class="fg-card-link" href="{link}">看相關商品 ›</a>' if link else "")
+        more = (f'<a class="fg-card-link link-more" href="{link}">看相關商品 →</a>' if link else "")
         return f"""            <li class="fg-card">
               <div class="fg-card-img"><img src="/{img}" alt="{esc(name)}" loading="lazy" width="360" height="270"></div>
               <div class="fg-card-body">

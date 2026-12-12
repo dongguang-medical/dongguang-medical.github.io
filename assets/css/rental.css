@@ -11,7 +11,6 @@
 /* 目錄連結 .rental-tab 的樣式與首頁共用，寫在 intro.css「側邊目錄連結（共用）」 */
 .rental-help { margin: 20px 0 0; padding: 16px 4px 0; border-top: 1px solid var(--line-divider); font-size: var(--font-size-base); }
 .rental-help b { display: block; margin-bottom: 2px; }
-.rental-help a { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 補助身分：放在左側目錄、分類下方 */
 .rental-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line-divider); }
@@ -54,8 +53,6 @@
 .rental-price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 4px; color: var(--text-accent); }
 .rental-price-label { flex-basis: 100%; text-align: center; color: var(--text-sub); font-size: var(--font-size-sm); }
 .rental-identity-note { margin: 10px 4px 0; color: var(--text-sub); font-size: var(--font-size-sm); }
-.rental-identity-note a { color: var(--text-accent); font-weight: 700; text-decoration: none; }
-.rental-identity-note a:hover { text-decoration: underline; }
 .rental-price strong { font-size: var(--font-size-2xl); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .rental-price small { color: var(--text-sub); font-size: var(--font-size-sm); }
 .rental-dollar { margin-right: 2px; font-size: .7em; font-weight: 700; }

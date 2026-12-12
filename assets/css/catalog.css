@@ -156,16 +156,8 @@
 .cat-cat-more {
   flex-shrink: 0;
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--text-accent);
-  text-decoration: none;
   white-space: nowrap;
-}
-
-.cat-cat-more:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+} /* 顏色、粗細、底線用共用的 .link-more */
 
 /* ── Product grid & cards ── */
 .cat-grid {
@@ -230,15 +222,6 @@
   line-height: 1.9;
 }
 
-.cat-empty a {
-  color: var(--text-accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.cat-empty a:hover {
-  text-decoration: underline;
-}
 
 /* ── Product detail page ── */
 .cat-product-layout {
@@ -1077,11 +1060,6 @@
   text-align: right;
 }
 
-.art-cover figcaption a {
-  color: inherit;
-  text-decoration: underline;
-}
-
 .art-body {
   font-size: var(--font-size-base);
   color: var(--text-main);
@@ -1111,11 +1089,6 @@
   border-radius: var(--radius-md);
 }
 
-.art-body a {
-  color: var(--text-accent);
-  text-decoration: underline;
-}
-
 /* 文章最底部的最後更新日期 */
 .art-updated {
   margin-top: 16px;
@@ -1126,15 +1099,6 @@
   text-align: center;
 }
 
-.art-back a {
-  color: var(--text-accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.art-back a:hover {
-  text-decoration: underline;
-}
 
 @media (min-width: 640px) {
   .art-card {

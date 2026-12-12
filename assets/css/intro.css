@@ -1726,9 +1726,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .intro-cat-more {
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--text-accent);
-}
+} /* 顏色、粗細用共用的 .link-more */
 
 .intro-cat-actions {
   display: flex;
@@ -2097,12 +2095,7 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 .ab-service a {
   margin-left: 52px;
   font-size: var(--font-size-sm);
-  font-weight: 700;
-  color: var(--text-accent);
-  text-decoration: none;
-}
-
-.ab-service a:hover { text-decoration: underline; }
+} /* 顏色、粗細、底線用共用的 .link-more */
 
 
 
