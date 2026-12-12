@@ -19,7 +19,6 @@ build_catalog.py
   subsidy/guide/calculate/index.html  長照補助指南：金額與計算（三件事、可選的核定單與試算、兩樣一起買的範例）
   assistive/guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
   subsidy/tool/index.html       長照補助文件生成工具（試算＋產生給付證明暨契約書）
-  subsidy/、assistive-guide/    舊網址轉址頁（分別轉到 /subsidy/tool/、/assistive/guide/）
   about/index.html              關於我們
 
 版面固定的頁面（首頁、關於我們、補助指南、輔具挑選指南）的 HTML 在 scripts/templates/，
@@ -1695,34 +1694,6 @@ def build_categories_page(products):
     out = ROOT / "category" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_out, encoding="utf-8")
-
-
-def write_redirect(old_dir, new_url, title, note):
-    """舊網址保留轉址頁，避免外部舊連結與搜尋結果 404。"""
-    html_out = f"""<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <title>{title} — {SITE_NAME}</title>
-  <meta http-equiv="refresh" content="0; url={new_url}">
-  <link rel="canonical" href="{BASE_URL}{new_url}">
-</head>
-<body>
-  <p>{note}<a href="{new_url}">點此前往</a>。</p>
-</body>
-</html>
-"""
-    out = ROOT / old_dir / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html_out, encoding="utf-8")
-
-
-def build_moved_redirects():
-    """搬家頁面的舊網址：/subsidy/ → /subsidy/tool/、/assistive-guide/ → /assistive/guide/。"""
-    write_redirect("subsidy", "/subsidy/tool/", "長照補助文件生成工具",
-                   "長照補助文件生成工具已搬到新網址，")
-    write_redirect("assistive-guide", "/assistive/guide/", AID_GUIDE_NAME,
-                   f"{AID_GUIDE_NAME}已搬到新網址，")
 
 
 def build_catalog_redirect():
@@ -3465,7 +3436,6 @@ def main():
     build_subsidy_page()
     build_subsidy_guide_page()
     build_aid_guide_page()
-    build_moved_redirects()
     build_about_page()
     brand_slugs = build_brand_pages(products, brands)
     build_product_pages(products)
