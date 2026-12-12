@@ -68,6 +68,7 @@
   --font-size-xl:   1.75rem;   /* 28px 頁面大標 */
   --font-size-2xl:  2rem;      /* 32px 特大標題（窄螢幕的首頁主標）、租借價格 */
   --font-size-3xl:  2.5rem;    /* 40px 最大標題：首頁、關於我們主標 */
+  /* 字重只能用這三個：網站只載入 Noto Sans TC 的 400／500／700，寫 600 會被畫成 700（看起來跟粗體一樣） */
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-bold:   700;
@@ -189,7 +190,7 @@ a:focus-visible {
    .link-more：獨立一行的「看更多」連結，文字結尾寫 →（返回用 ← 放前面）；平常沒底線，滑過才出現
    .link-text：句子中間的連結，一直有底線
    .link-ext ：開新分頁的外部連結，文字後面自動加 ↗（報讀軟體不唸） */
-.link-more { color: var(--text-accent); font-weight: 600; text-decoration: none; }
+.link-more { color: var(--text-accent); font-weight: var(--font-weight-medium); text-decoration: none; }
 .link-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .link-text { color: var(--text-accent); text-decoration: underline; text-underline-offset: 3px; }
 .link-ext::after { content: "↗"; content: "↗" / ""; display: inline-block; margin-left: .15em; text-decoration: none; }
