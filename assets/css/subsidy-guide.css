@@ -22,13 +22,11 @@
 
 /* ---------- 圖解內容：只作用於 .lt ---------- */
 .lt {
-  --lt-gov: color-mix(in srgb, var(--accent) 35%, var(--bg-card)); /* 自付試算「政府付」與額度罐水波：淡橘，和自付的實心橘區隔 */
+  --lt-gov: color-mix(in srgb, var(--accent) 35%, var(--bg-card)); /* 自付試算「政府付」：淡橘，和自付的實心橘區隔 */
 }
 .lt button{font:inherit;cursor:pointer}
 .lt .lead{font-size:var(--font-size-md)}
 .lt .facts svg,.lt .warn svg{flex-shrink:0}
-/* 官網 .aid-guide svg 固定 26px，這裡的插圖要自己決定大小 */
-.lt .jar{width:380px;max-width:100%;height:auto}
 .lt .tag{justify-self:start}
 .lt .warnb{padding-block:8px}
 .lt .lead{color:var(--text-sub);margin:0 0 24px;font-size:var(--font-size-md)}
@@ -46,11 +44,6 @@
 .lt .facts svg{width:64px;height:64px}
 .lt .facts b{display:block;font-size:var(--font-size-lg);line-height:1.3}
 .lt .facts span{color:var(--text-sub);font-size:var(--font-size-md)}
-.lt .jarbox{display:grid;justify-items:center;gap:14px}
-.lt .jar{width:min(100%,380px);aspect-ratio:1/1.05}
-.lt .jar .fill{transition:transform 1s cubic-bezier(.3,1.2,.4,1)}
-.lt .jarcap{text-align:center;min-height:3.4em}
-.lt .jarcap .big{font-size:var(--font-size-3xl);line-height:1}
 .lt .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
 .lt .q{font-weight:700;font-size:var(--font-size-lg);margin:0 0 12px}
 .lt .q small{font-weight:400;color:var(--text-sub);font-size:var(--font-size-base)}
@@ -275,16 +268,7 @@
 .lt .pane .rows li{padding-inline:10px} /* 每列都留同樣左右內距，選中時只加底色，文字不會跟著縮進 */
 .lt .rows li:not(.cur) span{color:var(--text-sub)}
 .lt .pane .rows li{font-size:var(--font-size-md)}
-.lt .p1grid{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-areas:'jar cap' 'jar rows';gap:0 16px;align-items:center}
-.lt .p1grid .jar{grid-area:jar}.lt .p1grid .jarcap{grid-area:cap;align-self:end}.lt .p1grid .rows{grid-area:rows;align-self:start}
-.lt .p1grid .jar{width:150px}
-.lt .p1grid .jarcap{text-align:left;min-height:0}
-.lt .p1grid .jarcap .big{font-size:var(--font-size-2xl)}
-.lt .p1grid .rows{margin-top:6px}
-.lt .p1grid .rows li{font-size:var(--font-size-base)}
 @media(max-width:600px){
-.lt .p1grid{grid-template-columns:110px minmax(0,1fr);grid-template-areas:'jar cap' 'rows rows'}
-.lt .p1grid .jar{width:110px}.lt .p1grid .jarcap{align-self:center}
 .lt .ftable thead{display:none}
 .lt .ftable,.lt .ftable tbody,.lt .ftable tr,.lt .ftable th,.lt .ftable td{display:block}
 .lt .ftable tr{padding:14px 16px;border-bottom:1px solid var(--line-border)}
@@ -366,23 +350,16 @@
 .lt .sumprice input{grid-column:1/-1;grid-row:2}
 .lt .sumres .vsum{font-size:var(--font-size-lg)}
 }
-/* 組別說明：上排罐子＋金額，下排條件整排（電腦、手機一樣） */
-.lt .p1grid{grid-template-columns:96px minmax(0,1fr);grid-template-areas:'jar cap' 'rows rows';gap:4px 16px}
-.lt .p1grid .jar{width:96px}
-.lt .p1grid .jarcap{align-self:center}
-.lt .p1grid .rows{margin-top:10px}
-.lt .p1grid .jar text{display:none} /* 罐子縮小後字太小，下面的條件已寫明 */
 /* 格子之間的虛線放在間隔正中間（不屬於格子本身），選中的外框畫在格子內側，兩者不會疊在一起 */
 .lt .slipL .paper .srow{border-bottom:0;position:relative}
 .lt .slipL .paper .srow+.srow::before{content:"";position:absolute;left:10px;right:10px;top:-7px;border-top:1px dashed var(--line-border);pointer-events:none}
 .lt .slipL .paper .srow.on{outline-offset:-3px}
 /* 組別對照表：選中的那一組底色標出 */
-.lt .gtable{grid-area:rows;width:100%;border-collapse:collapse;margin-top:12px;font-size:var(--font-size-base)}
-.lt .gtable th,.lt .gtable td{padding:9px 10px;border-bottom:1px solid var(--line-border);text-align:left;vertical-align:top}
+.lt .gtable{width:100%;border-collapse:collapse;margin-top:4px;font-size:var(--font-size-base)}
+.lt .gtable th,.lt .gtable td{padding:6px 10px;border-bottom:1px solid var(--line-border);text-align:left;vertical-align:top}
 .lt .gtable thead th{font-size:var(--font-size-md);border-bottom:2px solid var(--line-border)}
 .lt .gtable tbody th{color:var(--text-sub);font-weight:400;white-space:nowrap}
 .lt .gtable td{color:var(--text-sub);width:40%}
 .lt .gtable .cur{background:var(--bg-tint);color:var(--text-main);font-weight:700}
 .lt .gtable thead .cur{color:var(--text-accent)}
 @media(max-width:600px){.lt .gtable{font-size:var(--font-size-sm)}.lt .gtable th,.lt .gtable td{padding:8px 6px}.lt .gtable tbody th{white-space:normal;width:5em}.lt .gtable td{width:auto}}
-.lt .pstep .no{color:var(--text-accent)} /* 「不能」用橘色粗體強調 */
