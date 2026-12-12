@@ -98,7 +98,7 @@ function calc(){
 
   /* 1 長照身分 */
   $('p0rows').innerHTML=IDS.map(d=>`<li class="${d[2]===rate?'cur':''}"><span class="idn">${d[0]}<small>${d[1]}</small></span><span class="idr">${d[2]?'自付 '+d[2]*10+' 成':'不用付'}</span></li>`).join('');
-  $('p0step').innerHTML=ex?`${r[0]} ${r[1]} <b>免部分負擔</b>：補助範圍內的錢全部由政府付，不管哪一類身分都一樣。超過上限的部分另外自己付。`
+  $('p0step').innerHTML=ex?`${r[0]} ${r[1]} <b>免部分負擔</b>：補助範圍內的錢全部由政府付，不管哪一類身分都一樣。`
     :`以 ${r[0]} ${r[1]} 為例，補助上限 <b>${fmt(cap)}</b> 元 × ${rate?Math.round(rate*10)+' 成':'0'} ＝ 自付 <b>${fmt(Math.floor(cap*rate))}</b> 元，其餘 <b>${fmt(cap-Math.floor(cap*rate))}</b> 元政府付。`;
 
   /* 2 給付組別 */
