@@ -116,7 +116,7 @@ function calc(){
   const before=Math.max(0,Q-used),after=before-covered;
   $('qBefore').style.width=before/Q*100+'%';$('qB').textContent=fmt(before)+' 元';
   $('qAfter').style.width=after/Q*100+'%';$('qUsed').style.width=covered/Q*100+'%';$('qA').textContent=fmt(after)+' 元';
-  $('p1step').innerHTML='兩組只能選一組，選了 <b>3 年內不能換</b>。每買一樣，就從額度扣掉補助範圍內的錢（政府付＋你的自付額），超過上限的部分不扣。'
+  $('p1step').innerHTML='兩組只能選一組，選了 <b>3 年內不能換</b>。額度用完就沒了。'
     +(notG2?` 你選的「${r[1]}」<b>第二組不能用額度買</b>。`:'');
   let n=notG2?`第二組的一般輔具只能買便盆椅、沐浴椅、拐杖、助行器，<b>這一項不能用額度買</b>。`
     :`這次從額度扣 <b>${fmt(covered)}</b> 元（政府付＋你的自付額），超過上限的部分不扣。`;
@@ -127,7 +127,7 @@ function calc(){
   /* 3 核定項目 */
   const pic=PIC[r[0]]&&PIC[r[0]].startsWith('<img')?PIC[r[0]].replace('<img','<img class="th"'):'';
   $('p2item').innerHTML=`${pic}<div class="c">${r[0]}</div><h3>${r[1]}</h3><div class="p"><span>補助上限 <b>${fmt(cap)}</b></span></div>${r[4]?`<div style="color:var(--text-sub)">${r[4]} 年內不能再申請</div>`:''}${ex?'<span class="tag">免部分負擔</span>':''}${G2.includes(r[0])?'<span class="tag">兩組都能用</span>':''}`;
-  $('p2step').innerHTML=`店家售價超過 <b>${fmt(cap)}</b> 元的部分自己付，也不扣額度。`+(notG2?' 第二組不能用額度買這一項。':'');
+  $('p2step').innerHTML=`店家售價超過 <b>${fmt(cap)}</b> 元的部分自己付，也不扣額度。`+(notG2?'<br>第二組<b class="no">不能</b>用額度買這一項。':'');
 
   /* 4 有效期限 */
   $('p3step').innerHTML='單子上會寫有效期限，要在期限內買好、交貨，店家才能幫你請款。台南原則上是<b>核定後 6 個月內</b>，實際以單子上寫的為準。過了期限才買，不能請款，要重新申請、重新核定後再買。';
