@@ -1983,10 +1983,13 @@ def rental_aid_detail(aid_id, aid, items, articles_by_slug, sec="h2"):
     <div class="aid-actions">{forms}<a class="aid-call" href="tel:{PHONE_TEL}">來電詢問 {PHONE_DISPLAY}</a></div>
   </div>
 </div>''']
+    cols = []
     if aid.get("who"):
-        parts.append(f'<section class="aid-sec"><{sec}>適合誰</{sec}>{ul(aid["who"])}</section>')
+        cols.append(f'<section class="aid-sec"><{sec}>適合誰</{sec}>{ul(aid["who"])}</section>')
     if aid.get("tips"):
-        parts.append(f'<section class="aid-sec"><{sec}>挑選與使用重點</{sec}>{ul(aid["tips"])}</section>')
+        cols.append(f'<section class="aid-sec"><{sec}>挑選與使用重點</{sec}>{ul(aid["tips"])}</section>')
+    if cols:
+        parts.append('<div class="aid-cols">' + "".join(cols) + "</div>")
     faq = "".join(f'<details class="aid-faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
                   for q, a in rental_aid_faq(aid, items))
     parts.append(f'<section class="aid-sec"><{sec}>常見問題</{sec}>{faq}</section>')
@@ -2121,6 +2124,9 @@ def build_rental_page(products, articles=()):
             # 庫存標籤疊在照片左上角
             figure = figure.replace("</figure>", f'<span class="rental-stock">{stock_txt}</span></figure>')
             aid_url = f'/rental/{item["aid"]}/'
+            # 照片也連到介紹（品名已是同一個連結，照片連結不另外給讀屏與 Tab 鍵）
+            figure = figure.replace('<img ', f'<a class="rental-card-photo" href="{aid_url}" data-aid="{item["aid"]}" tabindex="-1" aria-hidden="true"><img ', 1)
+            figure = figure.replace('decoding="async">', 'decoding="async"></a>', 1)
             cards.append(f'''<article class="rental-card{'' if stock else ' is-out'}"{attrs}>
                 <div class="rental-card-title">
                   <h3><a href="{aid_url}" data-aid="{item["aid"]}">{esc(item["name"])}</a></h3>
@@ -2130,7 +2136,6 @@ def build_rental_page(products, articles=()):
                   <p class="rental-price"><span class="rental-price-label js-label">原租金</span><strong><span class="rental-dollar">$</span><span class="js-after">{rent:,}</span></strong><small>元／{unit}</small></p>
                   <p class="rental-calc">{calc}</p>
                   <p class="rental-deposit">押金另計 {item["deposit"]:,} 元</p>
-                  <a class="rental-card-more link-more" href="{aid_url}" data-aid="{item["aid"]}">看介紹與常見問題 →</a>
                   <a class="rental-card-link" href="{esc(RENTAL_FORM_PREFILL + quote(item["name"]))}" target="_blank" rel="noopener" aria-label="填寫預約表單：{esc(item["name"])}（開啟 Google 表單，新視窗）">填寫預約表單<span aria-hidden="true">↗</span></a>
                 </div>
               </article>''')
