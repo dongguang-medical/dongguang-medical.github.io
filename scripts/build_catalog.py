@@ -3054,7 +3054,7 @@ AID_GUIDE_RESULTS = [
     {
         "id": "no-stand",
         "scene": ("站不起來，大多躺在床上", "assets/images/subsidy-guide/s-bed.webp",
-                  ("長輩大多時間在床上。", "照顧重點是躺得舒服、不長壓瘡，照顧的人也省力、不傷腰。")),
+                  ("使用者大多時間在床上。", "照顧重點是躺得舒服、不長壓瘡，照顧的人也省力、不傷腰。")),
         "aids": [
             ("電動照護床", "assets/images/subsidy-guide/bed.webp",
              "床頭、床腳和高度都能用遙控調，扶起身、換尿布、餵食都省力，兩側有床欄。",
