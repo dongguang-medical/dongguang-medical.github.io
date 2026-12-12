@@ -276,6 +276,7 @@
 .lt .pstep a{color:var(--text-accent);font-weight:700}
 .lt .pane .pstep{padding-inline:10px;color:var(--text-sub)} /* 跟上面列表、表格的文字對齊；說明用次要色，粗體強調維持主色 */
 .lt .pane .pstep b{color:var(--text-main)}
+.lt #p3step{color:var(--text-main)} /* 有效期限面板只有這段文字，當內文用主色 */
 .lt .rows li.cur{background:var(--bg-tint);border-radius:var(--radius-md)}
 .lt .pane .rows li{padding-inline:10px} /* 每列都留同樣左右內距，選中時只加底色，文字不會跟著縮進 */
 .lt .pane .rows li{font-size:var(--font-size-md)}
