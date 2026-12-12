@@ -134,6 +134,9 @@ function calc(){
   /* 4 有效期限 */
   $('p3step').innerHTML='單子上會寫有效期限，要在期限內買好、交貨，店家才能幫你請款。台南原則上是<b>核定後 6 個月內</b>，實際以單子上寫的為準。過了期限才買，不能請款，要重新申請、重新核定後再買。';
 }
+/* 有效期限：示意日期＝今天加 6 個月（換成民國年）；月底遇到較短的月份就取那個月最後一天。沒有 JS 時顯示「核定日起 6 個月內」 */
+{const t=new Date(),d=new Date(t.getFullYear(),t.getMonth()+6,1),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ $('sExpDate').textContent=`${d.getFullYear()-1911} 年 ${d.getMonth()+1} 月 ${Math.min(t.getDate(),last)} 日`;}
 setPriceRange();calc();showPane('S');
 
 }
