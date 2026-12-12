@@ -17,7 +17,9 @@ build_catalog.py
   subsidy/guide/index.html      民眾版長照補助指南（總覽，三張小卡連到下面兩頁與輔具挑選指南）
   subsidy/guide/apply/index.html  長照補助指南：申請資格與流程
   subsidy/guide/calculate/index.html  長照補助指南：金額與計算（三件事、可選的核定單與試算、兩樣一起買的範例）
-  assistive-guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
+  assistive/guide/index.html    輔具挑選指南（三個問題帶到輔具與居家改善）
+  subsidy/tool/index.html       長照補助文件生成工具（試算＋產生給付證明暨契約書）
+  subsidy/、assistive-guide/    舊網址轉址頁（分別轉到 /subsidy/tool/、/assistive/guide/）
   about/index.html              關於我們
 
 版面固定的頁面（首頁、關於我們、補助指南、輔具挑選指南）的 HTML 在 scripts/templates/，
@@ -81,7 +83,7 @@ CSS_VERSION = _content_hash(
     "assets/css/" + f
     for f in ("design-system.css", "intro.css", "catalog.css", "product-card.css", "subsidy.css")
 )
-# 補助試算頁的資產版本號（前端程式與 Word 範本）：只影響 /subsidy/，
+# 補助試算頁的資產版本號（前端程式與 Word 範本）：只影響 /subsidy/tool/，
 # 不與全站 CSS 版本綁在一起，範本更新時才不會白白讓所有頁面的樣式失效
 SUBSIDY_ASSET_VERSION = _content_hash((
     "assets/js/subsidy.js",
@@ -806,7 +808,7 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </a>
         </div>
-        <a class="intro-footer-subsidy" href="/subsidy/">長照補助文件生成工具</a>
+        <a class="intro-footer-subsidy" href="/subsidy/tool/">長照補助文件生成工具</a>
       </div>
       <div class="intro-footer-col">
         <h4 class="intro-footer-contact-h4">聯絡資訊</h4>
@@ -831,7 +833,7 @@ PAGE_FOOTER = f"""  <footer class="intro-footer">
         <h4>更多資訊</h4>
         <ul>
           <li><a href="/subsidy/guide/">長照補助指南</a></li>
-          <li><a href="/assistive-guide/">輔具挑選指南</a></li>
+          <li><a href="/assistive/guide/">輔具挑選指南</a></li>
           <li><a href="/articles/">{ARTICLES_TITLE}</a></li>
           <li><a href="/about/">關於我們</a></li>
         </ul>
@@ -1693,6 +1695,34 @@ def build_categories_page(products):
     out = ROOT / "category" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_out, encoding="utf-8")
+
+
+def write_redirect(old_dir, new_url, title, note):
+    """舊網址保留轉址頁，避免外部舊連結與搜尋結果 404。"""
+    html_out = f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>{title} — {SITE_NAME}</title>
+  <meta http-equiv="refresh" content="0; url={new_url}">
+  <link rel="canonical" href="{BASE_URL}{new_url}">
+</head>
+<body>
+  <p>{note}<a href="{new_url}">點此前往</a>。</p>
+</body>
+</html>
+"""
+    out = ROOT / old_dir / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html_out, encoding="utf-8")
+
+
+def build_moved_redirects():
+    """搬家頁面的舊網址：/subsidy/ → /subsidy/tool/、/assistive-guide/ → /assistive/guide/。"""
+    write_redirect("subsidy", "/subsidy/tool/", "長照補助文件生成工具",
+                   "長照補助文件生成工具已搬到新網址，")
+    write_redirect("assistive-guide", "/assistive/guide/", AID_GUIDE_NAME,
+                   f"{AID_GUIDE_NAME}已搬到新網址，")
 
 
 def build_catalog_redirect():
@@ -2792,7 +2822,7 @@ def build_article_pages(articles, products):
         out.write_text(html_out, encoding="utf-8")
 
 
-# ── 長照輔具補助試算（/subsidy/） ────────────────────────────────────
+# ── 長照補助文件生成工具（/subsidy/tool/） ────────────────────────────────────
 #
 # 給付項目、購置價格上限、最低使用年限：
 #   長期照顧服務申請及給付辦法「附表四 照顧組合表」第一組（E、F 碼）
@@ -2809,7 +2839,7 @@ SUBSIDY_UPDATED = "115.08.30"
 def build_subsidy_page():
     """長照輔具補助試算頁：試算金額並產生台南市格式之給付證明暨契約書。廠商資料（名稱／地址／代表人）刻意不預設帶入，由使用者輸入後存於自己瀏覽器的 localStorage；本站原始碼為公開 repo，不放公司資料。
     """
-    bc = [("首頁", "/"), ("長照輔具補助試算", None)]
+    bc = [("首頁", "/"), ("長照補助文件生成工具", None)]
 
     main = f"""    <div class="cat-section">
       <div class="cat-container">
@@ -2934,8 +2964,8 @@ def build_subsidy_page():
         "@graph": [
             {
                 "@type": "WebApplication",
-                "name": "台南長照輔具補助試算",
-                "url": BASE_URL + "/subsidy/",
+                "name": "長照補助文件生成工具",
+                "url": BASE_URL + "/subsidy/tool/",
                 "applicationCategory": "FinanceApplication",
                 "operatingSystem": "Web",
                 "description": desc,
@@ -2946,9 +2976,9 @@ def build_subsidy_page():
         ],
     }
     html_out = render_page(
-        title=f"台南長照輔具補助試算 — {SITE_NAME}",
+        title=f"長照補助文件生成工具 — {SITE_NAME}",
         description=desc,
-        path="subsidy/",
+        path="subsidy/tool/",
         og_type="website",
         og_image=f"{BASE_URL}/{LOGO}",
         jsonld=jsonld,
@@ -2958,7 +2988,7 @@ def build_subsidy_page():
                     f'href="/assets/css/subsidy.css?v={CSS_VERSION}">'),
         extra_js=f'  <script src="/assets/js/subsidy.js?v={SUBSIDY_ASSET_VERSION}"></script>\n',
     )
-    out = ROOT / "subsidy" / "index.html"
+    out = ROOT / "subsidy" / "tool" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_out, encoding="utf-8")
 
@@ -3033,7 +3063,7 @@ def build_subsidy_guide_page():
         out.write_text(html_out, encoding="utf-8")
 
 
-# ── 輔具挑選指南（/assistive-guide/）─────────────────────────
+# ── 輔具挑選指南（/assistive/guide/）─────────────────────────
 #
 # 從三個問題（能不能站→能不能走→能不能走遠）的人字型樹狀圖，帶到對應的輔具與居家改善。
 # 文字與品項清單都在下方 AID_GUIDE_RESULTS；樣式在 assets/css/assistive-guide.css，
@@ -3264,31 +3294,31 @@ def build_aid_guide_page():
         title=f"{AID_GUIDE_QUERY}？{AID_GUIDE_NAME}｜{AID_GUIDE_SUBTITLE} — {SITE_NAME}",
         description=f"{AID_GUIDE_QUERY}？還能不能站、能不能走、能不能走遠，依行動能力找出適合的電動床、輪椅、助行器、拐杖、便盆椅，"
                     "以及扶手、斜坡等居家無障礙改善。台南東光醫療器材可租可買，歡迎到店試用。",
-        path="assistive-guide/",
+        path="assistive/guide/",
         extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
         og_type="website",
         og_image=f"{BASE_URL}/assets/images/subsidy-guide/s-walk.webp",
         jsonld={"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "name": AID_GUIDE_NAME, "alternateName": AID_GUIDE_QUERY,
              "description": AID_GUIDE_SUBTITLE,
-             "url": BASE_URL + "/assistive-guide/", "inLanguage": "zh-Hant"},
+             "url": BASE_URL + "/assistive/guide/", "inLanguage": "zh-Hant"},
             breadcrumb_jsonld(bc),
         ]},
         main_html=main,
-        active_url="/assistive-guide/",
+        active_url="/assistive/guide/",
         extra_css='<link rel="stylesheet" href="/assets/css/assistive-guide.css?v='
                   + _content_hash(["assets/css/assistive-guide.css"]) + '">',
         extra_js='  <script src="/assets/js/assistive-guide.js?v='
                  + _content_hash(["assets/js/assistive-guide.js"]) + '" defer></script>\n',
     )
-    out = ROOT / "assistive-guide" / "index.html"
+    out = ROOT / "assistive" / "guide" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_out, encoding="utf-8")
 
 
 def build_sitemap(products, brand_slugs=(), articles=()):
     today = date.today().isoformat()
-    paths = ["", "category/", "rental/", "about/", "subsidy/", "subsidy/guide/", "subsidy/guide/apply/", "subsidy/guide/calculate/", "assistive-guide/", "articles/"]
+    paths = ["", "category/", "rental/", "about/", "subsidy/tool/", "subsidy/guide/", "subsidy/guide/apply/", "subsidy/guide/calculate/", "assistive/guide/", "articles/"]
     paths += [f"category/{c}/" for c in CATEGORY_NAMES]
     paths += [f"category/{c}/{sub}/"
               for c in CATEGORY_NAMES for sub in NAV_SUBS.get(c, [])]
@@ -3423,7 +3453,7 @@ def main():
 
     # 重建產出目錄（皆為純產生內容，可安全清除）
     for d in ("catalog", "category", "product", "rental", "brand", "subsidy",
-              "articles", "assistive-guide", "about"):
+              "articles", "assistive-guide", "assistive", "about"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
 
     build_home_page(products)
@@ -3435,6 +3465,7 @@ def main():
     build_subsidy_page()
     build_subsidy_guide_page()
     build_aid_guide_page()
+    build_moved_redirects()
     build_about_page()
     brand_slugs = build_brand_pages(products, brands)
     build_product_pages(products)

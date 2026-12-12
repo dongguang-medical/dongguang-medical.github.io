@@ -44,9 +44,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # 這裡要涵蓋 build_catalog.py 產出的每一個路徑，漏掉的線上就不會更新。
           # 產生器會 rmtree 重建 catalog/category/product/rental/brand/subsidy/articles/
-          # assistive-guide/about，並覆寫根目錄 index.html（首頁＝商品目錄）與 sitemap.xml。
+          # assistive-guide/assistive/about，並覆寫根目錄 index.html（首頁＝商品目錄）與 sitemap.xml。
           git add -A catalog category product rental brand subsidy articles \
-                     assistive-guide about \
+                     assistive-guide assistive about \
                      index.html sitemap.xml robots.txt \
                      assets/images/placeholder.svg assets/thumbs \
                      admin/preview-constants.js admin/index.html

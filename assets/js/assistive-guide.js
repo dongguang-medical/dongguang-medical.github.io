@@ -1,4 +1,4 @@
-/* 跌倒後輔具挑選指南（/assistive-guide/）：左邊人字型樹狀圖點選「不能」，右邊只顯示對應的面板。
+/* 跌倒後輔具挑選指南（/assistive/guide/）：左邊人字型樹狀圖點選「不能」，右邊只顯示對應的面板。
    沒有 JS 時右欄所有結果依序列出，樹狀圖的連結會跳到對應段落。 */
 (function () {
   var root = document.querySelector('[data-fg]');

@@ -3,7 +3,7 @@
 """
 prepare_certificate_template.py
 ───────────────────────────────
-把「長照輔具服務給付證明暨契約書」的 Word 檔，轉成 /subsidy/ 頁面產生
+把「長照輔具服務給付證明暨契約書」的 Word 檔，轉成 /subsidy/tool/ 頁面產生
 Word 檔時使用的模板資料（assets/templates/certificate-template.json）。
 
 為什麼要這樣做

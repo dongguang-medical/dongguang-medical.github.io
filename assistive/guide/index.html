@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var staff = false;
+      try {
+        var m = /[?&]staff=([01])(?:&|$)/.exec(location.search);
+        if (m) {
+          if (m[1] === '1') localStorage.setItem('dg_staff', '1');
+          else localStorage.removeItem('dg_staff');
+          alert(m[1] === '1' ? '已標記為內部人員：這個瀏覽器之後不會計入網站流量統計。'
+                             : '已取消內部人員標記：這個瀏覽器會重新計入網站流量統計。');
+        }
+        staff = localStorage.getItem('dg_staff') === '1';
+      } catch (e) {}
+      if (staff || navigator.webdriver || ['dongguang-medical.com', 'www.dongguang-medical.com'].indexOf(location.hostname) === -1) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JYEZY3YK74';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-JYEZY3YK74');
+    })();
+  </script>
+  <title>要怎麼挑選最適合的輔具？輔具挑選指南｜依使用者情況回答三個問題，幫你找到適合的輔具 — 東光醫療器材</title>
+  <meta name="description" content="要怎麼挑選最適合的輔具？還能不能站、能不能走、能不能走遠，依行動能力找出適合的電動床、輪椅、助行器、拐杖、便盆椅，以及扶手、斜坡等居家無障礙改善。台南東光醫療器材可租可買，歡迎到店試用。">
+  <link rel="canonical" href="https://dongguang-medical.com/assistive/guide/">
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="台南東光儀器有限公司">
+  <meta property="og:title" content="要怎麼挑選最適合的輔具？輔具挑選指南｜依使用者情況回答三個問題，幫你找到適合的輔具 — 東光醫療器材">
+  <meta property="og:description" content="要怎麼挑選最適合的輔具？還能不能站、能不能走、能不能走遠，依行動能力找出適合的電動床、輪椅、助行器、拐杖、便盆椅，以及扶手、斜坡等居家無障礙改善。台南東光醫療器材可租可買，歡迎到店試用。">
+  <meta property="og:image" content="https://dongguang-medical.com/assets/images/subsidy-guide/s-walk.webp">
+  <meta property="og:url" content="https://dongguang-medical.com/assistive/guide/">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "輔具挑選指南",
+      "alternateName": "要怎麼挑選最適合的輔具",
+      "description": "依使用者情況回答三個問題，幫你找到適合的輔具",
+      "url": "https://dongguang-medical.com/assistive/guide/",
+      "inLanguage": "zh-Hant"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://dongguang-medical.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "輔具挑選指南"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/design-system.css?v=e89157b028">
+  <link rel="stylesheet" href="/assets/css/intro.css?v=e89157b028">
+
+  <link rel="stylesheet" href="/assets/css/catalog.css?v=e89157b028">
+  <link rel="stylesheet" href="/assets/css/product-card.css?v=e89157b028">
+<link rel="stylesheet" href="/assets/css/assistive-guide.css?v=21b6017303">
+</head>
+<body>
+
+  <header class="intro-header">
+    <div class="intro-header-inner">
+      <a href="/" class="intro-logo" aria-label="台南東光醫療器材 首頁">
+        <img src="/assets/images/logo.png" alt="台南東光醫療器材" width="40" height="40">
+        <div class="intro-logo-name">台南東光醫療器材</div>
+      </a>
+      <nav class="intro-nav" aria-label="主要導覽">
+        <div class="intro-nav-item"><a href="/">首頁</a></div>
+        <div class="intro-nav-item"><a href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">行動輔具</a><div class="intro-nav-drop"><a href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/%E5%8A%A9%E8%A1%8C%E5%99%A8%E9%85%8D%E4%BB%B6/">助行器配件</a></div></div>
+        <div class="intro-nav-item"><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/">臥床照護</a><div class="intro-nav-drop"><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%A7%BB%E4%BD%8D%E8%BC%94%E5%85%B7/">移位輔具</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%AE%A1%E8%B7%AF%E7%85%A7%E8%AD%B7%E7%94%A8%E5%93%81/">管路照護用品</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%B4%84%E6%9D%9F%E8%88%87%E5%AE%89%E5%85%A8%E5%B8%B6/">約束與安全帶</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E5%8F%A3%E8%85%94%E7%85%A7%E8%AD%B7/">口腔照護</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E5%BA%8A%E9%82%8A%E9%85%8D%E4%BB%B6/">床邊配件</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%85%A7%E8%AD%B7%E8%A1%A3%E7%89%A9/">照護衣物</a><a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E6%93%BA%E4%BD%8D%E6%9E%95/">擺位枕</a></div></div>
+        <div class="intro-nav-item"><a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/">衛浴與居家安全</a><div class="intro-nav-drop"><a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/%E6%B2%90%E6%B5%B4%E6%B8%85%E6%BD%94%E7%94%A8%E5%93%81/">沐浴清潔用品</a><a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/%E6%B4%97%E6%BE%A1%E6%A4%85/">洗澡椅</a><a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/%E4%BE%BF%E7%9B%86%E6%A4%85%E9%85%8D%E4%BB%B6/">便盆椅配件</a></div></div>
+        <div class="intro-nav-item"><a href="/category/%E5%91%BC%E5%90%B8%E7%85%A7%E8%AD%B7/">呼吸照護</a><div class="intro-nav-drop"><a href="/category/%E5%91%BC%E5%90%B8%E7%85%A7%E8%AD%B7/%E6%B4%97%E9%BC%BB%E5%99%A8/">洗鼻器</a><a href="/category/%E5%91%BC%E5%90%B8%E7%85%A7%E8%AD%B7/%E6%B4%97%E9%BC%BB%E5%99%A8%E9%85%8D%E4%BB%B6/">洗鼻器配件</a><a href="/category/%E5%91%BC%E5%90%B8%E7%85%A7%E8%AD%B7/%E6%8A%BD%E7%97%B0%E6%A9%9F%E8%80%97%E6%9D%90/">抽痰機耗材</a><a href="/category/%E5%91%BC%E5%90%B8%E7%85%A7%E8%AD%B7/%E6%B0%A7%E6%B0%A3%E7%94%A8%E5%93%81/">氧氣用品</a><a href="/category/%E5%91%BC%E5%90%B8%E7%85%A7%E8%AD%B7/%E5%99%B4%E9%9C%A7%E5%99%A8%E9%85%8D%E4%BB%B6/">噴霧器配件</a><a href="/category/%E5%91%BC%E5%90%B8%E7%85%A7%E8%AD%B7/%E5%90%B8%E9%BC%BB%E5%99%A8/">吸鼻器</a></div></div>
+        <div class="intro-nav-item"><a href="/category/%E5%81%A5%E5%BA%B7%E9%87%8F%E6%B8%AC/">健康量測</a><div class="intro-nav-drop"><a href="/category/%E5%81%A5%E5%BA%B7%E9%87%8F%E6%B8%AC/%E9%AB%94%E6%BA%AB%E8%A8%88/">體溫計</a><a href="/category/%E5%81%A5%E5%BA%B7%E9%87%8F%E6%B8%AC/%E9%AB%94%E9%87%8D%E8%88%87%E9%AB%94%E8%84%82%E8%A8%88/">體重與體脂計</a><a href="/category/%E5%81%A5%E5%BA%B7%E9%87%8F%E6%B8%AC/%E8%A1%80%E5%A3%93%E8%A8%88%E9%85%8D%E4%BB%B6/">血壓計配件</a></div></div>
+        <div class="intro-nav-item"><a href="/category/%E5%BE%A9%E5%81%A5%E7%90%86%E7%99%82/">復健理療</a><div class="intro-nav-drop"><a href="/category/%E5%BE%A9%E5%81%A5%E7%90%86%E7%99%82/%E5%BE%A9%E5%81%A5%E5%99%A8%E6%9D%90/">復健器材</a><a href="/category/%E5%BE%A9%E5%81%A5%E7%90%86%E7%99%82/%E8%AD%B7%E5%85%B7/">護具</a><a href="/category/%E5%BE%A9%E5%81%A5%E7%90%86%E7%99%82/%E7%86%B1%E6%95%B7%E5%A2%8A/">熱敷墊</a><a href="/category/%E5%BE%A9%E5%81%A5%E7%90%86%E7%99%82/%E5%86%B7%E7%86%B1%E6%95%B7%E7%94%A8%E5%93%81/">冷熱敷用品</a></div></div>
+        <div class="intro-nav-item"><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/">照護耗材</a><div class="intro-nav-drop"><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E6%95%B7%E6%96%99%E8%88%87%E4%BA%BA%E5%B7%A5%E7%9A%AE/">敷料與人工皮</a><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E6%88%90%E4%BA%BA%E7%B4%99%E5%B0%BF%E8%A4%B2/">成人紙尿褲</a><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E7%B4%97%E5%B8%83%E6%A3%89%E6%A3%92/">紗布棉棒</a><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E8%A1%80%E7%B3%96%E8%A9%A6%E7%B4%99%E8%88%87%E6%8E%A1%E8%A1%80%E9%87%9D/">血糖試紙與採血針</a><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E5%8F%A3%E7%BD%A9/">口罩</a><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E6%89%8B%E5%A5%97/">手套</a><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E9%86%AB%E7%94%A8%E8%86%A0%E5%B8%B6/">醫用膠帶</a><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E6%B6%88%E6%AF%92%E8%88%87%E6%B8%85%E6%BD%94/">消毒與清潔</a><a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/%E9%80%A0%E5%8F%A3%E8%88%87%E6%B3%8C%E5%B0%BF%E7%94%A8%E5%93%81/">造口與泌尿用品</a></div></div>
+        <div class="intro-nav-item"><a href="/category/%E7%87%9F%E9%A4%8A%E4%BF%9D%E5%81%A5/">營養保健</a></div>
+        <div class="intro-nav-item"><a href="/category/%E5%85%B6%E4%BB%96/">其他</a><div class="intro-nav-drop"><a href="/category/%E5%85%B6%E4%BB%96/%E8%A8%BA%E6%89%80%E8%88%87%E9%86%AB%E8%AD%B7%E8%A8%AD%E5%82%99/">診所與醫護設備</a><a href="/category/%E5%85%B6%E4%BB%96/%E5%B1%85%E5%AE%B6%E7%94%9F%E6%B4%BB%E7%94%A8%E5%93%81/">居家生活用品</a><a href="/category/%E5%85%B6%E4%BB%96/%E6%80%A5%E6%95%91%E5%99%A8%E6%9D%90/">急救器材</a><a href="/category/%E5%85%B6%E4%BB%96/%E9%86%AB%E7%99%82%E5%99%A8%E6%A2%B0/">醫療器械</a></div></div>
+        <div class="intro-nav-item"><a href="/rental/" class="nav-rental">租賃專區</a></div>
+      </nav>
+      <button class="intro-hamburger" id="hamburger" aria-label="開啟選單" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="intro-infobar">
+      <div class="intro-infobar-inner">
+      <span class="intro-infobar-status" id="business-status" role="status" aria-live="polite" hidden>
+        <span class="business-status-dot" aria-hidden="true"></span>
+        <span class="business-status-text"></span>
+      </span>
+        <a class="intro-infobar-loc" href="https://maps.app.goo.gl/oTmmQYBDbMYAwQVXA" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          崇德路677號<span class="intro-infobar-addr">（台南市立醫院對面）</span>
+        </a>
+        <a class="intro-infobar-tel" href="tel:062907244">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>
+          (06) 290-7244
+        </a>
+        <a class="intro-infobar-line" href="https://line.me/ti/p/~062907244" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          LINE<span class="intro-infobar-line-text"> 062907244</span>
+        </a>
+
+        <span class="intro-infobar-hours">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          每日營業 9:30–21:30（週日 10:00–17:00）</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="intro-nav-mobile" id="mobile-nav" aria-label="行動版導覽">
+    <div class="mnav-top">
+      <span class="mnav-title">選單</span>
+      <button type="button" class="mnav-close" aria-label="關閉選單" onclick="closeMobileNav()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="mnav-scroll">
+      <div class="mnav-group">商品分類</div>
+      <a href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/" onclick="closeMobileNav()">行動輔具</a>
+      <a href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/" onclick="closeMobileNav()">臥床照護</a>
+      <a href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/" onclick="closeMobileNav()">衛浴與居家安全</a>
+      <a href="/category/%E5%91%BC%E5%90%B8%E7%85%A7%E8%AD%B7/" onclick="closeMobileNav()">呼吸照護</a>
+      <a href="/category/%E5%81%A5%E5%BA%B7%E9%87%8F%E6%B8%AC/" onclick="closeMobileNav()">健康量測</a>
+      <a href="/category/%E5%BE%A9%E5%81%A5%E7%90%86%E7%99%82/" onclick="closeMobileNav()">復健理療</a>
+      <a href="/category/%E7%85%A7%E8%AD%B7%E8%80%97%E6%9D%90/" onclick="closeMobileNav()">照護耗材</a>
+      <a href="/category/%E7%87%9F%E9%A4%8A%E4%BF%9D%E5%81%A5/" onclick="closeMobileNav()">營養保健</a>
+      <a href="/category/%E5%85%B6%E4%BB%96/" onclick="closeMobileNav()">其他</a>
+      <div class="mnav-group">服務與資訊</div>
+      <a href="/rental/" class="nav-rental" onclick="closeMobileNav()">租賃專區</a>
+      <a href="/subsidy/guide/" onclick="closeMobileNav()">長照補助指南</a>
+      <a href="/articles/" onclick="closeMobileNav()">文章專區</a>
+      <a href="/about/" onclick="closeMobileNav()">關於我們</a>
+    </div>
+    <div class="mnav-contact">
+      <div class="mnav-btns">
+        <a class="mnav-btn mnav-btn-call" href="tel:062907244"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>撥打電話</a>
+        <a class="mnav-btn mnav-btn-line" href="https://line.me/ti/p/~062907244" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>LINE 詢問</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="cat-main">
+<div class="fg">
+  <section class="fg-hero">
+    <div class="fg-container">
+      <nav class="cat-breadcrumb" aria-label="麵包屑"><a href="/">首頁</a><span class="cat-bc-sep">›</span><span class="cat-bc-current">輔具挑選指南</span></nav>
+      <p class="page-eyebrow">輔具挑選指南</p>
+      <h1 class="page-title">要怎麼選擇適合的輔具？</h1>
+      <p class="page-lead">依使用者情況回答三個問題，幫你找到適合的輔具</p>
+    </div>
+  </section>
+  <div class="fg-container fg-layout" data-fg>
+    <aside class="fg-side">
+        <nav class="fg-tree" aria-label="判斷流程">
+          <svg class="fg-tree-svg" viewBox="-4 -14 348 516" role="group" aria-label="輔具挑選樹狀圖">
+            <path class="fg-t-line" data-on="no-stand" d="M100 52 L30 112"/><path class="fg-t-line" data-on="no-walk no-far ok" d="M100 52 L170 112"/><path class="fg-t-line" data-on="no-walk no-far ok" d="M170 144 L170 176"/><g class="fg-t-q" data-on="no-stand no-walk no-far ok"><rect x="20" y="0" width="160" height="52" rx="10"/><text x="100" y="32">能自己站起來嗎？</text><circle cx="20" cy="0" r="11"/><text class="fg-t-num" x="20" y="5">1</text></g><a class="fg-t-leaf" href="#no-stand" data-fg-leaf="no-stand" aria-label="不能：看適合的輔具"><rect x="-4" y="112" width="68" height="32" rx="16"/><text x="30" y="133">不能 ›</text></a><g class="fg-t-yes" data-on="no-walk no-far ok"><rect x="146" y="112" width="48" height="32" rx="16"/><text x="170" y="133">能</text></g><path class="fg-t-line" data-on="no-walk" d="M170 228 L100 288"/><path class="fg-t-line" data-on="no-far ok" d="M170 228 L240 288"/><path class="fg-t-line" data-on="no-far ok" d="M240 320 L240 352"/><g class="fg-t-q" data-on="no-walk no-far ok"><rect x="98" y="176" width="144" height="52" rx="10"/><text x="170" y="208">能走幾步路嗎？</text><circle cx="98" cy="176" r="11"/><text class="fg-t-num" x="98" y="181">2</text></g><a class="fg-t-leaf" href="#no-walk" data-fg-leaf="no-walk" aria-label="不能：看適合的輔具"><rect x="66" y="288" width="68" height="32" rx="16"/><text x="100" y="309">不能 ›</text></a><g class="fg-t-yes" data-on="no-far ok"><rect x="216" y="288" width="48" height="32" rx="16"/><text x="240" y="309">能</text></g><path class="fg-t-line" data-on="no-far" d="M240 404 L170 464"/><path class="fg-t-line" data-on="ok" d="M240 404 L310 464"/><g class="fg-t-q" data-on="no-far ok"><rect x="168" y="352" width="144" height="52" rx="10"/><text x="240" y="384">能走到外面嗎？</text><circle cx="168" cy="352" r="11"/><text class="fg-t-num" x="168" y="357">3</text></g><a class="fg-t-leaf" href="#no-far" data-fg-leaf="no-far" aria-label="不能：看適合的輔具"><rect x="136" y="464" width="68" height="32" rx="16"/><text x="170" y="485">不能 ›</text></a><a class="fg-t-leaf" href="#ok" data-fg-leaf="ok" aria-label="能：看適合的輔具"><rect x="282" y="464" width="56" height="32" rx="16"/><text x="310" y="485">能 ›</text></a>
+          </svg>
+        </nav>
+      <section class="fg-cta">
+      <h2>不確定哪一種適合？</h2>
+      <p>歡迎帶家人到門市試坐、試用，或先打電話、傳 LINE 描述狀況。輪椅、電動床、助行器等也可以先租再決定。符合長照資格的家庭，購買或租賃前記得先申請<a href="/subsidy/guide/">長照輔具補助</a>，核定後再買。</p>
+      <div class="fg-cta-btns">
+        <a class="fg-btn" href="tel:062907244">撥打 (06) 290-7244</a>
+        <a class="fg-btn fg-btn-line" href="https://line.me/ti/p/~062907244" target="_blank" rel="noopener">LINE 詢問</a>
+        <a class="fg-btn fg-btn-ghost" href="/rental/">看租借品項</a>
+      </div>
+      </section>
+      <p class="page-note fg-side-note">本指南整理自東光店員多年長照經驗，僅供參考。</p>
+    </aside>
+    <div class="fg-panels">
+        <section class="fg-panel" id="no-stand" data-fg-panel>
+          <div class="fg-scene">
+            <img class="fg-scene-img" src="/assets/images/subsidy-guide/s-bed.webp" alt="" loading="lazy" width="480" height="360">
+            <div class="fg-scene-text">
+              <p class="fg-scene-tag">依你的回答</p>
+              <h2 class="fg-scene-title">站不起來，大多躺在床上</h2>
+              <p class="fg-scene-lead"><span>使用者大多時間在床上。</span><span>照顧重點是躺得舒服、不長壓瘡，照顧的人也省力、不傷腰。</span></p>
+            </div>
+          </div>
+          <h3 class="fg-sub">適合的輔具</h3>
+          <ul class="fg-cards">
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/bed.webp" alt="電動照護床" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">電動照護床<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">床頭、床腳和高度都能用遙控調，扶起身、換尿布、餵食都省力，兩側有床欄。</p>
+                <a class="fg-card-link" href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/mattress.webp" alt="氣墊床" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">氣墊床<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">長時間躺床容易壓瘡，氣墊會輪流充氣分散壓力，鋪在床墊上就能用。</p>
+                <a class="fg-card-link" href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/belt.webp" alt="移位腰帶" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">移位腰帶</h4>
+                <p class="fg-card-desc">從床移到輪椅、便盆椅時繫在腰上，照顧者有地方抓，比拉手臂安全。</p>
+                <a class="fg-card-link" href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E7%A7%BB%E4%BD%8D%E8%BC%94%E5%85%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/wcrecline.webp" alt="躺式輪椅" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">躺式輪椅<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">坐不穩、需要半躺的人外出就醫用，椅背和腳靠都能調角度。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/products/bathroom-commode-wheeled.jpg" alt="便盆椅（有輪）" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">便盆椅（有輪）<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">放在床邊就能如廁，有輪子的款式還能直接推進浴室坐著洗澡。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/">看相關商品 ›</a>
+              </div>
+            </li>
+          </ul>
+          <h3 class="fg-sub">居家環境改善</h3>
+          <ul class="fg-cards fg-cards-home">
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/assistive-guide/ramp.webp" alt="移除門檻、架斜坡" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">移除門檻、架斜坡</h4>
+                <p class="fg-card-desc">房間、浴室、大門的門檻是輪椅和便盆椅最大的阻礙，可以拆除、墊平或加斜坡板。</p>
+                
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/s-bed.webp" alt="騰出床邊與通道空間" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">騰出床邊與通道空間</h4>
+                <p class="fg-card-desc">床的兩側留出照顧者站立和輪椅迴轉的空間，常走的路線不要堆雜物、電線。</p>
+                
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="fg-panel" id="no-walk" data-fg-panel>
+          <div class="fg-scene">
+            <img class="fg-scene-img" src="/assets/images/subsidy-guide/s-wc.webp" alt="" loading="lazy" width="480" height="360">
+            <div class="fg-scene-text">
+              <p class="fg-scene-tag">依你的回答</p>
+              <h2 class="fg-scene-title">能站，但沒辦法走</h2>
+              <p class="fg-scene-lead"><span>扶著東西站得起來，移動多半靠輪椅。</span><span>重點是安全地站起來，再移到輪椅、馬桶或椅子上。</span></p>
+            </div>
+          </div>
+          <h3 class="fg-sub">適合的輔具</h3>
+          <ul class="fg-cards">
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/rail.webp" alt="起身扶手" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">起身扶手</h4>
+                <p class="fg-card-desc">夾在床墊下，從床上坐起、站起來時手有地方撐，也能當床邊護欄。</p>
+                <a class="fg-card-link" href="/category/%E8%87%A5%E5%BA%8A%E7%85%A7%E8%AD%B7/%E5%BA%8A%E9%82%8A%E9%85%8D%E4%BB%B6/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/walker.webp" alt="助行器" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">助行器<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">四支腳著地最穩，用來練習站立、在房間內短距離移動。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/wc.webp" alt="輪椅" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">輪椅<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">移動主要靠輪椅；站得起來的人可以自己從輪椅轉到馬桶、椅子。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/commode.webp" alt="便盆椅" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">便盆椅<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">放床邊，半夜不用摸黑走去廁所。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/stool.webp" alt="洗澡椅" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">洗澡椅</h4>
+                <p class="fg-card-desc">坐著洗澡，避免在濕滑的浴室裡久站。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%9B%E6%B5%B4%E8%88%87%E5%B1%85%E5%AE%B6%E5%AE%89%E5%85%A8/%E6%B4%97%E6%BE%A1%E6%A4%85/">看相關商品 ›</a>
+              </div>
+            </li>
+          </ul>
+          <h3 class="fg-sub">居家環境改善</h3>
+          <ul class="fg-cards fg-cards-home">
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/s-bath.webp" alt="馬桶、浴室加裝扶手" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">馬桶、浴室加裝扶手</h4>
+                <p class="fg-card-desc">馬桶旁、淋浴區裝牢固的扶手，坐下和站起時有地方抓；毛巾架、門把不能代替扶手。</p>
+                
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/assistive-guide/ramp.webp" alt="移除門檻、架斜坡" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">移除門檻、架斜坡</h4>
+                <p class="fg-card-desc">讓輪椅能順利進出房間、浴室和大門。</p>
+                
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="fg-panel" id="no-far" data-fg-panel>
+          <div class="fg-scene">
+            <img class="fg-scene-img" src="/assets/images/subsidy-guide/s-walk.webp" alt="" loading="lazy" width="480" height="360">
+            <div class="fg-scene-text">
+              <p class="fg-scene-tag">依你的回答</p>
+              <h2 class="fg-scene-title">能走，但走不遠</h2>
+              <p class="fg-scene-lead"><span>在家扶著還能走，出門走一段就累。</span><span>家裡多一個支撐，出門備一台輪椅，就能放心出去走走。</span></p>
+            </div>
+          </div>
+          <h3 class="fg-sub">適合的輔具</h3>
+          <ul class="fg-cards">
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/cane.webp" alt="四腳拐" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">四腳拐<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">比單腳拐杖穩，適合一手需要扶、平衡稍差的人；拿在健側（比較有力的那一手）。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/rollator.webp" alt="助行車" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">助行車</h4>
+                <p class="fg-card-desc">有輪子、手煞車和座椅，推著走比較省力，走累了可以就地坐下休息。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/wclight.webp" alt="輕量輪椅" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">輕量輪椅<a class="fg-card-badge" href="/rental/">可租借</a></h4>
+                <p class="fg-card-desc">就醫、出遊等遠距離時用，重量輕、好收折，放得進汽車後車廂。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+          </ul>
+          <h3 class="fg-sub">居家環境改善</h3>
+          <ul class="fg-cards fg-cards-home">
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/assistive-guide/stair-rail.webp" alt="樓梯、走道加扶手" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">樓梯、走道加扶手</h4>
+                <p class="fg-card-desc">樓梯兩側和常走的走道裝連續扶手，走累時隨時有地方扶。</p>
+                
+              </div>
+            </li>
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/s-bath.webp" alt="浴室扶手與防滑" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">浴室扶手與防滑</h4>
+                <p class="fg-card-desc">加裝扶手、鋪防滑墊或做地面防滑處理。</p>
+                
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="fg-panel" id="ok" data-fg-panel>
+          <div class="fg-scene">
+            <img class="fg-scene-img" src="/assets/images/assistive-guide/walk-out.webp" alt="" loading="lazy" width="480" height="360">
+            <div class="fg-scene-text">
+              <p class="fg-scene-tag">依你的回答</p>
+              <h2 class="fg-scene-title">走得穩，能自己出門</h2>
+              <p class="fg-scene-lead"><span>行動還不錯！</span><span>現在把家裡的防跌做好，就能繼續自在地過日子。</span></p>
+            </div>
+          </div>
+          <h3 class="fg-sub">適合的輔具</h3>
+          <ul class="fg-cards fg-cards-home">
+            <li class="fg-card">
+              <div class="fg-card-img"><img src="/assets/images/subsidy-guide/s-walk.webp" alt="拐杖" loading="lazy" width="360" height="270"></div>
+              <div class="fg-card-body">
+                <h4 class="fg-card-name">拐杖</h4>
+                <p class="fg-card-desc">走得遠但偶爾會晃時，出門帶一支拐杖多一個支撐點；拿在比較有力的那一手。</p>
+                <a class="fg-card-link" href="/category/%E8%A1%8C%E5%8B%95%E8%BC%94%E5%85%B7/">看相關商品 ›</a>
+              </div>
+            </li>
+          </ul>
+          <h3 class="fg-sub">居家安全重點</h3>
+          <ul class="fg-tips">
+            <li><b>地面保持乾燥、不堆雜物</b>浴室鋪防滑墊，走道上的電線、地毯邊角、雜物收好。</li>
+            <li><b>夜間留一盞燈</b>床邊到廁所的路線裝小夜燈或感應燈，起夜時看得清楚。</li>
+            <li><b>穿合腳、防滑的鞋</b>不穿拖鞋或太鬆的鞋走動，鞋底要有止滑紋路。</li>
+          </ul>
+        </section>
+    </div>
+  </div>
+</div>
+  </main>
+
+  <footer class="intro-footer">
+    <div class="intro-footer-inner">
+      <div class="intro-footer-col intro-footer-brand-col">
+        <div class="intro-footer-brand">
+          <img src="/assets/images/logo.png" alt="台南東光醫療器材" loading="lazy" width="36" height="36">
+          <span class="intro-footer-brand-name">台南東光醫療器材</span>
+        </div>
+        <div class="intro-footer-social" aria-label="社群與購物連結">
+          <a href="https://line.me/ti/p/~062907244" target="_blank" rel="noopener" aria-label="LINE" title="LINE：062907244">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          </a>
+
+          <a class="intro-footer-social-desktop" href="https://www.facebook.com/p/%E6%9D%B1%E5%85%89%E9%86%AB%E7%99%82%E5%99%A8%E6%9D%90-100063838362289/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook：東光醫療器材">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="intro-footer-social-desktop" href="mailto:t2907244@seed.net.tw" aria-label="電子信箱" title="電子信箱：t2907244@seed.net.tw">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+          <a class="intro-footer-social-mobile" href="tel:062907244" aria-label="電話 (06) 290-7244" title="電話：(06) 290-7244">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>
+          </a>
+          <a class="intro-footer-social-mobile" href="https://maps.app.goo.gl/oTmmQYBDbMYAwQVXA" target="_blank" rel="noopener" aria-label="門市位置" title="701 台南市東區崇德路 677 &amp; 679 號（台南市立醫院對面）">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </a>
+        </div>
+        <a class="intro-footer-subsidy" href="/subsidy/tool/">長照補助文件生成工具</a>
+      </div>
+      <div class="intro-footer-col">
+        <h4 class="intro-footer-contact-h4">聯絡資訊</h4>
+        <div class="intro-footer-contact-row">
+        <ul>
+          <li class="intro-footer-phone-li">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18z"/></svg>
+            <a href="tel:062907244">(06) 290-7244</a>
+          </li>
+          <li class="intro-footer-hours-li">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>週一–週六 9:30–21:30</span>
+          </li>
+          <li class="intro-footer-hours-li">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="visibility:hidden"><circle cx="12" cy="12" r="10"/></svg>
+            <span>週日 10:00–17:00</span>
+          </li>
+        </ul>
+        </div>
+      </div>
+      <div class="intro-footer-col intro-footer-links-col">
+        <h4>更多資訊</h4>
+        <ul>
+          <li><a href="/subsidy/guide/">長照補助指南</a></li>
+          <li><a href="/assistive/guide/">輔具挑選指南</a></li>
+          <li><a href="/articles/">文章專區</a></li>
+          <li><a href="/about/">關於我們</a></li>
+        </ul>
+      </div>
+      <div class="intro-footer-col intro-footer-map-col">
+        <div class="intro-footer-map">
+          <iframe
+            src="https://maps.google.com/maps?q=%E6%9D%B1%E5%85%89%E5%84%80%E5%99%A8%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            title="東光醫療器材門市位置地圖"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="intro-footer-bottom">
+      <span>© 台南東光醫療器材醫療輔具租賃. All Rights Reserved.</span>
+      <a class="intro-footer-staff" href="/admin/" rel="nofollow">員工登入</a>
+    </div>
+  </footer>
+
+  <script>
+    var hamburger = document.getElementById('hamburger');
+    var mobileNav = document.getElementById('mobile-nav');
+    var businessStatus = document.getElementById('business-status');
+    var businessTime = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Taipei', weekday: 'short',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+    function updateBusinessStatus() {
+      var parts = businessTime.formatToParts(new Date());
+      var values = {};
+      parts.forEach(function (part) { values[part.type] = part.value; });
+      var minutes = Number(values.hour) * 60 + Number(values.minute);
+      var sunday = values.weekday === 'Sun';
+      var isOpen = minutes >= (sunday ? 600 : 570) && minutes < (sunday ? 1020 : 1290);
+      businessStatus.dataset.state = isOpen ? 'open' : 'closed';
+      businessStatus.querySelector('.business-status-text').textContent = isOpen ? '營業中' : '休息中';
+      businessStatus.hidden = false;
+    }
+    updateBusinessStatus();
+    window.setInterval(updateBusinessStatus, 15000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) updateBusinessStatus();
+    });
+    hamburger.addEventListener('click', function () {
+      updateBusinessStatus();
+      var isOpen = mobileNav.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', function (e) {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) closeMobileNav();
+    });
+    mobileNav.addEventListener('click', function (e) {
+      if (e.target === mobileNav) closeMobileNav();
+    });
+
+    /* 按上一頁返回時（bfcache 還原），剛點過的 tab 仍保有焦點，下拉選單會停在展開狀態：還原時移除焦點 */
+    window.addEventListener('pageshow', function (e) {
+      var el = document.activeElement;
+      if (e.persisted && el && el.closest && el.closest('.intro-nav')) el.blur();
+    });
+
+    /* 向下捲動收起頁首、向上捲動顯示 */
+    var siteHeader = document.querySelector('.intro-header');
+    var lastScrollY = window.scrollY;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (mobileNav.classList.contains('open')) { lastScrollY = y; return; }
+      if (y > lastScrollY && y > 140) {
+        siteHeader.classList.add('header-hidden');
+      } else if (y < lastScrollY - 2 || y <= 140) {
+        siteHeader.classList.remove('header-hidden');
+      }
+      lastScrollY = y;
+    }, { passive: true });
+  </script>
+  <script src="/assets/js/analytics.js?v=756979c189" defer></script>
+  <script src="/assets/js/assistive-guide.js?v=dea08ec193" defer></script>
+  <script src="/assets/js/rag-widget.js?v=1325132967" data-api="https://tainan-aid-rag.onrender.com" defer></script>
+</body>
+</html>
