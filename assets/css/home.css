@@ -15,8 +15,12 @@
 .dg-hero-copy { width: 100%; }
 .dg-hero .page-eyebrow, .dg-hero .page-title, .dg-hero .page-lead { max-width: 48%; }
 .dg-hero .page-lead span { display: inline-block; }
-/* 小標、大標、說明的外觀用全站 .page-eyebrow / .page-title / .page-lead；首頁大標改用預載的子集字型（同為霞鶩文楷） */
-.dg-hero .page-title { font-family: 'Dongguang Hero', var(--font-display); font-synthesis: none; }
+/* 首頁主視覺的小標、大標、說明自己一套，不跟全站 .page-* 一起變（全站大標已改思源黑體，首頁維持霞鶩文楷）。
+   要改首頁主視覺的字改這裡；其他頁改 design-system.css 的「頁首標題組」。 */
+.dg-hero .page-eyebrow { gap: 10px; color: var(--text-accent); font-size: var(--font-size-base); font-weight: var(--font-weight-bold); line-height: var(--line-height-base); margin-bottom: 14px; }
+.dg-hero .page-eyebrow::before { width: 4px; height: 18px; background: var(--accent); }
+.dg-hero .page-title { font-family: 'Dongguang Hero', var(--font-display); font-synthesis: none; font-weight: var(--font-weight-bold); font-size: var(--font-size-2xl); line-height: 1.45; letter-spacing: .03em; color: var(--text-main); margin-bottom: 12px; }
+.dg-hero .page-lead { font-size: var(--font-size-base); line-height: 1.85; color: var(--text-sub); }
 .dg-hero .dg-hero-search { width: 100%; max-width: min(480px, 48%); margin: 26px 0 0; }
 .dg-hero-search input { min-height: 52px; font-size: var(--font-size-base); padding-right: 88px; }
 /* 搜尋鈕採實心橘底白字；位置沿用主圖文字下方。 */
@@ -117,7 +121,8 @@
      Original mobile image scale; wall edge anchored to the mobile search center. */
   .dg-hero-photo img { width: max(1200px, 100%); min-width: 0; height: auto; top: 237.1px; left: 80%; transform: translate(-50%, -68.0939227%); }
   .dg-hero .page-eyebrow { max-width: 100%; }
-  .dg-hero .page-title { max-width: 232px; }
+  .dg-hero .page-title { max-width: 232px; font-size: var(--font-size-xl); }
+  .dg-hero .page-lead { font-size: var(--font-size-sm); }
   .dg-hero .page-lead { max-width: 232px; white-space: nowrap; }
   .dg-hero .dg-hero-search { position: relative; left: auto; right: auto; bottom: auto; width: 100%; max-width: none; margin: 26px 0 0; }
   .dg-hero-search input { min-height: 50px; padding-left: 38px; padding-right: 76px; }

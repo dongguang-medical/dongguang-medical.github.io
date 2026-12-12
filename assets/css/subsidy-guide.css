@@ -1,6 +1,6 @@
 /* 長照輔具補助指南（/subsidy/guide/）：沿用全站橘色與暖色中性變數，僅作用於 .aid-guide。 */
 .aid-guide {
-  --aid-display: 'LXGW WenKai TC', var(--font-heading);
+  --aid-display: var(--font-heading);
   background: var(--bg-page);
   font-size: var(--font-size-base);
   line-height: 1.85;

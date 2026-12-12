@@ -2051,7 +2051,6 @@ def build_rental_aid_pages(articles):
                    else f"台南{kw}租賃｜租金與押金 — {SITE_NAME}"),
             description=desc,
             path=f"rental/{aid_id}/",
-            extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
             og_type="website",
             og_image=f"{BASE_URL}/{items[0]['image']}",
             jsonld=jsonld,
@@ -3258,7 +3257,6 @@ def build_subsidy_guide_page():
             ]},
             main_html=main,
             active_url="/subsidy/guide/",
-            extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
             extra_css=css,
             extra_js=js if with_js else "",
         )
@@ -3462,7 +3460,6 @@ def build_aid_guide_page():
         description=f"{AID_GUIDE_QUERY}？還能不能站、能不能走、能不能走遠，依行動能力找出適合的電動床、輪椅、助行器、拐杖、便盆椅，"
                     "以及扶手、斜坡等居家無障礙改善。台南東光醫療器材可租可買，歡迎到店試用。",
         path="assistive/guide/",
-        extra_head='\n  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&amp;display=swap" rel="stylesheet">',
         og_type="website",
         og_image=f"{BASE_URL}/assets/images/subsidy-guide/s-walk.webp",
         jsonld={"@context": "https://schema.org", "@graph": [

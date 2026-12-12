@@ -243,12 +243,11 @@ a:focus-visible {
 
 /* =====================================================
    頁首標題組：小標／大標／說明／備註（全站統一，命名見 CLAUDE.md）
-   外觀以首頁主視覺為準（小標例外，沿用關於我們的樣式）：要改就改這裡，首頁和其他頁會一起變。
+   要改就改這裡，全站一起變；首頁主視覺例外，自己一套寫在 home.css（大標維持霞鶩文楷）。
    小標 .page-eyebrow：大標上方的橘色粗體短字，左邊一條固定高度的橘色短條
-   大標 .page-title  ：頁面最主要的大字（通常是 h1），霞鶩文楷
+   大標 .page-title  ：頁面最主要的大字（h1，或段落開頭的 h2），思源黑體（Noto Sans TC）
    說明 .page-lead   ：大標下方的一句簡單說明
    備註 .page-note   ：補充提醒的小字（例如資料來源、建議洽詢）
-   用了大標的頁面要在 <head> 載入 LXGW WenKai TC（首頁改用 assets/fonts 的子集字型）。
    ===================================================== */
 .page-eyebrow {
   display: flex;
@@ -271,11 +270,12 @@ a:focus-visible {
 }
 
 .page-title {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-2xl);
-  line-height: 1.45;
-  letter-spacing: .03em;
+  font-size: var(--font-size-3xl);
+  line-height: 1.35;
+  letter-spacing: .02em;
+  text-wrap: balance; /* 折行時兩行平均，避免最後一行只剩一兩個字 */
   color: var(--text-main);
   margin-bottom: 12px;
 }
@@ -293,7 +293,7 @@ a:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .page-title { font-size: var(--font-size-xl); }
+  .page-title { font-size: var(--font-size-2xl); }
   .page-lead { font-size: var(--font-size-sm); }
 }
 
