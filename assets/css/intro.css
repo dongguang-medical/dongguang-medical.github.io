@@ -1680,6 +1680,9 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   line-height: 1.8;
 }
 
+.home-cats .intro-cat-more {
+  font-size: var(--font-size-sm);
+}
 
 /* 首頁分類區：直接列各類的商品。純分類目錄在 /category/ */
 .home-cat-products .cat-cat-block:last-child {
@@ -1721,7 +1724,9 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
   margin-left: 8px;
 }
 
-/* .intro-cat-more 的字級、顏色、粗細用共用的 .link-more */
+.intro-cat-more {
+  font-size: var(--font-size-sm);
+} /* 顏色、粗細用共用的 .link-more */
 
 .intro-cat-actions {
   display: flex;
@@ -2089,7 +2094,8 @@ body:has(.intro-nav-mobile.open) tainan-aid-chat {
 
 .ab-service a {
   margin-left: 52px;
-} /* 字級、顏色、粗細、底線用共用的 .link-more */
+  font-size: var(--font-size-sm);
+} /* 顏色、粗細、底線用共用的 .link-more */
 
 
 

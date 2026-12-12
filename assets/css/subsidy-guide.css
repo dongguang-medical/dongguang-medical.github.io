@@ -232,7 +232,7 @@
 
 /* 金額與計算頁：三件事表格下方一句轉折，帶到核定單與申請流程 */
 .lt .bridge{margin:20px 0 0;font-size:var(--font-size-md)}
-.lt .bridge a{white-space:nowrap;font-size:inherit} /* 接在句子後面，字級跟句子；顏色、粗細、底線用共用的 .link-more */
+.lt .bridge a{white-space:nowrap} /* 顏色、粗細、底線用共用的 .link-more */
 /* 段落標題前的編號：對應核定單上的 1、2、3 */
 .lt .sn{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--accent);color:var(--text-on-color);font-family:var(--font-heading);font-size:.8em;font-weight:700;margin-right:10px;vertical-align:.1em;line-height:1}
 .lt #rate .two{align-items:center}
