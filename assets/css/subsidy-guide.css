@@ -63,7 +63,7 @@
 .lt .slipwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
 .lt .paper{position:relative;background:var(--text-on-color);color:var(--text-main);border:2px solid var(--line-border);border-radius:var(--radius-md);padding:20px 22px;box-shadow:0 10px 0 -4px var(--line-border),0 18px 0 -8px var(--line-divider);transform:rotate(-.6deg)}
 .lt .paper .ph{font-weight:700;font-size:var(--font-size-lg);border-bottom:3px double var(--text-sub);padding-bottom:10px;margin-bottom:6px;text-align:center}
-.lt .stamp{position:absolute;right:18px;bottom:10px;margin:0;color:var(--accent-danger);border:3px solid var(--accent-danger);border-radius:var(--radius-md);padding:0 10px;font-weight:700;transform:rotate(-8deg);opacity:.7}
+.lt .stamp{position:absolute;right:-12px;bottom:-14px;z-index:2;margin:0;background:var(--text-on-color);color:var(--accent-danger);border:3px solid var(--accent-danger);border-radius:var(--radius-md);padding:0 10px;font-weight:700;transform:rotate(-12deg);opacity:.85} /* 斜蓋在單子右下角，一半壓出紙邊 */
 .lt .sexp h3{font-size:var(--font-size-xl);margin:0 0 8px}
 .lt .sexp p{margin:0 0 10px;font-size:var(--font-size-md)}
 .lt .quota{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
